@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+data/output/*
+!data/output/.gitkeep
+
+# Segredos (chaves de API): nunca versionar
+config/.secrets.toml
+config/settings.local.toml
+.cache/
+
+# Instalação editável
+*.egg-info/

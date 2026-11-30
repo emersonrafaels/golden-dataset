@@ -1,0 +1,227 @@
+# =====================================================================================
+# Configuração do pipeline de inferência do Verificador Inteligente (Dynaconf).
+#
+# - [default] vale para todos os ambientes; [development], [test] e [production]
+#   sobrescrevem só o que precisam.
+# - Ambiente ativo: variável VERIFICADOR_ENV (padrão: development).
+# - Qualquer chave pode ser sobrescrita por variável de ambiente com o prefixo
+#   VERIFICADOR_ e "__" para níveis aninhados. Exemplos:
+#     VERIFICADOR_AGENTS__LPU__THRESHOLD=0.8
+#     VERIFICADOR_ORCHESTRATOR__AGENT_ORDER='["lpu", "material_banco"]'
+# - Caminhos relativos são resolvidos a partir da raiz do projeto.
+# =====================================================================================
+
+[default.pipeline]
+name = "verificador-match-contextual"
+version = "0.2.0"
+
+[default.paths]
+input_csv = "data/input/budget_items_sample.csv"
+output_dir = "data/output"
+output_csv_name = "inferences.csv"
+output_parquet_name = "inferences.parquet"
+# Bases de itens de origem (FICTÍCIAS), no formato da base do banco: nome técnico,
+# unidade e atributos do catálogo. Uma por agente de match contextual.
+sources_dir = "data/sources"
+# KBs enriquecidas publicadas pelo Knowledge Builder (geradas a partir das bases).
+knowledge_base_dir = "data/knowledge_bases"
+# Gabarito (Golden Dataset) curado pelo painel web: desfecho esperado de cada item.
+golden_csv = "data/golden/golden_labels.csv"
+
+[default.dataset]
+# Colunas do CSV de entrada. A unidade é opcional: quando existe, os agentes
+# recebem nome + unidade, como no Verificador.
+id_column = "item_id"
+name_column = "item_name"
+unit_column = "unit"
+separator = ","
+encoding = "utf-8"
+
+[default.orchestrator]
+# Ordem do pipeline em série: o primeiro agente com candidato válido encerra o fluxo.
+agent_order = ["material_banco", "nlpu_pricing", "lpu"]
+# Separador usado na coluna executed_agents.
+executed_agents_separator = " > "
+
+# Um bloco por agente: limiar do top 1, catálogo, base de origem e KB gerada.
+[default.agents.material_banco]
+display_name = "Material Banco"
+threshold = 0.70
+catalog = "Base de itens Material Banco (materiais fornecidos pelo banco)"
+source = "material_banco_items.csv"
+knowledge_base = "material_banco.json"
+
+[default.agents.nlpu_pricing]
+display_name = "NLPU Pricing"
+threshold = 0.70
+catalog = "Base de itens NLPU Pricing (itens previstos para entrar na LPU)"
+source = "nlpu_pricing_items.csv"
+knowledge_base = "nlpu_pricing.json"
+
+[default.agents.lpu]
+display_name = "Não LPU → LPU"
+threshold = 0.65
+catalog = "Base de itens LPU (Lista de Preços Unitários)"
+source = "lpu_items.csv"
+knowledge_base = "lpu.json"
+
+[default.knowledge_builder]
+# Reconstrói a KB de um agente quando a base de origem, a curadoria ou as regras
+# mudam (impressão digital diferente da KB publicada).
+auto_build = true
+rules_file = "config/knowledge_builder.toml"
+curated_enrichment = "data/sources/curated_enrichment.json"
+
+[default.retrieval]
+# Cada agente recupera os top_k candidatos da sua KB antes de decidir o top 1.
+# Busca híbrida: BM25 (léxico) + embedding fake de n-gramas de caracteres (substitui,
+# por enquanto, os embeddings da IARA), fundidos por Reciprocal Rank Fusion.
+top_k = 10
+bm25_k1 = 1.5
+bm25_b = 0.75
+embedding_dim = 1024
+char_ngram_min = 3
+char_ngram_max = 4
+rrf_k = 60
+lexical_weight = 0.5
+semantic_weight = 0.5
+# Candidato sem termo em comum com o item só entra com cosseno >= este piso.
+min_semantic_score = 0.2
+
+[default.matching]
+# Pesos do score das regras do catálogo (evidência no painel e ordem dos candidatos):
+# média ponderada entre o coeficiente de Dice e a
+# cobertura dos termos da referência. Devem somar 1.
+dice_weight = 0.5
+coverage_weight = 0.5
+score_decimals = 4
+stopwords = [
+    "a", "o", "as", "os", "de", "da", "do", "das", "dos", "e", "em", "no", "na",
+    "nos", "nas", "para", "por", "com", "sem", "ao", "aos", "um", "uma",
+]
+
+[default.matching.unit_aliases]
+un = "un"
+und = "un"
+unid = "un"
+unidade = "un"
+pc = "un"
+m = "m"
+ml = "m"
+metro = "m"
+m2 = "m2"
+m3 = "m3"
+pt = "pt"
+ponto = "pt"
+vb = "vb"
+verba = "vb"
+dia = "dia"
+mes = "mes"
+kg = "kg"
+cj = "cj"
+conj = "cj"
+
+[default.llm]
+# Os agentes decidem com o LLM abaixo. Credenciais em config/.secrets.toml.
+# Formato "provedor:modelo". Provedores: anthropic, openai, google (Gemini), iara (IARA
+# GenAI, dentro do Itaú; ex.: "iara:gpt-4.1" ou "iara:bedrock/<modelo>") e stackspot
+# (o "modelo" é o id do agente criado no portal do StackSpot: "stackspot:<agent_id>").
+# Cada agente pode usar outro modelo em [agents.<nome>] model = "...".
+default_provider = "anthropic"
+model = "anthropic:claude-opus-5-5"
+fallback_model = ""        # usado só em erro transitório do principal; vazio desliga
+max_tokens = 2000          # a decisão é um JSON curto
+effort = "medium"          # low | medium | high | xhigh | max (vazio = padrão do modelo)
+timeout_s = 120
+max_retries = 4
+use_disk_cache = true      # não paga duas vezes pela mesma requisição (mesmo prompt e modelo)
+cache_dir = ".cache/llm"
+
+[default.llm.provider_options.iara]
+# usado só quando algum modelo é "iara:..."
+environment = "dev"          # dev | homol | prod
+provider = "azure_openai"    # backend padrão da IARA: azure_openai | bedrock | vertex
+json_mode = "json_schema"    # se o backend recusar response_format com schema: "json_object" ou "prompt"
+enable_polling = true
+
+[default.llm.provider_options.stackspot]
+# usado só quando algum modelo é "stackspot:<agent_id>". Credenciais (client id, client
+# key e realm da Service Credential) em config/.secrets.toml.
+idm_url = "https://idm.stackspot.com"
+inference_url = "https://genai-inference-app.stackspot.com"
+stackspot_knowledge = false      # true: o agente também consulta a base de conhecimento do StackSpot
+return_ks_in_response = false
+
+# Cotação do dólar para mostrar o custo também em reais (0 = só em dólar).
+usd_brl = 0.0
+
+# Provedores e modelos oferecidos nos seletores do painel, na ordem abaixo. A lista de
+# modelos é só sugestão: o painel tem a opção "Outro…" para digitar qualquer id. Um
+# provedor sem credencial aparece, mas fica indisponível até a chave ser configurada.
+#
+# pricing: preço de cada modelo em US$ por milhão de tokens (entrada / saída), usado
+# para o custo estimado das execuções. Modelo sem preço aparece como "custo não
+# configurado". Respostas do cache não custam. Confira os preços vigentes no site de
+# cada provedor antes de usar os números para orçamento.
+[default.llm.providers.anthropic]
+label = "Anthropic"
+models = ["claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5", "claude-fable-5-2"]
+
+[default.llm.providers.anthropic.pricing]
+"claude-opus-5-5" = { input = 4.0, output = 20.0 }
+"claude-sonnet-5-5" = { input = 2.0, output = 10.0 }
+"claude-haiku-5-5" = { input = 0.10, output = 0.50 }   # prompts de até 100 mil tokens
+"claude-fable-5-2" = { input = 8.0, output = 40.0 }
+
+[default.llm.providers.openai]
+label = "OpenAI"
+models = ["gpt-5.5", "gpt-4.1", "gpt-4.1-mini"]
+# Preencha com os preços do contrato, ex.: "gpt-5.5" = { input = ..., output = ... }
+[default.llm.providers.openai.pricing]
+
+[default.llm.providers.google]
+label = "Google Gemini"
+models = ["gemini-2.5-pro", "gemini-2.5-flash"]
+
+[default.llm.providers.iara]
+label = "IARA (Itaú)"
+models = ["claude-sonnet-5", "gpt-4.1"]
+model_hint = 'id do modelo na IARA (ex.: "gpt-4.1" ou "bedrock/<modelo>")'
+
+[default.llm.providers.stackspot]
+label = "StackSpot"
+models = []
+model_hint = "id do agente criado no portal do StackSpot"
+
+[default.logging]
+# Logs pelo loguru. INFO mostra o lote passo a passo (cada item e cada agente
+# consultado); DEBUG acrescenta os candidatos recuperados e as chamadas ao LLM.
+level = "INFO"
+# "text": colorido e legível no terminal; "json": uma linha JSON por evento (produção).
+format = "text"
+
+[development]
+# Ambientes mesclam com [default] (só sobrescrevem as chaves informadas).
+dynaconf_merge = true
+
+[development.logging]
+level = "INFO"
+
+[test]
+dynaconf_merge = true
+
+[test.logging]
+level = "WARNING"
+
+[test.llm]
+# Testes nunca chamam API paga: o provedor "test" é interceptado pelo decisor
+# determinístico de tests/fakes.py.
+model = "test:regras"
+use_disk_cache = false
+
+[production]
+dynaconf_merge = true
+
+[production.logging]
+level = "INFO"
+format = "json"

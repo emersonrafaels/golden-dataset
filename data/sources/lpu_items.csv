@@ -1,0 +1,44 @@
+code,lpu_code,technical_name,unit,price_southeast,price_south,price_northeast
+LPU-0101,LPU-ELE-0101,Cabo de rede UTP cat. 6,M,4.90,5.10,5.40
+LPU-0102,LPU-ELE-0102,Ponto de rede cat. 6,PT,285.00,298.00,312.00
+LPU-0103,LPU-ELE-0103,Cabo de rede UTP cat. 5e,M,3.60,3.80,4.10
+LPU-0104,LPU-ELE-0104,"Patch cord cat. 6 1,5 m",UN,21.00,22.50,24.00
+LPU-0105,LPU-ELE-0105,Cabo de fibra óptica monomodo 4 vias,M,7.80,8.20,8.90
+LPU-0106,LPU-ELE-0106,Tomada RJ45 cat. 6,UN,26.00,27.00,29.50
+LPU-0107,LPU-ELE-0107,Ponto de elétrica com tomada 2P+T,PT,198.00,205.00,221.00
+LPU-0108,LPU-ELE-0108,Ponto de telefone,PT,142.00,150.00,163.00
+LPU-0109,LPU-ELE-0109,"Rack de parede 19"" 12U",UN,1180.00,1215.00,1290.00
+LPU-0110,LPU-ELE-0110,Eletrocalha lisa 100x50 mm,M,42.00,44.00,47.50
+LPU-0201,LPU-CIV-0201,Parede drywall,M2,138.00,142.00,151.00
+LPU-0202,LPU-CIV-0202,Divisória de vidro temperado,M2,612.00,640.00,688.00
+LPU-0203,LPU-CIV-0203,Forro de gesso acartonado,M2,96.00,99.00,107.00
+LPU-0204,LPU-CIV-0204,Alvenaria de bloco cerâmico 14 cm,M2,112.00,118.00,104.00
+LPU-0205,LPU-CIV-0205,Pintura látex PVA em parede,M2,24.00,25.50,23.00
+LPU-0206,LPU-CIV-0206,Porta de madeira semi-oca 80x210 cm,UN,890.00,915.00,948.00
+LPU-0207,LPU-CIV-0207,Piso porcelanato 60x60,M2,168.00,174.00,181.00
+LPU-0208,LPU-CIV-0208,Revestimento cerâmico de parede,M2,98.00,102.00,96.00
+LPU-0209,LPU-CIV-0209,Impermeabilização com manta asfáltica,M2,88.00,91.00,95.00
+LPU-0210,LPU-CIV-0210,Demolição de alvenaria,M2,41.00,43.00,38.00
+LPU-0301,LPU-EQP-0301,Locação de plataforma elevatória,DIA,420.00,445.00,470.00
+LPU-0302,LPU-EQP-0302,Locação de andaime tubular,MES,310.00,325.00,298.00
+LPU-0303,LPU-EQP-0303,Locação de caçamba para entulho 5 m³,UN,380.00,395.00,360.00
+LPU-0304,LPU-EQP-0304,Locação de balancinho elétrico,DIA,265.00,279.00,290.00
+LPU-0305,LPU-ADM-0305,Mobilização de canteiro de obras,VB,1850.00,1920.00,2010.00
+LPU-0306,LPU-ADM-0306,Desmobilização de canteiro de obras,VB,1200.00,1260.00,1310.00
+LPU-0401,LPU-ELE-0401,"Eletroduto rígido PVC 3/4""",M,9.20,9.50,10.10
+LPU-0402,LPU-ELE-0402,"Eletroduto corrugado PVC 3/4""",M,4.30,4.50,4.90
+LPU-0403,LPU-ELE-0403,"Cabo flexível 2,5 mm²",M,3.90,4.10,4.40
+LPU-0404,LPU-ELE-0404,Cabo flexível 4 mm²,M,6.10,6.40,6.90
+LPU-0405,LPU-ELE-0405,Disjuntor bipolar 32A,UN,89.00,92.00,97.00
+LPU-0406,LPU-ELE-0406,Quadro de distribuição de sobrepor 12 disjuntores,UN,268.00,279.00,295.00
+LPU-0407,LPU-ELE-0407,Luminária LED tubular 2x18W,UN,142.00,148.00,155.00
+LPU-0408,LPU-ELE-0408,Interruptor simples 10A,UN,17.90,18.60,19.80
+LPU-0409,LPU-ELE-0409,Ponto de iluminação,PT,176.00,183.00,195.00
+LPU-0410,LPU-ELE-0410,"Haste de aterramento cobreada 2,4 m",UN,74.00,77.00,81.00
+LPU-0501,LPU-CIV-0501,Argamassa de assentamento,M3,620.00,640.00,598.00
+LPU-0502,LPU-CIV-0502,Argamassa de revestimento,M3,655.00,672.00,631.00
+LPU-0503,LPU-CIV-0503,Concreto usinado fck 25 MPa,M3,590.00,612.00,575.00
+LPU-0504,LPU-CIV-0504,Contrapiso em argamassa 5 cm,M2,58.00,61.00,55.00
+LPU-0701,LPU-ADM-0701,Limpeza final de obra,M2,9.50,9.90,8.80
+LPU-0801,LPU-SEG-0801,Instalação de câmera de CFTV,UN,165.00,172.00,180.00
+LPU-0802,LPU-ELE-0802,Instalação de access point,UN,140.00,146.00,153.00

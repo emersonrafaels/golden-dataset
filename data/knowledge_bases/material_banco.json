@@ -1,0 +1,894 @@
+{
+  "agent": "material_banco",
+  "catalog": "Base de itens Material Banco (materiais fornecidos pelo banco)",
+  "version": "20261128-bdafa6c7",
+  "fingerprint": "030e0f8a1ff20959208411c2f530626646a2a39866430cf05b5868d7fb636563",
+  "built_at": "2026-11-28T11:42:34.185319Z",
+  "builder": "mock-knowledge-builder/1",
+  "source": {
+    "file": "data/sources/material_banco_items.csv",
+    "sha256": "bdafa6c76403b1a5c60c861839aa1ef09a5b6c196424acd3ff3813d1b3f889ea",
+    "items": 28
+  },
+  "notice": "Base FICTÍCIA para os mocks, no formato do Knowledge Builder (nome técnico + unidade + 11 campos de enriquecimento). Não representa o catálogo real.",
+  "items": [
+    {
+      "code": "MB-001",
+      "technical_name": "Rack padrão 19\" 44U",
+      "unit": "UN",
+      "technical_intent": "infraestrutura de rede",
+      "item_type": "equipamento",
+      "synonyms": [
+        "rack fechado 19\" 44U",
+        "rack de piso 19 polegadas 44U"
+      ],
+      "keywords": [
+        "rack",
+        "19 polegadas",
+        "44U",
+        "sala online",
+        "cpd"
+      ],
+      "typical_applications": [
+        "sala online de agência",
+        "acomodação de ativos de rede"
+      ],
+      "do_not_confuse_with": [
+        "rack de parede",
+        "bandeja para rack",
+        "organizador de cabos"
+      ],
+      "compatible_units": [
+        "UN"
+      ],
+      "contextual_query": "rack de piso fechado padrão 19 polegadas com 44U para sala online",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: altura em U definida pelo padrão do banco",
+      "dimensions": [
+        "19",
+        "44U"
+      ],
+      "metadata": {
+        "supply": "fornecido pelo banco (padrão corporativo)"
+      },
+      "enrichment": "curated"
+    },
+    {
+      "code": "MB-002",
+      "technical_name": "Câmera IP dome",
+      "unit": "UN",
+      "technical_intent": "segurança eletrônica",
+      "item_type": "equipamento",
+      "synonyms": [
+        "câmera dome IP",
+        "câmera de segurança IP tipo dome",
+        "câmera dome de rede"
+      ],
+      "keywords": [
+        "câmera",
+        "dome",
+        "ip",
+        "cftv"
+      ],
+      "typical_applications": [
+        "monitoramento interno de agência",
+        "expansão de CFTV"
+      ],
+      "do_not_confuse_with": [
+        "câmera bullet",
+        "suporte para câmera",
+        "caixa de passagem para câmera"
+      ],
+      "compatible_units": [
+        "UN"
+      ],
+      "contextual_query": "câmera de vigilância IP formato dome para CFTV de agência",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "supply": "fornecido pelo banco (programa CFTV)"
+      },
+      "enrichment": "curated"
+    },
+    {
+      "code": "MB-003",
+      "technical_name": "Switch gerenciável PoE 24 portas",
+      "unit": "UN",
+      "technical_intent": "infraestrutura de rede",
+      "item_type": "equipamento",
+      "synonyms": [
+        "switch PoE 24 portas",
+        "switch de rede gerenciável 24 portas PoE"
+      ],
+      "keywords": [
+        "switch",
+        "poe",
+        "24 portas",
+        "rede"
+      ],
+      "typical_applications": [
+        "alimentação de access points e câmeras IP",
+        "rede local de agência"
+      ],
+      "do_not_confuse_with": [
+        "patch panel 24 portas",
+        "conversor de mídia"
+      ],
+      "compatible_units": [
+        "UN"
+      ],
+      "contextual_query": "switch gerenciável com PoE e 24 portas para rede local",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: quantidade de portas definida pelo padrão",
+      "dimensions": [
+        "24"
+      ],
+      "metadata": {
+        "supply": "fornecido pelo banco (padrão de rede)"
+      },
+      "enrichment": "curated"
+    },
+    {
+      "code": "MB-004",
+      "technical_name": "Access point Wi-Fi corporativo",
+      "unit": "UN",
+      "technical_intent": "infraestrutura de rede",
+      "item_type": "equipamento",
+      "synonyms": [
+        "ponto de acesso wi-fi",
+        "access point wireless",
+        "AP wi-fi corporativo"
+      ],
+      "keywords": [
+        "access point",
+        "wi-fi",
+        "wireless",
+        "ap"
+      ],
+      "typical_applications": [
+        "ampliação Wi-Fi",
+        "cobertura de rede sem fio"
+      ],
+      "do_not_confuse_with": [
+        "roteador doméstico",
+        "repetidor de sinal"
+      ],
+      "compatible_units": [
+        "UN"
+      ],
+      "contextual_query": "ponto de acesso de rede sem fio padrão corporativo",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "supply": "fornecido pelo banco (programa Ampliação Wi-Fi)"
+      },
+      "enrichment": "curated"
+    },
+    {
+      "code": "MB-005",
+      "technical_name": "Leitor biométrico de controle de acesso",
+      "unit": "UN",
+      "technical_intent": "segurança eletrônica",
+      "item_type": "equipamento",
+      "synonyms": [
+        "leitor de biometria",
+        "leitor biométrico de acesso"
+      ],
+      "keywords": [
+        "biometria",
+        "controle de acesso",
+        "leitor"
+      ],
+      "typical_applications": [
+        "portaria",
+        "controle de acesso a áreas restritas"
+      ],
+      "do_not_confuse_with": [
+        "fechadura eletromagnética",
+        "botoeira de saída"
+      ],
+      "compatible_units": [
+        "UN"
+      ],
+      "contextual_query": "leitor biométrico para controle de acesso de pessoas",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "supply": "fornecido pelo banco (segurança)"
+      },
+      "enrichment": "curated"
+    },
+    {
+      "code": "MB-006",
+      "technical_name": "Rack de parede 19\" 12U",
+      "unit": "UN",
+      "technical_intent": "cabeamento estruturado e rede",
+      "item_type": "material",
+      "synonyms": [],
+      "keywords": [
+        "rack",
+        "parede",
+        "19",
+        "12u"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [
+        "Rack padrão 19\" 44U"
+      ],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Rack de parede 19\" 12U (cabeamento estruturado e rede)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "19",
+        "12u"
+      ],
+      "metadata": {
+        "supply": "fornecido pelo banco (padrão corporativo)"
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "MB-007",
+      "technical_name": "Câmera IP bullet 4MP",
+      "unit": "UN",
+      "technical_intent": "segurança eletrônica",
+      "item_type": "equipamento",
+      "synonyms": [
+        "câmera bullet IP 4MP",
+        "câmera de segurança IP tipo bullet"
+      ],
+      "keywords": [
+        "câmera",
+        "bullet",
+        "ip",
+        "4mp",
+        "cftv"
+      ],
+      "typical_applications": [
+        "monitoramento externo de agência",
+        "fachada e estacionamento"
+      ],
+      "do_not_confuse_with": [
+        "câmera dome",
+        "suporte para câmera"
+      ],
+      "compatible_units": [
+        "UN"
+      ],
+      "contextual_query": "câmera de vigilância IP formato bullet 4MP para área externa",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: resolução definida pelo programa CFTV",
+      "dimensions": [
+        "4MP"
+      ],
+      "metadata": {
+        "supply": "fornecido pelo banco (programa CFTV)"
+      },
+      "enrichment": "curated"
+    },
+    {
+      "code": "MB-008",
+      "technical_name": "Gravador digital de vídeo NVR 16 canais",
+      "unit": "UN",
+      "technical_intent": "segurança eletrônica",
+      "item_type": "equipamento",
+      "synonyms": [],
+      "keywords": [
+        "gravador",
+        "digital",
+        "video",
+        "nvr",
+        "16",
+        "canais"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Gravador digital de vídeo NVR 16 canais (segurança eletrônica)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "16"
+      ],
+      "metadata": {
+        "supply": "fornecido pelo banco (programa CFTV)"
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "MB-009",
+      "technical_name": "Monitor LED 24\" para CFTV",
+      "unit": "UN",
+      "technical_intent": "segurança eletrônica",
+      "item_type": "equipamento",
+      "synonyms": [],
+      "keywords": [
+        "monitor",
+        "led",
+        "24",
+        "cftv"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Monitor LED 24\" para CFTV (segurança eletrônica)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "24"
+      ],
+      "metadata": {
+        "supply": "fornecido pelo banco (programa CFTV)"
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "MB-010",
+      "technical_name": "Nobreak senoidal 3 kVA",
+      "unit": "UN",
+      "technical_intent": "instalações elétricas",
+      "item_type": "material",
+      "synonyms": [
+        "ups senoidal 3 kva"
+      ],
+      "keywords": [
+        "nobreak",
+        "senoidal",
+        "3",
+        "kva"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Nobreak senoidal 3 kVA (instalações elétricas)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "3"
+      ],
+      "metadata": {
+        "supply": "fornecido pelo banco (padrão de energia)"
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "MB-011",
+      "technical_name": "Patch panel 24 portas cat. 6",
+      "unit": "UN",
+      "technical_intent": "cabeamento estruturado e rede",
+      "item_type": "material",
+      "synonyms": [],
+      "keywords": [
+        "patch",
+        "panel",
+        "24",
+        "portas",
+        "cat",
+        "6"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Patch panel 24 portas cat. 6 (cabeamento estruturado e rede)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "24",
+        "6"
+      ],
+      "metadata": {
+        "supply": "fornecido pelo banco (padrão de rede)"
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "MB-012",
+      "technical_name": "Telefone IP corporativo",
+      "unit": "UN",
+      "technical_intent": "equipamentos e mobiliário de agência",
+      "item_type": "equipamento",
+      "synonyms": [],
+      "keywords": [
+        "telefone",
+        "ip",
+        "corporativo"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Telefone IP corporativo (equipamentos e mobiliário de agência)",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "supply": "fornecido pelo banco (telefonia)"
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "MB-013",
+      "technical_name": "Central de alarme monitorada",
+      "unit": "UN",
+      "technical_intent": "segurança eletrônica",
+      "item_type": "equipamento",
+      "synonyms": [],
+      "keywords": [
+        "central",
+        "alarme",
+        "monitorada"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Central de alarme monitorada (segurança eletrônica)",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "supply": "fornecido pelo banco (segurança)"
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "MB-014",
+      "technical_name": "Sensor de presença infravermelho para alarme",
+      "unit": "UN",
+      "technical_intent": "segurança eletrônica",
+      "item_type": "equipamento",
+      "synonyms": [],
+      "keywords": [
+        "sensor",
+        "presenca",
+        "infravermelho",
+        "alarme"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Sensor de presença infravermelho para alarme (segurança eletrônica)",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "supply": "fornecido pelo banco (segurança)"
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "MB-015",
+      "technical_name": "Fechadura eletromagnética 150 kgf",
+      "unit": "UN",
+      "technical_intent": "segurança eletrônica",
+      "item_type": "equipamento",
+      "synonyms": [],
+      "keywords": [
+        "fechadura",
+        "eletromagnetica",
+        "150",
+        "kgf"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Fechadura eletromagnética 150 kgf (segurança eletrônica)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "150"
+      ],
+      "metadata": {
+        "supply": "fornecido pelo banco (segurança)"
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "MB-016",
+      "technical_name": "Botoeira de saída inox",
+      "unit": "UN",
+      "technical_intent": "segurança eletrônica",
+      "item_type": "equipamento",
+      "synonyms": [],
+      "keywords": [
+        "botoeira",
+        "saida",
+        "inox"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Botoeira de saída inox (segurança eletrônica)",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "supply": "fornecido pelo banco (segurança)"
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "MB-017",
+      "technical_name": "Porta giratória detectora de metais",
+      "unit": "UN",
+      "technical_intent": "segurança eletrônica",
+      "item_type": "equipamento",
+      "synonyms": [],
+      "keywords": [
+        "porta",
+        "giratoria",
+        "detectora",
+        "metais"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Porta giratória detectora de metais (segurança eletrônica)",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "supply": "fornecido pelo banco (segurança)"
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "MB-018",
+      "technical_name": "Cofre boca de lobo",
+      "unit": "UN",
+      "technical_intent": "segurança eletrônica",
+      "item_type": "equipamento",
+      "synonyms": [],
+      "keywords": [
+        "cofre",
+        "boca",
+        "lobo"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Cofre boca de lobo (segurança eletrônica)",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "supply": "fornecido pelo banco (tesouraria)"
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "MB-019",
+      "technical_name": "Terminal de autoatendimento",
+      "unit": "UN",
+      "technical_intent": "equipamentos e mobiliário de agência",
+      "item_type": "equipamento",
+      "synonyms": [],
+      "keywords": [
+        "terminal",
+        "autoatendimento"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Terminal de autoatendimento (equipamentos e mobiliário de agência)",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "supply": "fornecido pelo banco (autoatendimento)"
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "MB-020",
+      "technical_name": "Gerador de senhas de atendimento",
+      "unit": "UN",
+      "technical_intent": "uso geral",
+      "item_type": "material",
+      "synonyms": [],
+      "keywords": [
+        "gerador",
+        "senhas",
+        "atendimento"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Gerador de senhas de atendimento (uso geral)",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "supply": "fornecido pelo banco (atendimento)"
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "MB-021",
+      "technical_name": "Painel de chamada de senhas LED",
+      "unit": "UN",
+      "technical_intent": "uso geral",
+      "item_type": "material",
+      "synonyms": [],
+      "keywords": [
+        "painel",
+        "chamada",
+        "senhas",
+        "led"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Painel de chamada de senhas LED (uso geral)",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "supply": "fornecido pelo banco (atendimento)"
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "MB-022",
+      "technical_name": "Fragmentadora de papel",
+      "unit": "UN",
+      "technical_intent": "equipamentos e mobiliário de agência",
+      "item_type": "equipamento",
+      "synonyms": [],
+      "keywords": [
+        "fragmentadora",
+        "papel"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Fragmentadora de papel (equipamentos e mobiliário de agência)",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "supply": "fornecido pelo banco (mobiliário)"
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "MB-023",
+      "technical_name": "Cadeira giratória para caixa",
+      "unit": "UN",
+      "technical_intent": "equipamentos e mobiliário de agência",
+      "item_type": "equipamento",
+      "synonyms": [],
+      "keywords": [
+        "cadeira",
+        "giratoria",
+        "caixa"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Cadeira giratória para caixa (equipamentos e mobiliário de agência)",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "supply": "fornecido pelo banco (mobiliário)"
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "MB-024",
+      "technical_name": "Mesa de atendimento em L",
+      "unit": "UN",
+      "technical_intent": "equipamentos e mobiliário de agência",
+      "item_type": "equipamento",
+      "synonyms": [],
+      "keywords": [
+        "mesa",
+        "atendimento"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Mesa de atendimento em L (equipamentos e mobiliário de agência)",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "supply": "fornecido pelo banco (mobiliário)"
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "MB-025",
+      "technical_name": "Armário de aço com 2 portas",
+      "unit": "UN",
+      "technical_intent": "equipamentos e mobiliário de agência",
+      "item_type": "equipamento",
+      "synonyms": [],
+      "keywords": [
+        "armario",
+        "aco",
+        "2",
+        "portas"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Armário de aço com 2 portas (equipamentos e mobiliário de agência)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "2"
+      ],
+      "metadata": {
+        "supply": "fornecido pelo banco (mobiliário)"
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "MB-026",
+      "technical_name": "Impressora multifuncional corporativa",
+      "unit": "UN",
+      "technical_intent": "equipamentos e mobiliário de agência",
+      "item_type": "equipamento",
+      "synonyms": [],
+      "keywords": [
+        "impressora",
+        "multifuncional",
+        "corporativa"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Impressora multifuncional corporativa (equipamentos e mobiliário de agência)",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "supply": "fornecido pelo banco (TI)"
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "MB-027",
+      "technical_name": "Leitor de código de barras",
+      "unit": "UN",
+      "technical_intent": "equipamentos e mobiliário de agência",
+      "item_type": "equipamento",
+      "synonyms": [],
+      "keywords": [
+        "leitor",
+        "codigo",
+        "barras"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [
+        "Leitor biométrico de controle de acesso"
+      ],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Leitor de código de barras (equipamentos e mobiliário de agência)",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "supply": "fornecido pelo banco (TI)"
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "MB-028",
+      "technical_name": "Totem dispensador de álcool em gel",
+      "unit": "UN",
+      "technical_intent": "equipamentos e mobiliário de agência",
+      "item_type": "equipamento",
+      "synonyms": [],
+      "keywords": [
+        "totem",
+        "dispensador",
+        "alcool",
+        "gel"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Totem dispensador de álcool em gel (equipamentos e mobiliário de agência)",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "supply": "fornecido pelo banco (mobiliário)"
+      },
+      "enrichment": "rules"
+    }
+  ]
+}

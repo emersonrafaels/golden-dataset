@@ -1,0 +1,94 @@
+# =====================================================================================
+# Regras do Knowledge Builder MOCK.
+#
+# O Knowledge Builder real usa um LLM para enriquecer cada item da base de origem (que
+# chega só com nome técnico e unidade) com os 11 campos da KB. Este mock reproduz esse
+# formato com regras determinísticas:
+#   - itens com enriquecimento curado (data/sources/curated_enrichment.json) usam a
+#     curadoria, como se fosse a resposta validada do LLM;
+#   - os demais recebem intenção, tipo, sinônimos e unidades compatíveis pelas regras
+#     abaixo; dimensões e palavras-chave saem do próprio nome técnico.
+#
+# Mudar este arquivo muda a impressão digital das KBs: elas são reconstruídas na
+# próxima execução (como a "mudança nas bases" da arquitetura).
+# =====================================================================================
+
+# Grupos de termos equivalentes. Se o nome técnico contém um termo do grupo, o mock
+# gera um sinônimo trocando-o pelos demais termos do grupo.
+[synonyms]
+groups = [
+    ["locação", "aluguel"],
+    ["drywall", "gesso acartonado"],
+    ["cabo de rede", "cabo de dados"],
+    ["ponto de rede", "ponto de lógica", "ponto de dados"],
+    ["câmera", "câmera de segurança"],
+    ["access point", "ponto de acesso wi-fi"],
+    ["nobreak", "ups"],
+    ["eletrocalha", "calha elétrica"],
+    ["haste de aterramento", "haste copperweld"],
+    ["persiana rolô", "cortina rolô"],
+    ["piso vinílico", "piso vinil"],
+    ["forro mineral", "forro de fibra mineral"],
+    ["caçamba", "container de entulho"],
+]
+
+# Intenção técnica e tipo do item: a primeira regra cujo termo aparece no nome vence.
+[[intents]]
+terms = ["locação", "aluguel"]
+technical_intent = "locação de equipamento"
+item_type = "locação"
+
+[[intents]]
+terms = ["mobilização", "desmobilização", "limpeza", "entulho", "demolição"]
+technical_intent = "administração e serviços gerais de obra"
+item_type = "serviço"
+
+[[intents]]
+terms = ["câmera", "cftv", "nvr", "alarme", "sensor de presença infravermelho", "biométrico", "fechadura", "botoeira", "porta giratória", "cofre"]
+technical_intent = "segurança eletrônica"
+item_type = "equipamento"
+
+[[intents]]
+terms = ["cabo de rede", "patch", "fibra", "rj45", "ponto de rede", "ponto de telefone", "rack", "switch", "access point"]
+technical_intent = "cabeamento estruturado e rede"
+item_type = "material"
+
+[[intents]]
+terms = ["luminária", "refletor", "fita led", "emergência"]
+technical_intent = "iluminação"
+item_type = "material"
+
+[[intents]]
+terms = ["tomada", "interruptor", "disjuntor", "quadro", "eletroduto", "eletrocalha", "perfilado", "cabo flexível", "aterramento", "ponto de elétrica", "ponto de iluminação", "sensor de presença", "nobreak"]
+technical_intent = "instalações elétricas"
+item_type = "material"
+
+[[intents]]
+terms = ["parede", "alvenaria", "divisória", "forro", "porta", "piso", "revestimento", "pintura", "carpete", "rodapé", "impermeabilização", "contrapiso", "argamassa", "concreto", "película", "adesivo", "persiana"]
+technical_intent = "obras civis e acabamentos"
+item_type = "serviço"
+
+[[intents]]
+terms = ["terminal", "senha", "fragmentadora", "cadeira", "mesa", "armário", "impressora", "leitor", "telefone", "monitor", "totem"]
+technical_intent = "equipamentos e mobiliário de agência"
+item_type = "equipamento"
+
+[default_intent]
+technical_intent = "uso geral"
+item_type = "material"
+
+# Unidades compatíveis por unidade de origem (formas canônicas de [matching.unit_aliases]).
+[unit_families]
+un = ["UN", "PC", "CJ"]
+m = ["M"]
+m2 = ["M2"]
+m3 = ["M3"]
+pt = ["PT", "UN"]
+dia = ["DIA", "MES"]
+mes = ["MES", "DIA"]
+vb = ["VB"]
+kg = ["KG"]
+
+# Limite de itens "parecidos" (mesmo termo inicial) citados em do_not_confuse_with.
+[siblings]
+max_per_item = 3

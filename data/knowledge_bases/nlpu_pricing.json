@@ -1,0 +1,772 @@
+{
+  "agent": "nlpu_pricing",
+  "catalog": "Base de itens NLPU Pricing (itens previstos para entrar na LPU)",
+  "version": "20261128-f96f9156",
+  "fingerprint": "e1115394f31fa90b35ccecf567ba72fb1006b32f5115a799a29d9b9172690185",
+  "built_at": "2026-11-28T11:42:34.268592Z",
+  "builder": "mock-knowledge-builder/1",
+  "source": {
+    "file": "data/sources/nlpu_pricing_items.csv",
+    "sha256": "f96f9156c7c14bcc079146d8238f2d042ee806a6eeaa43b652e8abdbc711926f",
+    "items": 24
+  },
+  "notice": "Base FICTÍCIA para os mocks, no formato do Knowledge Builder (nome técnico + unidade + 11 campos de enriquecimento). Não representa o catálogo real.",
+  "items": [
+    {
+      "code": "NP-001",
+      "technical_name": "Luminária LED embutir 60x60",
+      "unit": "UN",
+      "technical_intent": "iluminação",
+      "item_type": "material",
+      "synonyms": [
+        "luminária de embutir LED 60x60",
+        "painel LED de embutir 60x60"
+      ],
+      "keywords": [
+        "luminária",
+        "led",
+        "embutir",
+        "60x60",
+        "forro modular"
+      ],
+      "typical_applications": [
+        "iluminação de salão de atendimento",
+        "forro modular 625x625"
+      ],
+      "do_not_confuse_with": [
+        "luminária de sobrepor",
+        "plafon de sobrepor",
+        "refletor LED"
+      ],
+      "compatible_units": [
+        "UN"
+      ],
+      "contextual_query": "luminária LED de embutir em forro modular 60x60",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: módulo do forro exige 60x60",
+      "dimensions": [
+        "60x60"
+      ],
+      "metadata": {
+        "reference_price": 189.9
+      },
+      "enrichment": "curated"
+    },
+    {
+      "code": "NP-002",
+      "technical_name": "Tomada 2P+T 20A",
+      "unit": "UN",
+      "technical_intent": "instalações elétricas",
+      "item_type": "material",
+      "synonyms": [
+        "tomada de 20A 2P+T",
+        "tomada padrão NBR 14136 20A"
+      ],
+      "keywords": [
+        "tomada",
+        "2p+t",
+        "20a",
+        "nbr 14136"
+      ],
+      "typical_applications": [
+        "pontos de força de estação de trabalho"
+      ],
+      "do_not_confuse_with": [
+        "plugue macho",
+        "extensão elétrica"
+      ],
+      "compatible_units": [
+        "UN",
+        "PT"
+      ],
+      "contextual_query": "tomada de embutir 2P+T de 20A padrão brasileiro",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: corrente nominal deve ser 20A",
+      "dimensions": [
+        "20A"
+      ],
+      "metadata": {
+        "reference_price": 32.5
+      },
+      "enrichment": "curated"
+    },
+    {
+      "code": "NP-003",
+      "technical_name": "Eletroduto rígido PVC 3/4\"",
+      "unit": "M",
+      "technical_intent": "instalações elétricas",
+      "item_type": "material",
+      "synonyms": [
+        "eletroduto PVC rígido 3/4 polegada",
+        "eletroduto rígido de PVC 3/4"
+      ],
+      "keywords": [
+        "eletroduto",
+        "pvc",
+        "rígido",
+        "3/4"
+      ],
+      "typical_applications": [
+        "infraestrutura aparente de elétrica e dados"
+      ],
+      "do_not_confuse_with": [
+        "eletroduto corrugado",
+        "eletrocalha"
+      ],
+      "compatible_units": [
+        "M"
+      ],
+      "contextual_query": "eletroduto rígido em PVC de 3/4 de polegada para infraestrutura",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "reference_price": 9.8
+      },
+      "enrichment": "curated"
+    },
+    {
+      "code": "NP-004",
+      "technical_name": "Película de controle solar para vidro",
+      "unit": "M2",
+      "technical_intent": "acabamentos",
+      "item_type": "material",
+      "synonyms": [
+        "película solar",
+        "insulfilm"
+      ],
+      "keywords": [
+        "película",
+        "controle solar",
+        "vidro"
+      ],
+      "typical_applications": [
+        "fachada envidraçada de agência"
+      ],
+      "do_not_confuse_with": [
+        "vidro laminado",
+        "persiana"
+      ],
+      "compatible_units": [
+        "M2"
+      ],
+      "contextual_query": "película de controle solar aplicada em vidro de fachada",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "reference_price": 85.0
+      },
+      "enrichment": "curated"
+    },
+    {
+      "code": "NP-005",
+      "technical_name": "Tomada 2P+T 10A",
+      "unit": "UN",
+      "technical_intent": "instalações elétricas",
+      "item_type": "material",
+      "synonyms": [],
+      "keywords": [
+        "tomada",
+        "2p",
+        "10a"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [
+        "Tomada 2P+T 20A"
+      ],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Tomada 2P+T 10A (instalações elétricas)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "2p",
+        "10a"
+      ],
+      "metadata": {
+        "reference_price": 24.9
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "NP-006",
+      "technical_name": "Luminária LED de sobrepor 30x30",
+      "unit": "UN",
+      "technical_intent": "iluminação",
+      "item_type": "material",
+      "synonyms": [],
+      "keywords": [
+        "luminaria",
+        "led",
+        "sobrepor",
+        "30x30"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [
+        "Luminária LED embutir 60x60",
+        "Luminária de emergência LED 30 leds"
+      ],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Luminária LED de sobrepor 30x30 (iluminação)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "30x30"
+      ],
+      "metadata": {
+        "reference_price": 119.0
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "NP-007",
+      "technical_name": "Eletroduto corrugado PVC 3/4\"",
+      "unit": "M",
+      "technical_intent": "instalações elétricas",
+      "item_type": "material",
+      "synonyms": [],
+      "keywords": [
+        "eletroduto",
+        "corrugado",
+        "pvc",
+        "3",
+        "4"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [
+        "Eletroduto rígido PVC 3/4\""
+      ],
+      "compatible_units": [
+        "M"
+      ],
+      "contextual_query": "Eletroduto corrugado PVC 3/4\" (instalações elétricas)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "3",
+        "4"
+      ],
+      "metadata": {
+        "reference_price": 4.7
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "NP-008",
+      "technical_name": "Interruptor simples 10A",
+      "unit": "UN",
+      "technical_intent": "instalações elétricas",
+      "item_type": "material",
+      "synonyms": [],
+      "keywords": [
+        "interruptor",
+        "simples",
+        "10a"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [
+        "Interruptor paralelo 10A"
+      ],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Interruptor simples 10A (instalações elétricas)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "10a"
+      ],
+      "metadata": {
+        "reference_price": 18.4
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "NP-009",
+      "technical_name": "Interruptor paralelo 10A",
+      "unit": "UN",
+      "technical_intent": "instalações elétricas",
+      "item_type": "material",
+      "synonyms": [],
+      "keywords": [
+        "interruptor",
+        "paralelo",
+        "10a"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [
+        "Interruptor simples 10A"
+      ],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Interruptor paralelo 10A (instalações elétricas)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "10a"
+      ],
+      "metadata": {
+        "reference_price": 22.1
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "NP-010",
+      "technical_name": "Disjuntor monopolar 20A",
+      "unit": "UN",
+      "technical_intent": "instalações elétricas",
+      "item_type": "material",
+      "synonyms": [],
+      "keywords": [
+        "disjuntor",
+        "monopolar",
+        "20a"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Disjuntor monopolar 20A (instalações elétricas)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "20a"
+      ],
+      "metadata": {
+        "reference_price": 27.6
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "NP-011",
+      "technical_name": "Quadro de distribuição de embutir 24 disjuntores",
+      "unit": "UN",
+      "technical_intent": "instalações elétricas",
+      "item_type": "material",
+      "synonyms": [],
+      "keywords": [
+        "quadro",
+        "distribuicao",
+        "embutir",
+        "24",
+        "disjuntores"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Quadro de distribuição de embutir 24 disjuntores (instalações elétricas)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "24"
+      ],
+      "metadata": {
+        "reference_price": 412.0
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "NP-012",
+      "technical_name": "Eletrocalha perfurada 100x50 mm",
+      "unit": "M",
+      "technical_intent": "instalações elétricas",
+      "item_type": "material",
+      "synonyms": [
+        "calha elétrica perfurada 100x50 mm"
+      ],
+      "keywords": [
+        "eletrocalha",
+        "perfurada",
+        "100x50",
+        "mm"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "M"
+      ],
+      "contextual_query": "Eletrocalha perfurada 100x50 mm (instalações elétricas)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "100x50"
+      ],
+      "metadata": {
+        "reference_price": 46.3
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "NP-013",
+      "technical_name": "Perfilado perfurado 38x38 mm",
+      "unit": "M",
+      "technical_intent": "instalações elétricas",
+      "item_type": "material",
+      "synonyms": [],
+      "keywords": [
+        "perfilado",
+        "perfurado",
+        "38x38",
+        "mm"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "M"
+      ],
+      "contextual_query": "Perfilado perfurado 38x38 mm (instalações elétricas)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "38x38"
+      ],
+      "metadata": {
+        "reference_price": 21.8
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "NP-014",
+      "technical_name": "Persiana rolô blackout",
+      "unit": "M2",
+      "technical_intent": "obras civis e acabamentos",
+      "item_type": "serviço",
+      "synonyms": [
+        "cortina rolô blackout"
+      ],
+      "keywords": [
+        "persiana",
+        "rolo",
+        "blackout"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "M2"
+      ],
+      "contextual_query": "Persiana rolô blackout (obras civis e acabamentos)",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "reference_price": 138.0
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "NP-015",
+      "technical_name": "Adesivo jateado para vidro",
+      "unit": "M2",
+      "technical_intent": "obras civis e acabamentos",
+      "item_type": "serviço",
+      "synonyms": [],
+      "keywords": [
+        "adesivo",
+        "jateado",
+        "vidro"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "M2"
+      ],
+      "contextual_query": "Adesivo jateado para vidro (obras civis e acabamentos)",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "reference_price": 62.0
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "NP-016",
+      "technical_name": "Placa de sinalização de emergência fotoluminescente",
+      "unit": "UN",
+      "technical_intent": "iluminação",
+      "item_type": "material",
+      "synonyms": [],
+      "keywords": [
+        "placa",
+        "sinalizacao",
+        "emergencia",
+        "fotoluminescente"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Placa de sinalização de emergência fotoluminescente (iluminação)",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "reference_price": 29.9
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "NP-017",
+      "technical_name": "Luminária de emergência LED 30 leds",
+      "unit": "UN",
+      "technical_intent": "iluminação",
+      "item_type": "material",
+      "synonyms": [],
+      "keywords": [
+        "luminaria",
+        "emergencia",
+        "led",
+        "30",
+        "leds"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [
+        "Luminária LED embutir 60x60",
+        "Luminária LED de sobrepor 30x30"
+      ],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Luminária de emergência LED 30 leds (iluminação)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "30"
+      ],
+      "metadata": {
+        "reference_price": 54.0
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "NP-018",
+      "technical_name": "Sensor de presença de teto 360°",
+      "unit": "UN",
+      "technical_intent": "instalações elétricas",
+      "item_type": "material",
+      "synonyms": [],
+      "keywords": [
+        "sensor",
+        "presenca",
+        "teto",
+        "360"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Sensor de presença de teto 360° (instalações elétricas)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "360"
+      ],
+      "metadata": {
+        "reference_price": 67.5
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "NP-019",
+      "technical_name": "Fita LED 12V para sanca",
+      "unit": "M",
+      "technical_intent": "iluminação",
+      "item_type": "material",
+      "synonyms": [],
+      "keywords": [
+        "fita",
+        "led",
+        "12v",
+        "sanca"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "M"
+      ],
+      "contextual_query": "Fita LED 12V para sanca (iluminação)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "12v"
+      ],
+      "metadata": {
+        "reference_price": 38.0
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "NP-020",
+      "technical_name": "Refletor LED 50W",
+      "unit": "UN",
+      "technical_intent": "iluminação",
+      "item_type": "material",
+      "synonyms": [],
+      "keywords": [
+        "refletor",
+        "led",
+        "50w"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Refletor LED 50W (iluminação)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "50w"
+      ],
+      "metadata": {
+        "reference_price": 96.0
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "NP-021",
+      "technical_name": "Carpete em placas 50x50",
+      "unit": "M2",
+      "technical_intent": "obras civis e acabamentos",
+      "item_type": "serviço",
+      "synonyms": [],
+      "keywords": [
+        "carpete",
+        "placas",
+        "50x50"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "M2"
+      ],
+      "contextual_query": "Carpete em placas 50x50 (obras civis e acabamentos)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "50x50"
+      ],
+      "metadata": {
+        "reference_price": 129.0
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "NP-022",
+      "technical_name": "Piso vinílico em réguas",
+      "unit": "M2",
+      "technical_intent": "obras civis e acabamentos",
+      "item_type": "serviço",
+      "synonyms": [
+        "piso vinil em réguas"
+      ],
+      "keywords": [
+        "piso",
+        "vinilico",
+        "reguas"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "M2"
+      ],
+      "contextual_query": "Piso vinílico em réguas (obras civis e acabamentos)",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "reference_price": 149.0
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "NP-023",
+      "technical_name": "Rodapé de poliestireno 7 cm",
+      "unit": "M",
+      "technical_intent": "obras civis e acabamentos",
+      "item_type": "serviço",
+      "synonyms": [],
+      "keywords": [
+        "rodape",
+        "poliestireno",
+        "7",
+        "cm"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "M"
+      ],
+      "contextual_query": "Rodapé de poliestireno 7 cm (obras civis e acabamentos)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "7"
+      ],
+      "metadata": {
+        "reference_price": 19.5
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "NP-024",
+      "technical_name": "Forro mineral 625x625",
+      "unit": "M2",
+      "technical_intent": "obras civis e acabamentos",
+      "item_type": "serviço",
+      "synonyms": [
+        "forro de fibra mineral 625x625"
+      ],
+      "keywords": [
+        "forro",
+        "mineral",
+        "625x625"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "M2"
+      ],
+      "contextual_query": "Forro mineral 625x625 (obras civis e acabamentos)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "625x625"
+      ],
+      "metadata": {
+        "reference_price": 98.0
+      },
+      "enrichment": "rules"
+    }
+  ]
+}

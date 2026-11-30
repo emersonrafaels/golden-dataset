@@ -1,0 +1,1524 @@
+{
+  "agent": "lpu",
+  "catalog": "Base de itens LPU (Lista de Preços Unitários)",
+  "version": "20261128-a4c556a0",
+  "fingerprint": "46bb4a896e6a0a40502aca63efee1ece3cc2ef4ba825c4d24794abb1fd77a005",
+  "built_at": "2026-11-28T11:42:34.348599Z",
+  "builder": "mock-knowledge-builder/1",
+  "source": {
+    "file": "data/sources/lpu_items.csv",
+    "sha256": "a4c556a0070c7d76e7cf2cbd5044dcf39c4265b03fb65c74d16b091356bee2b4",
+    "items": 43
+  },
+  "notice": "Base FICTÍCIA para os mocks, no formato do Knowledge Builder (nome técnico + unidade + 11 campos de enriquecimento). Não representa o catálogo real.",
+  "items": [
+    {
+      "code": "LPU-0101",
+      "technical_name": "Cabo de rede UTP cat. 6",
+      "unit": "M",
+      "technical_intent": "cabeamento estruturado",
+      "item_type": "material",
+      "synonyms": [
+        "cabo UTP categoria 6",
+        "cabo de dados UTP cat 6"
+      ],
+      "keywords": [
+        "cabo",
+        "utp",
+        "cat 6",
+        "rede",
+        "dados"
+      ],
+      "typical_applications": [
+        "cabeamento de pontos de rede",
+        "ampliação Wi-Fi"
+      ],
+      "do_not_confuse_with": [
+        "cabo coaxial",
+        "cabo de fibra óptica",
+        "patch cord"
+      ],
+      "compatible_units": [
+        "M"
+      ],
+      "contextual_query": "cabo de par trançado UTP categoria 6 para cabeamento estruturado",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "lpu_code": "LPU-ELE-0101",
+        "price_southeast": 4.9,
+        "price_south": 5.1,
+        "price_northeast": 5.4
+      },
+      "enrichment": "curated"
+    },
+    {
+      "code": "LPU-0102",
+      "technical_name": "Ponto de rede cat. 6",
+      "unit": "PT",
+      "technical_intent": "cabeamento estruturado",
+      "item_type": "serviço",
+      "synonyms": [
+        "ponto de lógica",
+        "ponto de dados",
+        "ponto de rede estruturada"
+      ],
+      "keywords": [
+        "ponto",
+        "rede",
+        "lógica",
+        "dados",
+        "cat 6"
+      ],
+      "typical_applications": [
+        "estação de trabalho",
+        "atendimento"
+      ],
+      "do_not_confuse_with": [
+        "ponto de elétrica",
+        "ponto de telefone analógico"
+      ],
+      "compatible_units": [
+        "PT",
+        "UN"
+      ],
+      "contextual_query": "instalação de ponto de rede categoria 6 com tomada RJ45",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "lpu_code": "LPU-ELE-0102",
+        "price_southeast": 285.0,
+        "price_south": 298.0,
+        "price_northeast": 312.0
+      },
+      "enrichment": "curated"
+    },
+    {
+      "code": "LPU-0103",
+      "technical_name": "Cabo de rede UTP cat. 5e",
+      "unit": "M",
+      "technical_intent": "cabeamento estruturado e rede",
+      "item_type": "material",
+      "synonyms": [
+        "cabo de dados utp cat. 5e"
+      ],
+      "keywords": [
+        "cabo",
+        "rede",
+        "utp",
+        "cat",
+        "5e"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [
+        "Cabo de rede UTP cat. 6",
+        "Cabo flexível 4 mm²",
+        "Cabo flexível 2,5 mm²"
+      ],
+      "compatible_units": [
+        "M"
+      ],
+      "contextual_query": "Cabo de rede UTP cat. 5e (cabeamento estruturado e rede)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "5e"
+      ],
+      "metadata": {
+        "lpu_code": "LPU-ELE-0103",
+        "price_southeast": 3.6,
+        "price_south": 3.8,
+        "price_northeast": 4.1
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "LPU-0104",
+      "technical_name": "Patch cord cat. 6 1,5 m",
+      "unit": "UN",
+      "technical_intent": "cabeamento estruturado e rede",
+      "item_type": "material",
+      "synonyms": [],
+      "keywords": [
+        "patch",
+        "cord",
+        "cat",
+        "6",
+        "1",
+        "5"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Patch cord cat. 6 1,5 m (cabeamento estruturado e rede)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "6",
+        "1",
+        "5"
+      ],
+      "metadata": {
+        "lpu_code": "LPU-ELE-0104",
+        "price_southeast": 21.0,
+        "price_south": 22.5,
+        "price_northeast": 24.0
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "LPU-0105",
+      "technical_name": "Cabo de fibra óptica monomodo 4 vias",
+      "unit": "M",
+      "technical_intent": "cabeamento estruturado e rede",
+      "item_type": "material",
+      "synonyms": [],
+      "keywords": [
+        "cabo",
+        "fibra",
+        "optica",
+        "monomodo",
+        "4",
+        "vias"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [
+        "Cabo flexível 4 mm²",
+        "Cabo de rede UTP cat. 6",
+        "Cabo de rede UTP cat. 5e"
+      ],
+      "compatible_units": [
+        "M"
+      ],
+      "contextual_query": "Cabo de fibra óptica monomodo 4 vias (cabeamento estruturado e rede)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "4"
+      ],
+      "metadata": {
+        "lpu_code": "LPU-ELE-0105",
+        "price_southeast": 7.8,
+        "price_south": 8.2,
+        "price_northeast": 8.9
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "LPU-0106",
+      "technical_name": "Tomada RJ45 cat. 6",
+      "unit": "UN",
+      "technical_intent": "cabeamento estruturado e rede",
+      "item_type": "material",
+      "synonyms": [],
+      "keywords": [
+        "tomada",
+        "rj45",
+        "cat",
+        "6"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Tomada RJ45 cat. 6 (cabeamento estruturado e rede)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "rj45",
+        "6"
+      ],
+      "metadata": {
+        "lpu_code": "LPU-ELE-0106",
+        "price_southeast": 26.0,
+        "price_south": 27.0,
+        "price_northeast": 29.5
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "LPU-0107",
+      "technical_name": "Ponto de elétrica com tomada 2P+T",
+      "unit": "PT",
+      "technical_intent": "instalações elétricas",
+      "item_type": "material",
+      "synonyms": [],
+      "keywords": [
+        "ponto",
+        "eletrica",
+        "tomada",
+        "2p"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [
+        "Ponto de telefone",
+        "Ponto de iluminação",
+        "Ponto de rede cat. 6"
+      ],
+      "compatible_units": [
+        "PT",
+        "UN"
+      ],
+      "contextual_query": "Ponto de elétrica com tomada 2P+T (instalações elétricas)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "2p"
+      ],
+      "metadata": {
+        "lpu_code": "LPU-ELE-0107",
+        "price_southeast": 198.0,
+        "price_south": 205.0,
+        "price_northeast": 221.0
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "LPU-0108",
+      "technical_name": "Ponto de telefone",
+      "unit": "PT",
+      "technical_intent": "cabeamento estruturado e rede",
+      "item_type": "material",
+      "synonyms": [],
+      "keywords": [
+        "ponto",
+        "telefone"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [
+        "Ponto de iluminação",
+        "Ponto de rede cat. 6",
+        "Ponto de elétrica com tomada 2P+T"
+      ],
+      "compatible_units": [
+        "PT",
+        "UN"
+      ],
+      "contextual_query": "Ponto de telefone (cabeamento estruturado e rede)",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "lpu_code": "LPU-ELE-0108",
+        "price_southeast": 142.0,
+        "price_south": 150.0,
+        "price_northeast": 163.0
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "LPU-0109",
+      "technical_name": "Rack de parede 19\" 12U",
+      "unit": "UN",
+      "technical_intent": "cabeamento estruturado e rede",
+      "item_type": "material",
+      "synonyms": [],
+      "keywords": [
+        "rack",
+        "parede",
+        "19",
+        "12u"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Rack de parede 19\" 12U (cabeamento estruturado e rede)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "19",
+        "12u"
+      ],
+      "metadata": {
+        "lpu_code": "LPU-ELE-0109",
+        "price_southeast": 1180.0,
+        "price_south": 1215.0,
+        "price_northeast": 1290.0
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "LPU-0110",
+      "technical_name": "Eletrocalha lisa 100x50 mm",
+      "unit": "M",
+      "technical_intent": "instalações elétricas",
+      "item_type": "material",
+      "synonyms": [
+        "calha elétrica lisa 100x50 mm"
+      ],
+      "keywords": [
+        "eletrocalha",
+        "lisa",
+        "100x50",
+        "mm"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "M"
+      ],
+      "contextual_query": "Eletrocalha lisa 100x50 mm (instalações elétricas)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "100x50"
+      ],
+      "metadata": {
+        "lpu_code": "LPU-ELE-0110",
+        "price_southeast": 42.0,
+        "price_south": 44.0,
+        "price_northeast": 47.5
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "LPU-0201",
+      "technical_name": "Parede drywall",
+      "unit": "M2",
+      "technical_intent": "vedação interna",
+      "item_type": "serviço",
+      "synonyms": [
+        "parede removível",
+        "divisória em gesso acartonado",
+        "parede de gesso acartonado"
+      ],
+      "keywords": [
+        "drywall",
+        "gesso acartonado",
+        "divisória",
+        "parede"
+      ],
+      "typical_applications": [
+        "divisão de ambientes internos"
+      ],
+      "do_not_confuse_with": [
+        "forro de gesso",
+        "divisória de vidro",
+        "alvenaria"
+      ],
+      "compatible_units": [
+        "M2"
+      ],
+      "contextual_query": "parede de gesso acartonado com estrutura metálica para vedação interna",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "lpu_code": "LPU-CIV-0201",
+        "price_southeast": 138.0,
+        "price_south": 142.0,
+        "price_northeast": 151.0
+      },
+      "enrichment": "curated"
+    },
+    {
+      "code": "LPU-0202",
+      "technical_name": "Divisória de vidro temperado",
+      "unit": "M2",
+      "technical_intent": "obras civis e acabamentos",
+      "item_type": "serviço",
+      "synonyms": [],
+      "keywords": [
+        "divisoria",
+        "vidro",
+        "temperado"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "M2"
+      ],
+      "contextual_query": "Divisória de vidro temperado (obras civis e acabamentos)",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "lpu_code": "LPU-CIV-0202",
+        "price_southeast": 612.0,
+        "price_south": 640.0,
+        "price_northeast": 688.0
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "LPU-0203",
+      "technical_name": "Forro de gesso acartonado",
+      "unit": "M2",
+      "technical_intent": "obras civis e acabamentos",
+      "item_type": "serviço",
+      "synonyms": [
+        "forro de drywall"
+      ],
+      "keywords": [
+        "forro",
+        "gesso",
+        "acartonado"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "M2"
+      ],
+      "contextual_query": "Forro de gesso acartonado (obras civis e acabamentos)",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "lpu_code": "LPU-CIV-0203",
+        "price_southeast": 96.0,
+        "price_south": 99.0,
+        "price_northeast": 107.0
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "LPU-0204",
+      "technical_name": "Alvenaria de bloco cerâmico 14 cm",
+      "unit": "M2",
+      "technical_intent": "obras civis e acabamentos",
+      "item_type": "serviço",
+      "synonyms": [],
+      "keywords": [
+        "alvenaria",
+        "bloco",
+        "ceramico",
+        "14",
+        "cm"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "M2"
+      ],
+      "contextual_query": "Alvenaria de bloco cerâmico 14 cm (obras civis e acabamentos)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "14"
+      ],
+      "metadata": {
+        "lpu_code": "LPU-CIV-0204",
+        "price_southeast": 112.0,
+        "price_south": 118.0,
+        "price_northeast": 104.0
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "LPU-0205",
+      "technical_name": "Pintura látex PVA em parede",
+      "unit": "M2",
+      "technical_intent": "obras civis e acabamentos",
+      "item_type": "serviço",
+      "synonyms": [],
+      "keywords": [
+        "pintura",
+        "latex",
+        "pva",
+        "parede"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "M2"
+      ],
+      "contextual_query": "Pintura látex PVA em parede (obras civis e acabamentos)",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "lpu_code": "LPU-CIV-0205",
+        "price_southeast": 24.0,
+        "price_south": 25.5,
+        "price_northeast": 23.0
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "LPU-0206",
+      "technical_name": "Porta de madeira semi-oca 80x210 cm",
+      "unit": "UN",
+      "technical_intent": "obras civis e acabamentos",
+      "item_type": "serviço",
+      "synonyms": [],
+      "keywords": [
+        "porta",
+        "madeira",
+        "semi",
+        "oca",
+        "80x210",
+        "cm"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Porta de madeira semi-oca 80x210 cm (obras civis e acabamentos)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "80x210"
+      ],
+      "metadata": {
+        "lpu_code": "LPU-CIV-0206",
+        "price_southeast": 890.0,
+        "price_south": 915.0,
+        "price_northeast": 948.0
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "LPU-0207",
+      "technical_name": "Piso porcelanato 60x60",
+      "unit": "M2",
+      "technical_intent": "obras civis e acabamentos",
+      "item_type": "serviço",
+      "synonyms": [],
+      "keywords": [
+        "piso",
+        "porcelanato",
+        "60x60"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "M2"
+      ],
+      "contextual_query": "Piso porcelanato 60x60 (obras civis e acabamentos)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "60x60"
+      ],
+      "metadata": {
+        "lpu_code": "LPU-CIV-0207",
+        "price_southeast": 168.0,
+        "price_south": 174.0,
+        "price_northeast": 181.0
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "LPU-0208",
+      "technical_name": "Revestimento cerâmico de parede",
+      "unit": "M2",
+      "technical_intent": "obras civis e acabamentos",
+      "item_type": "serviço",
+      "synonyms": [],
+      "keywords": [
+        "revestimento",
+        "ceramico",
+        "parede"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "M2"
+      ],
+      "contextual_query": "Revestimento cerâmico de parede (obras civis e acabamentos)",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "lpu_code": "LPU-CIV-0208",
+        "price_southeast": 98.0,
+        "price_south": 102.0,
+        "price_northeast": 96.0
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "LPU-0209",
+      "technical_name": "Impermeabilização com manta asfáltica",
+      "unit": "M2",
+      "technical_intent": "obras civis e acabamentos",
+      "item_type": "serviço",
+      "synonyms": [],
+      "keywords": [
+        "impermeabilizacao",
+        "manta",
+        "asfaltica"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "M2"
+      ],
+      "contextual_query": "Impermeabilização com manta asfáltica (obras civis e acabamentos)",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "lpu_code": "LPU-CIV-0209",
+        "price_southeast": 88.0,
+        "price_south": 91.0,
+        "price_northeast": 95.0
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "LPU-0210",
+      "technical_name": "Demolição de alvenaria",
+      "unit": "M2",
+      "technical_intent": "administração e serviços gerais de obra",
+      "item_type": "serviço",
+      "synonyms": [],
+      "keywords": [
+        "demolicao",
+        "alvenaria"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "M2"
+      ],
+      "contextual_query": "Demolição de alvenaria (administração e serviços gerais de obra)",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "lpu_code": "LPU-CIV-0210",
+        "price_southeast": 41.0,
+        "price_south": 43.0,
+        "price_northeast": 38.0
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "LPU-0301",
+      "technical_name": "Locação de plataforma elevatória",
+      "unit": "DIA",
+      "technical_intent": "locação de equipamento",
+      "item_type": "locação",
+      "synonyms": [
+        "aluguel de plataforma",
+        "aluguel de plataforma elevatória",
+        "locação de plataforma de trabalho"
+      ],
+      "keywords": [
+        "aluguel",
+        "locação",
+        "plataforma",
+        "plataforma elevatória",
+        "plataforma de trabalho"
+      ],
+      "typical_applications": [
+        "acesso em altura para execução de serviços em obras",
+        "apoio à montagem em fachadas"
+      ],
+      "do_not_confuse_with": [
+        "compra de plataforma elevatória",
+        "andaime tubular",
+        "balancinho manual",
+        "balancinho elétrico"
+      ],
+      "compatible_units": [
+        "UN",
+        "DIA",
+        "MÊS"
+      ],
+      "contextual_query": "locação de plataforma de trabalho ou elevatória para serviço em altura em obra",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "lpu_code": "LPU-EQP-0301",
+        "price_southeast": 420.0,
+        "price_south": 445.0,
+        "price_northeast": 470.0
+      },
+      "enrichment": "curated"
+    },
+    {
+      "code": "LPU-0302",
+      "technical_name": "Locação de andaime tubular",
+      "unit": "MES",
+      "technical_intent": "locação de equipamento",
+      "item_type": "locação",
+      "synonyms": [
+        "aluguel de andaime",
+        "aluguel de andaime tubular"
+      ],
+      "keywords": [
+        "andaime",
+        "tubular",
+        "locação",
+        "aluguel"
+      ],
+      "typical_applications": [
+        "acesso em altura com montagem fixa",
+        "pintura de fachada"
+      ],
+      "do_not_confuse_with": [
+        "plataforma elevatória",
+        "balancinho"
+      ],
+      "compatible_units": [
+        "MES",
+        "DIA"
+      ],
+      "contextual_query": "locação mensal de andaime tubular para trabalho em altura",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "lpu_code": "LPU-EQP-0302",
+        "price_southeast": 310.0,
+        "price_south": 325.0,
+        "price_northeast": 298.0
+      },
+      "enrichment": "curated"
+    },
+    {
+      "code": "LPU-0303",
+      "technical_name": "Locação de caçamba para entulho 5 m³",
+      "unit": "UN",
+      "technical_intent": "locação de equipamento",
+      "item_type": "locação",
+      "synonyms": [
+        "aluguel de caçamba para entulho 5 m³",
+        "locação de container de entulho para entulho 5 m³"
+      ],
+      "keywords": [
+        "locacao",
+        "cacamba",
+        "entulho",
+        "5",
+        "m3"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [
+        "Locação de plataforma elevatória",
+        "Locação de andaime tubular",
+        "Locação de balancinho elétrico"
+      ],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Locação de caçamba para entulho 5 m³ (locação de equipamento)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "5",
+        "m3"
+      ],
+      "metadata": {
+        "lpu_code": "LPU-EQP-0303",
+        "price_southeast": 380.0,
+        "price_south": 395.0,
+        "price_northeast": 360.0
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "LPU-0304",
+      "technical_name": "Locação de balancinho elétrico",
+      "unit": "DIA",
+      "technical_intent": "locação de equipamento",
+      "item_type": "locação",
+      "synonyms": [
+        "aluguel de balancinho elétrico",
+        "locação de balancim elétrico"
+      ],
+      "keywords": [
+        "balancinho",
+        "balancim",
+        "locação",
+        "aluguel",
+        "fachada"
+      ],
+      "typical_applications": [
+        "manutenção de fachada",
+        "limpeza de vidros em altura"
+      ],
+      "do_not_confuse_with": [
+        "plataforma elevatória",
+        "andaime tubular"
+      ],
+      "compatible_units": [
+        "DIA",
+        "MES"
+      ],
+      "contextual_query": "locação diária de balancim elétrico suspenso para fachada",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "lpu_code": "LPU-EQP-0304",
+        "price_southeast": 265.0,
+        "price_south": 279.0,
+        "price_northeast": 290.0
+      },
+      "enrichment": "curated"
+    },
+    {
+      "code": "LPU-0305",
+      "technical_name": "Mobilização de canteiro de obras",
+      "unit": "VB",
+      "technical_intent": "administração de obra",
+      "item_type": "serviço",
+      "synonyms": [
+        "mobilização de obra",
+        "instalação de canteiro de obras"
+      ],
+      "keywords": [
+        "mobilização",
+        "canteiro",
+        "obra"
+      ],
+      "typical_applications": [
+        "início de obra de reforma de agência"
+      ],
+      "do_not_confuse_with": [
+        "desmobilização de canteiro",
+        "taxa administrativa"
+      ],
+      "compatible_units": [
+        "VB"
+      ],
+      "contextual_query": "mobilização e instalação do canteiro de obras no início da reforma",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "lpu_code": "LPU-ADM-0305",
+        "price_southeast": 1850.0,
+        "price_south": 1920.0,
+        "price_northeast": 2010.0
+      },
+      "enrichment": "curated"
+    },
+    {
+      "code": "LPU-0306",
+      "technical_name": "Desmobilização de canteiro de obras",
+      "unit": "VB",
+      "technical_intent": "administração e serviços gerais de obra",
+      "item_type": "serviço",
+      "synonyms": [],
+      "keywords": [
+        "desmobilizacao",
+        "canteiro",
+        "obras"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "VB"
+      ],
+      "contextual_query": "Desmobilização de canteiro de obras (administração e serviços gerais de obra)",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "lpu_code": "LPU-ADM-0306",
+        "price_southeast": 1200.0,
+        "price_south": 1260.0,
+        "price_northeast": 1310.0
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "LPU-0401",
+      "technical_name": "Eletroduto rígido PVC 3/4\"",
+      "unit": "M",
+      "technical_intent": "instalações elétricas",
+      "item_type": "material",
+      "synonyms": [
+        "eletroduto de PVC 3/4"
+      ],
+      "keywords": [
+        "eletroduto",
+        "pvc",
+        "3/4"
+      ],
+      "typical_applications": [
+        "infraestrutura de elétrica"
+      ],
+      "do_not_confuse_with": [
+        "eletroduto corrugado",
+        "eletrocalha"
+      ],
+      "compatible_units": [
+        "M"
+      ],
+      "contextual_query": "eletroduto rígido em PVC de 3/4 de polegada",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "lpu_code": "LPU-ELE-0401",
+        "price_southeast": 9.2,
+        "price_south": 9.5,
+        "price_northeast": 10.1
+      },
+      "enrichment": "curated"
+    },
+    {
+      "code": "LPU-0402",
+      "technical_name": "Eletroduto corrugado PVC 3/4\"",
+      "unit": "M",
+      "technical_intent": "instalações elétricas",
+      "item_type": "material",
+      "synonyms": [],
+      "keywords": [
+        "eletroduto",
+        "corrugado",
+        "pvc",
+        "3",
+        "4"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [
+        "Eletroduto rígido PVC 3/4\""
+      ],
+      "compatible_units": [
+        "M"
+      ],
+      "contextual_query": "Eletroduto corrugado PVC 3/4\" (instalações elétricas)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "3",
+        "4"
+      ],
+      "metadata": {
+        "lpu_code": "LPU-ELE-0402",
+        "price_southeast": 4.3,
+        "price_south": 4.5,
+        "price_northeast": 4.9
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "LPU-0403",
+      "technical_name": "Cabo flexível 2,5 mm²",
+      "unit": "M",
+      "technical_intent": "instalações elétricas",
+      "item_type": "material",
+      "synonyms": [],
+      "keywords": [
+        "cabo",
+        "flexivel",
+        "2",
+        "5",
+        "mm2"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [
+        "Cabo flexível 4 mm²",
+        "Cabo de rede UTP cat. 6",
+        "Cabo de rede UTP cat. 5e"
+      ],
+      "compatible_units": [
+        "M"
+      ],
+      "contextual_query": "Cabo flexível 2,5 mm² (instalações elétricas)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "2",
+        "5",
+        "mm2"
+      ],
+      "metadata": {
+        "lpu_code": "LPU-ELE-0403",
+        "price_southeast": 3.9,
+        "price_south": 4.1,
+        "price_northeast": 4.4
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "LPU-0404",
+      "technical_name": "Cabo flexível 4 mm²",
+      "unit": "M",
+      "technical_intent": "instalações elétricas",
+      "item_type": "material",
+      "synonyms": [],
+      "keywords": [
+        "cabo",
+        "flexivel",
+        "4",
+        "mm2"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [
+        "Cabo flexível 2,5 mm²",
+        "Cabo de fibra óptica monomodo 4 vias",
+        "Cabo de rede UTP cat. 6"
+      ],
+      "compatible_units": [
+        "M"
+      ],
+      "contextual_query": "Cabo flexível 4 mm² (instalações elétricas)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "4",
+        "mm2"
+      ],
+      "metadata": {
+        "lpu_code": "LPU-ELE-0404",
+        "price_southeast": 6.1,
+        "price_south": 6.4,
+        "price_northeast": 6.9
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "LPU-0405",
+      "technical_name": "Disjuntor bipolar 32A",
+      "unit": "UN",
+      "technical_intent": "instalações elétricas",
+      "item_type": "material",
+      "synonyms": [],
+      "keywords": [
+        "disjuntor",
+        "bipolar",
+        "32a"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Disjuntor bipolar 32A (instalações elétricas)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "32a"
+      ],
+      "metadata": {
+        "lpu_code": "LPU-ELE-0405",
+        "price_southeast": 89.0,
+        "price_south": 92.0,
+        "price_northeast": 97.0
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "LPU-0406",
+      "technical_name": "Quadro de distribuição de sobrepor 12 disjuntores",
+      "unit": "UN",
+      "technical_intent": "instalações elétricas",
+      "item_type": "material",
+      "synonyms": [],
+      "keywords": [
+        "quadro",
+        "distribuicao",
+        "sobrepor",
+        "12",
+        "disjuntores"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Quadro de distribuição de sobrepor 12 disjuntores (instalações elétricas)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "12"
+      ],
+      "metadata": {
+        "lpu_code": "LPU-ELE-0406",
+        "price_southeast": 268.0,
+        "price_south": 279.0,
+        "price_northeast": 295.0
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "LPU-0407",
+      "technical_name": "Luminária LED tubular 2x18W",
+      "unit": "UN",
+      "technical_intent": "iluminação",
+      "item_type": "material",
+      "synonyms": [],
+      "keywords": [
+        "luminaria",
+        "led",
+        "tubular",
+        "2x18w"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Luminária LED tubular 2x18W (iluminação)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "2x18w"
+      ],
+      "metadata": {
+        "lpu_code": "LPU-ELE-0407",
+        "price_southeast": 142.0,
+        "price_south": 148.0,
+        "price_northeast": 155.0
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "LPU-0408",
+      "technical_name": "Interruptor simples 10A",
+      "unit": "UN",
+      "technical_intent": "instalações elétricas",
+      "item_type": "material",
+      "synonyms": [],
+      "keywords": [
+        "interruptor",
+        "simples",
+        "10a"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Interruptor simples 10A (instalações elétricas)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "10a"
+      ],
+      "metadata": {
+        "lpu_code": "LPU-ELE-0408",
+        "price_southeast": 17.9,
+        "price_south": 18.6,
+        "price_northeast": 19.8
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "LPU-0409",
+      "technical_name": "Ponto de iluminação",
+      "unit": "PT",
+      "technical_intent": "instalações elétricas",
+      "item_type": "material",
+      "synonyms": [],
+      "keywords": [
+        "ponto",
+        "iluminacao"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [
+        "Ponto de telefone",
+        "Ponto de rede cat. 6",
+        "Ponto de elétrica com tomada 2P+T"
+      ],
+      "compatible_units": [
+        "PT",
+        "UN"
+      ],
+      "contextual_query": "Ponto de iluminação (instalações elétricas)",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "lpu_code": "LPU-ELE-0409",
+        "price_southeast": 176.0,
+        "price_south": 183.0,
+        "price_northeast": 195.0
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "LPU-0410",
+      "technical_name": "Haste de aterramento cobreada 2,4 m",
+      "unit": "UN",
+      "technical_intent": "instalações elétricas",
+      "item_type": "material",
+      "synonyms": [
+        "haste copperweld cobreada 2,4 m"
+      ],
+      "keywords": [
+        "haste",
+        "aterramento",
+        "cobreada",
+        "2",
+        "4"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Haste de aterramento cobreada 2,4 m (instalações elétricas)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "2",
+        "4"
+      ],
+      "metadata": {
+        "lpu_code": "LPU-ELE-0410",
+        "price_southeast": 74.0,
+        "price_south": 77.0,
+        "price_northeast": 81.0
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "LPU-0501",
+      "technical_name": "Argamassa de assentamento",
+      "unit": "M3",
+      "technical_intent": "alvenaria",
+      "item_type": "material",
+      "synonyms": [
+        "argamassa para assentamento de blocos"
+      ],
+      "keywords": [
+        "argamassa",
+        "assentamento",
+        "alvenaria"
+      ],
+      "typical_applications": [
+        "assentamento de alvenaria"
+      ],
+      "do_not_confuse_with": [
+        "argamassa de revestimento",
+        "rejunte"
+      ],
+      "compatible_units": [
+        "M3",
+        "KG"
+      ],
+      "contextual_query": "argamassa mista para assentamento de alvenaria",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "lpu_code": "LPU-CIV-0501",
+        "price_southeast": 620.0,
+        "price_south": 640.0,
+        "price_northeast": 598.0
+      },
+      "enrichment": "curated"
+    },
+    {
+      "code": "LPU-0502",
+      "technical_name": "Argamassa de revestimento",
+      "unit": "M3",
+      "technical_intent": "obras civis e acabamentos",
+      "item_type": "serviço",
+      "synonyms": [],
+      "keywords": [
+        "argamassa",
+        "revestimento"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [
+        "Argamassa de assentamento"
+      ],
+      "compatible_units": [
+        "M3"
+      ],
+      "contextual_query": "Argamassa de revestimento (obras civis e acabamentos)",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "lpu_code": "LPU-CIV-0502",
+        "price_southeast": 655.0,
+        "price_south": 672.0,
+        "price_northeast": 631.0
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "LPU-0503",
+      "technical_name": "Concreto usinado fck 25 MPa",
+      "unit": "M3",
+      "technical_intent": "obras civis e acabamentos",
+      "item_type": "serviço",
+      "synonyms": [],
+      "keywords": [
+        "concreto",
+        "usinado",
+        "fck",
+        "25",
+        "mpa"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "M3"
+      ],
+      "contextual_query": "Concreto usinado fck 25 MPa (obras civis e acabamentos)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "25"
+      ],
+      "metadata": {
+        "lpu_code": "LPU-CIV-0503",
+        "price_southeast": 590.0,
+        "price_south": 612.0,
+        "price_northeast": 575.0
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "LPU-0504",
+      "technical_name": "Contrapiso em argamassa 5 cm",
+      "unit": "M2",
+      "technical_intent": "obras civis e acabamentos",
+      "item_type": "serviço",
+      "synonyms": [],
+      "keywords": [
+        "contrapiso",
+        "argamassa",
+        "5",
+        "cm"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "M2"
+      ],
+      "contextual_query": "Contrapiso em argamassa 5 cm (obras civis e acabamentos)",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: a dimensão faz parte da especificação",
+      "dimensions": [
+        "5"
+      ],
+      "metadata": {
+        "lpu_code": "LPU-CIV-0504",
+        "price_southeast": 58.0,
+        "price_south": 61.0,
+        "price_northeast": 55.0
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "LPU-0701",
+      "technical_name": "Limpeza final de obra",
+      "unit": "M2",
+      "technical_intent": "administração e serviços gerais de obra",
+      "item_type": "serviço",
+      "synonyms": [],
+      "keywords": [
+        "limpeza",
+        "final",
+        "obra"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [],
+      "compatible_units": [
+        "M2"
+      ],
+      "contextual_query": "Limpeza final de obra (administração e serviços gerais de obra)",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "lpu_code": "LPU-ADM-0701",
+        "price_southeast": 9.5,
+        "price_south": 9.9,
+        "price_northeast": 8.8
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "LPU-0801",
+      "technical_name": "Instalação de câmera de CFTV",
+      "unit": "UN",
+      "technical_intent": "segurança eletrônica",
+      "item_type": "equipamento",
+      "synonyms": [
+        "instalação de câmera de segurança de cftv"
+      ],
+      "keywords": [
+        "instalacao",
+        "camera",
+        "cftv"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [
+        "Instalação de access point"
+      ],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Instalação de câmera de CFTV (segurança eletrônica)",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "lpu_code": "LPU-SEG-0801",
+        "price_southeast": 165.0,
+        "price_south": 172.0,
+        "price_northeast": 180.0
+      },
+      "enrichment": "rules"
+    },
+    {
+      "code": "LPU-0802",
+      "technical_name": "Instalação de access point",
+      "unit": "UN",
+      "technical_intent": "cabeamento estruturado e rede",
+      "item_type": "material",
+      "synonyms": [
+        "instalação de ponto de acesso wi-fi"
+      ],
+      "keywords": [
+        "instalacao",
+        "access",
+        "point"
+      ],
+      "typical_applications": [],
+      "do_not_confuse_with": [
+        "Instalação de câmera de CFTV"
+      ],
+      "compatible_units": [
+        "UN",
+        "PC",
+        "CJ"
+      ],
+      "contextual_query": "Instalação de access point (cabeamento estruturado e rede)",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": [],
+      "metadata": {
+        "lpu_code": "LPU-ELE-0802",
+        "price_southeast": 140.0,
+        "price_south": 146.0,
+        "price_northeast": 153.0
+      },
+      "enrichment": "rules"
+    }
+  ]
+}

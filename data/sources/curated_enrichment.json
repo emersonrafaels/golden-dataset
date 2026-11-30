@@ -1,0 +1,579 @@
+{
+  "_notice": "Enriquecimento FICTÍCIO que simula a saída do LLM do Knowledge Builder para alguns itens (os demais são enriquecidos por regras do mock). Chave = code do item na base de origem.",
+  "items": {
+    "LPU-0101": {
+      "technical_intent": "cabeamento estruturado",
+      "item_type": "material",
+      "synonyms": [
+        "cabo UTP categoria 6",
+        "cabo de dados UTP cat 6"
+      ],
+      "keywords": [
+        "cabo",
+        "utp",
+        "cat 6",
+        "rede",
+        "dados"
+      ],
+      "typical_applications": [
+        "cabeamento de pontos de rede",
+        "ampliação Wi-Fi"
+      ],
+      "do_not_confuse_with": [
+        "cabo coaxial",
+        "cabo de fibra óptica",
+        "patch cord"
+      ],
+      "compatible_units": [
+        "M"
+      ],
+      "contextual_query": "cabo de par trançado UTP categoria 6 para cabeamento estruturado",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": []
+    },
+    "LPU-0102": {
+      "technical_intent": "cabeamento estruturado",
+      "item_type": "serviço",
+      "synonyms": [
+        "ponto de lógica",
+        "ponto de dados",
+        "ponto de rede estruturada"
+      ],
+      "keywords": [
+        "ponto",
+        "rede",
+        "lógica",
+        "dados",
+        "cat 6"
+      ],
+      "typical_applications": [
+        "estação de trabalho",
+        "atendimento"
+      ],
+      "do_not_confuse_with": [
+        "ponto de elétrica",
+        "ponto de telefone analógico"
+      ],
+      "compatible_units": [
+        "PT",
+        "UN"
+      ],
+      "contextual_query": "instalação de ponto de rede categoria 6 com tomada RJ45",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": []
+    },
+    "LPU-0201": {
+      "technical_intent": "vedação interna",
+      "item_type": "serviço",
+      "synonyms": [
+        "parede removível",
+        "divisória em gesso acartonado",
+        "parede de gesso acartonado"
+      ],
+      "keywords": [
+        "drywall",
+        "gesso acartonado",
+        "divisória",
+        "parede"
+      ],
+      "typical_applications": [
+        "divisão de ambientes internos"
+      ],
+      "do_not_confuse_with": [
+        "forro de gesso",
+        "divisória de vidro",
+        "alvenaria"
+      ],
+      "compatible_units": [
+        "M2"
+      ],
+      "contextual_query": "parede de gesso acartonado com estrutura metálica para vedação interna",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": []
+    },
+    "LPU-0301": {
+      "technical_intent": "locação de equipamento",
+      "item_type": "locação",
+      "synonyms": [
+        "aluguel de plataforma",
+        "aluguel de plataforma elevatória",
+        "locação de plataforma de trabalho"
+      ],
+      "keywords": [
+        "aluguel",
+        "locação",
+        "plataforma",
+        "plataforma elevatória",
+        "plataforma de trabalho"
+      ],
+      "typical_applications": [
+        "acesso em altura para execução de serviços em obras",
+        "apoio à montagem em fachadas"
+      ],
+      "do_not_confuse_with": [
+        "compra de plataforma elevatória",
+        "andaime tubular",
+        "balancinho manual",
+        "balancinho elétrico"
+      ],
+      "compatible_units": [
+        "UN",
+        "DIA",
+        "MÊS"
+      ],
+      "contextual_query": "locação de plataforma de trabalho ou elevatória para serviço em altura em obra",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": []
+    },
+    "LPU-0302": {
+      "technical_intent": "locação de equipamento",
+      "item_type": "locação",
+      "synonyms": [
+        "aluguel de andaime",
+        "aluguel de andaime tubular"
+      ],
+      "keywords": [
+        "andaime",
+        "tubular",
+        "locação",
+        "aluguel"
+      ],
+      "typical_applications": [
+        "acesso em altura com montagem fixa",
+        "pintura de fachada"
+      ],
+      "do_not_confuse_with": [
+        "plataforma elevatória",
+        "balancinho"
+      ],
+      "compatible_units": [
+        "MES",
+        "DIA"
+      ],
+      "contextual_query": "locação mensal de andaime tubular para trabalho em altura",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": []
+    },
+    "LPU-0304": {
+      "technical_intent": "locação de equipamento",
+      "item_type": "locação",
+      "synonyms": [
+        "aluguel de balancinho elétrico",
+        "locação de balancim elétrico"
+      ],
+      "keywords": [
+        "balancinho",
+        "balancim",
+        "locação",
+        "aluguel",
+        "fachada"
+      ],
+      "typical_applications": [
+        "manutenção de fachada",
+        "limpeza de vidros em altura"
+      ],
+      "do_not_confuse_with": [
+        "plataforma elevatória",
+        "andaime tubular"
+      ],
+      "compatible_units": [
+        "DIA",
+        "MES"
+      ],
+      "contextual_query": "locação diária de balancim elétrico suspenso para fachada",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": []
+    },
+    "LPU-0305": {
+      "technical_intent": "administração de obra",
+      "item_type": "serviço",
+      "synonyms": [
+        "mobilização de obra",
+        "instalação de canteiro de obras"
+      ],
+      "keywords": [
+        "mobilização",
+        "canteiro",
+        "obra"
+      ],
+      "typical_applications": [
+        "início de obra de reforma de agência"
+      ],
+      "do_not_confuse_with": [
+        "desmobilização de canteiro",
+        "taxa administrativa"
+      ],
+      "compatible_units": [
+        "VB"
+      ],
+      "contextual_query": "mobilização e instalação do canteiro de obras no início da reforma",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": []
+    },
+    "LPU-0401": {
+      "technical_intent": "instalações elétricas",
+      "item_type": "material",
+      "synonyms": [
+        "eletroduto de PVC 3/4"
+      ],
+      "keywords": [
+        "eletroduto",
+        "pvc",
+        "3/4"
+      ],
+      "typical_applications": [
+        "infraestrutura de elétrica"
+      ],
+      "do_not_confuse_with": [
+        "eletroduto corrugado",
+        "eletrocalha"
+      ],
+      "compatible_units": [
+        "M"
+      ],
+      "contextual_query": "eletroduto rígido em PVC de 3/4 de polegada",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": []
+    },
+    "LPU-0501": {
+      "technical_intent": "alvenaria",
+      "item_type": "material",
+      "synonyms": [
+        "argamassa para assentamento de blocos"
+      ],
+      "keywords": [
+        "argamassa",
+        "assentamento",
+        "alvenaria"
+      ],
+      "typical_applications": [
+        "assentamento de alvenaria"
+      ],
+      "do_not_confuse_with": [
+        "argamassa de revestimento",
+        "rejunte"
+      ],
+      "compatible_units": [
+        "M3",
+        "KG"
+      ],
+      "contextual_query": "argamassa mista para assentamento de alvenaria",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": []
+    },
+    "MB-001": {
+      "technical_intent": "infraestrutura de rede",
+      "item_type": "equipamento",
+      "synonyms": [
+        "rack fechado 19\" 44U",
+        "rack de piso 19 polegadas 44U"
+      ],
+      "keywords": [
+        "rack",
+        "19 polegadas",
+        "44U",
+        "sala online",
+        "cpd"
+      ],
+      "typical_applications": [
+        "sala online de agência",
+        "acomodação de ativos de rede"
+      ],
+      "do_not_confuse_with": [
+        "rack de parede",
+        "bandeja para rack",
+        "organizador de cabos"
+      ],
+      "compatible_units": [
+        "UN"
+      ],
+      "contextual_query": "rack de piso fechado padrão 19 polegadas com 44U para sala online",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: altura em U definida pelo padrão do banco",
+      "dimensions": [
+        "19",
+        "44U"
+      ]
+    },
+    "MB-002": {
+      "technical_intent": "segurança eletrônica",
+      "item_type": "equipamento",
+      "synonyms": [
+        "câmera dome IP",
+        "câmera de segurança IP tipo dome",
+        "câmera dome de rede"
+      ],
+      "keywords": [
+        "câmera",
+        "dome",
+        "ip",
+        "cftv"
+      ],
+      "typical_applications": [
+        "monitoramento interno de agência",
+        "expansão de CFTV"
+      ],
+      "do_not_confuse_with": [
+        "câmera bullet",
+        "suporte para câmera",
+        "caixa de passagem para câmera"
+      ],
+      "compatible_units": [
+        "UN"
+      ],
+      "contextual_query": "câmera de vigilância IP formato dome para CFTV de agência",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": []
+    },
+    "MB-003": {
+      "technical_intent": "infraestrutura de rede",
+      "item_type": "equipamento",
+      "synonyms": [
+        "switch PoE 24 portas",
+        "switch de rede gerenciável 24 portas PoE"
+      ],
+      "keywords": [
+        "switch",
+        "poe",
+        "24 portas",
+        "rede"
+      ],
+      "typical_applications": [
+        "alimentação de access points e câmeras IP",
+        "rede local de agência"
+      ],
+      "do_not_confuse_with": [
+        "patch panel 24 portas",
+        "conversor de mídia"
+      ],
+      "compatible_units": [
+        "UN"
+      ],
+      "contextual_query": "switch gerenciável com PoE e 24 portas para rede local",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: quantidade de portas definida pelo padrão",
+      "dimensions": [
+        "24"
+      ]
+    },
+    "MB-004": {
+      "technical_intent": "infraestrutura de rede",
+      "item_type": "equipamento",
+      "synonyms": [
+        "ponto de acesso wi-fi",
+        "access point wireless",
+        "AP wi-fi corporativo"
+      ],
+      "keywords": [
+        "access point",
+        "wi-fi",
+        "wireless",
+        "ap"
+      ],
+      "typical_applications": [
+        "ampliação Wi-Fi",
+        "cobertura de rede sem fio"
+      ],
+      "do_not_confuse_with": [
+        "roteador doméstico",
+        "repetidor de sinal"
+      ],
+      "compatible_units": [
+        "UN"
+      ],
+      "contextual_query": "ponto de acesso de rede sem fio padrão corporativo",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": []
+    },
+    "MB-005": {
+      "technical_intent": "segurança eletrônica",
+      "item_type": "equipamento",
+      "synonyms": [
+        "leitor de biometria",
+        "leitor biométrico de acesso"
+      ],
+      "keywords": [
+        "biometria",
+        "controle de acesso",
+        "leitor"
+      ],
+      "typical_applications": [
+        "portaria",
+        "controle de acesso a áreas restritas"
+      ],
+      "do_not_confuse_with": [
+        "fechadura eletromagnética",
+        "botoeira de saída"
+      ],
+      "compatible_units": [
+        "UN"
+      ],
+      "contextual_query": "leitor biométrico para controle de acesso de pessoas",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": []
+    },
+    "MB-007": {
+      "technical_intent": "segurança eletrônica",
+      "item_type": "equipamento",
+      "synonyms": [
+        "câmera bullet IP 4MP",
+        "câmera de segurança IP tipo bullet"
+      ],
+      "keywords": [
+        "câmera",
+        "bullet",
+        "ip",
+        "4mp",
+        "cftv"
+      ],
+      "typical_applications": [
+        "monitoramento externo de agência",
+        "fachada e estacionamento"
+      ],
+      "do_not_confuse_with": [
+        "câmera dome",
+        "suporte para câmera"
+      ],
+      "compatible_units": [
+        "UN"
+      ],
+      "contextual_query": "câmera de vigilância IP formato bullet 4MP para área externa",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: resolução definida pelo programa CFTV",
+      "dimensions": [
+        "4MP"
+      ]
+    },
+    "NP-001": {
+      "technical_intent": "iluminação",
+      "item_type": "material",
+      "synonyms": [
+        "luminária de embutir LED 60x60",
+        "painel LED de embutir 60x60"
+      ],
+      "keywords": [
+        "luminária",
+        "led",
+        "embutir",
+        "60x60",
+        "forro modular"
+      ],
+      "typical_applications": [
+        "iluminação de salão de atendimento",
+        "forro modular 625x625"
+      ],
+      "do_not_confuse_with": [
+        "luminária de sobrepor",
+        "plafon de sobrepor",
+        "refletor LED"
+      ],
+      "compatible_units": [
+        "UN"
+      ],
+      "contextual_query": "luminária LED de embutir em forro modular 60x60",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: módulo do forro exige 60x60",
+      "dimensions": [
+        "60x60"
+      ]
+    },
+    "NP-002": {
+      "technical_intent": "instalações elétricas",
+      "item_type": "material",
+      "synonyms": [
+        "tomada de 20A 2P+T",
+        "tomada padrão NBR 14136 20A"
+      ],
+      "keywords": [
+        "tomada",
+        "2p+t",
+        "20a",
+        "nbr 14136"
+      ],
+      "typical_applications": [
+        "pontos de força de estação de trabalho"
+      ],
+      "do_not_confuse_with": [
+        "plugue macho",
+        "extensão elétrica"
+      ],
+      "compatible_units": [
+        "UN",
+        "PT"
+      ],
+      "contextual_query": "tomada de embutir 2P+T de 20A padrão brasileiro",
+      "dimension_sensitive": true,
+      "replaceable_by_other_dimension": "não: corrente nominal deve ser 20A",
+      "dimensions": [
+        "20A"
+      ]
+    },
+    "NP-003": {
+      "technical_intent": "instalações elétricas",
+      "item_type": "material",
+      "synonyms": [
+        "eletroduto PVC rígido 3/4 polegada",
+        "eletroduto rígido de PVC 3/4"
+      ],
+      "keywords": [
+        "eletroduto",
+        "pvc",
+        "rígido",
+        "3/4"
+      ],
+      "typical_applications": [
+        "infraestrutura aparente de elétrica e dados"
+      ],
+      "do_not_confuse_with": [
+        "eletroduto corrugado",
+        "eletrocalha"
+      ],
+      "compatible_units": [
+        "M"
+      ],
+      "contextual_query": "eletroduto rígido em PVC de 3/4 de polegada para infraestrutura",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": []
+    },
+    "NP-004": {
+      "technical_intent": "acabamentos",
+      "item_type": "material",
+      "synonyms": [
+        "película solar",
+        "insulfilm"
+      ],
+      "keywords": [
+        "película",
+        "controle solar",
+        "vidro"
+      ],
+      "typical_applications": [
+        "fachada envidraçada de agência"
+      ],
+      "do_not_confuse_with": [
+        "vidro laminado",
+        "persiana"
+      ],
+      "compatible_units": [
+        "M2"
+      ],
+      "contextual_query": "película de controle solar aplicada em vidro de fachada",
+      "dimension_sensitive": false,
+      "replaceable_by_other_dimension": "não se aplica",
+      "dimensions": []
+    }
+  }
+}
