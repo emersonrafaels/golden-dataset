@@ -66,9 +66,11 @@ export const api = {
   results: (runId?: string | null) =>
     request<SavedResults>(`/results${runId ? `?run_id=${encodeURIComponent(runId)}` : ""}`),
   history: () => request<History>("/history"),
-  /** Leva ao histórico uma execução feita fora do painel (CSV de resultados). */
-  importRun: (csvText: string, filename: string) =>
-    post<RunManifest>("/history/import", { csv_text: csvText, filename }),
+  /** Leva ao histórico uma execução feita fora do painel (planilha .xlsx, CSV ou JSON, em base64). */
+  importRun: (contentBase64: string, filename: string) =>
+    post<RunManifest>("/history/import", { content_base64: contentBase64, filename }),
+  /** Endereço do modelo de planilha (.xlsx) para a importação. */
+  importTemplateUrl: "/api/history/import/template",
   compare: (runId: string, baselineId: string) =>
     request<RunDiff>(
       `/history/compare?run_id=${encodeURIComponent(runId)}&baseline_id=${encodeURIComponent(baselineId)}`,

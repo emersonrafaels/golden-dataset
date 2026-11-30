@@ -148,8 +148,11 @@ preencher com os do contrato (sem preço, o modelo aparece como "sem preço conf
 ### Execuções feitas fora do painel
 
 Resultados gerados em outro lugar (outro script, notebook, ambiente) entram no histórico
-pelo botão **Importar execução** da aba Executar lote. O arquivo é um CSV (vírgula ou ponto e
-vírgula; aceita vírgula decimal) no formato do `inferences.csv`, uma execução por arquivo:
+pelo botão **Importar execução** da aba Executar lote. O arquivo é uma planilha Excel
+(`.xlsx`, primeira aba), um CSV (vírgula ou ponto e vírgula; aceita vírgula decimal) ou um
+JSON (lista de objetos, ou `{"items": [...]}`), com as colunas do `inferences.csv` e uma
+execução por arquivo. O modal oferece um modelo `.xlsx` para baixar
+(`GET /api/history/import/template`).
 
 | Coluna | |
 |---|---|

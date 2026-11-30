@@ -44,6 +44,27 @@ UPLOAD_DEFAULTS: dict[str, object] = {
     "pipeline_version": "",
 }
 """Valor das colunas opcionais quando o arquivo não as traz."""
+UPLOAD_FORMATS: tuple[str, ...] = (".xlsx", ".csv", ".json")
+"""Extensões aceitas no envio de uma execução feita fora do painel."""
+UPLOAD_TEMPLATE_ROWS: tuple[dict[str, object], ...] = (
+    {
+        "item_id": "ORC-001",
+        "item_name": 'Rack 19" 44U para sala online',
+        "status": "FOUND",
+        "candidate_type": "MATERIAL_BANCO",
+        "candidate": 'Rack padrão 19" 44U',
+        "score": 0.95,
+    },
+    {
+        "item_id": "ORC-011",
+        "item_name": "Taxa de mobilização especial",
+        "status": "NOT_FOUND",
+        "candidate_type": None,
+        "candidate": None,
+        "score": None,
+    },
+)
+"""Linhas de exemplo do modelo de planilha oferecido para download."""
 
 
 class ResultsFileError(ValueError):
@@ -79,6 +100,108 @@ def read_results_csv(path: Path) -> pd.DataFrame:
     return _normalize(pd.read_csv(path, dtype=str, keep_default_na=False, encoding="utf-8"))
 
 
+def parse_results_file(data: bytes, filename: str) -> pd.DataFrame:
+    """Lê um arquivo de resultados enviado pelo usuário: planilha Excel, CSV ou JSON.
+
+    O formato vem da extensão do nome do arquivo. O JSON é uma lista de objetos (um por
+    item, com as colunas como campos) ou um objeto com essa lista em `items`.
+
+    Args:
+        data: Conteúdo do arquivo.
+        filename: Nome do arquivo (define o formato).
+
+    Returns:
+        DataFrame com vazios como None e colunas numéricas convertidas.
+
+    Raises:
+        ResultsFileError: Se o formato não for aceito ou o arquivo não puder ser lido.
+    """
+    suffix = Path(filename).suffix.lower()
+    if suffix not in UPLOAD_FORMATS:
+        accepted = ", ".join(UPLOAD_FORMATS)
+        raise ResultsFileError(f"formato {suffix or 'sem extensão'} não aceito; use {accepted}")
+    if not data.strip():
+        raise ResultsFileError("o arquivo está vazio")
+    if suffix == ".csv":
+        try:
+            text = data.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            text = data.decode("cp1252")  # CSV salvo pelo Excel no Windows
+        return parse_results_text(text)
+    if suffix == ".json":
+        return _clean_upload(_read_json_rows(data))
+    try:
+        df = pd.read_excel(io.BytesIO(data), sheet_name=0, dtype=object, engine="openpyxl")
+    except Exception as exc:  # o openpyxl levanta vários tipos para arquivos corrompidos
+        raise ResultsFileError(f"não foi possível ler a planilha: {exc}") from exc
+    return _clean_upload(df)
+
+
+def _read_json_rows(data: bytes) -> pd.DataFrame:
+    """Linhas de um JSON de resultados: lista de objetos ou `{"items": [...]}`.
+
+    Args:
+        data: Conteúdo do arquivo.
+
+    Returns:
+        Uma linha por objeto.
+
+    Raises:
+        ResultsFileError: Se o JSON for inválido ou não tiver a lista de itens.
+    """
+    try:
+        payload = json.loads(data.decode("utf-8-sig"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise ResultsFileError(f"não foi possível ler o JSON: {exc}") from exc
+    rows = payload.get("items") if isinstance(payload, dict) else payload
+    if not isinstance(rows, list) or not all(isinstance(r, dict) for r in rows):
+        raise ResultsFileError(
+            'o JSON deve ser uma lista de objetos, um por item (ou {"items": [...]})'
+        )
+    return pd.DataFrame(rows)
+
+
+def _clean_upload(df: pd.DataFrame) -> pd.DataFrame:
+    """Planilha ou JSON lidos com tipos variados: tudo vira texto e depois é normalizado.
+
+    Args:
+        df: Linhas lidas do arquivo.
+
+    Returns:
+        DataFrame no mesmo formato de `parse_results_text`.
+    """
+
+    def as_text(value: object) -> str:
+        if value is None or (isinstance(value, float) and pd.isna(value)):
+            return ""
+        if isinstance(value, float) and value.is_integer():
+            return str(int(value))  # 120.0 de uma célula numérica vira "120"
+        if isinstance(value, datetime):
+            return value.isoformat()
+        return str(value)
+
+    df.columns = [str(c) for c in df.columns]
+    return _tidy(df.dropna(how="all").map(as_text))
+
+
+def results_template_xlsx() -> bytes:
+    """Modelo de planilha para enviar uma execução feita fora do painel.
+
+    Returns:
+        Arquivo `.xlsx` com as colunas principais e duas linhas de exemplo.
+    """
+    buffer = io.BytesIO()
+    with pd.ExcelWriter(buffer, engine="openpyxl") as writer:
+        pd.DataFrame(list(UPLOAD_TEMPLATE_ROWS)).to_excel(
+            writer, sheet_name="execucao", index=False
+        )
+        sheet = writer.sheets["execucao"]
+        for column, width in zip("ABCDEF", (12, 34, 13, 18, 26, 8), strict=True):
+            sheet.column_dimensions[column].width = width
+        sheet.freeze_panes = "A2"
+    return buffer.getvalue()
+
+
 def parse_results_text(text: str) -> pd.DataFrame:
     """Lê o texto de um CSV de resultados enviado pelo usuário.
 
@@ -102,6 +225,21 @@ def parse_results_text(text: str) -> pd.DataFrame:
         )
     except (pd.errors.ParserError, pd.errors.EmptyDataError, ValueError) as exc:
         raise ResultsFileError(f"não foi possível ler o CSV: {exc}") from exc
+    return _tidy(df)
+
+
+def _tidy(df: pd.DataFrame) -> pd.DataFrame:
+    """Limpa as linhas de um arquivo enviado, lidas como texto.
+
+    Nomes de coluna em minúsculas, espaços nas pontas removidos e vírgula decimal
+    convertida nas colunas numéricas.
+
+    Args:
+        df: Linhas do arquivo, todas as células como texto.
+
+    Returns:
+        O DataFrame normalizado (`_normalize`).
+    """
     df.columns = [str(c).strip().lower() for c in df.columns]
     df = df.apply(lambda col: col.str.strip())
     # Planilhas em português gravam "0,9": vírgula decimal vira ponto nas colunas numéricas.

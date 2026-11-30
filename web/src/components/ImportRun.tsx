@@ -3,11 +3,23 @@ import { api } from "../api";
 import type { RunManifest } from "../types";
 import { Modal, Notice, Spinner } from "./ui";
 
-/** Exemplo mínimo de arquivo aceito (vai no modal e no download do modelo). */
-const SAMPLE_CSV = `item_id,item_name,status,candidate_type,candidate,score
-ORC-001,"Rack 19"" 44U para sala online",FOUND,MATERIAL_BANCO,"Rack padrão 19"" 44U",0.95
-ORC-011,Taxa de mobilização especial,NOT_FOUND,,,
-`;
+/** Extensões aceitas (a API lê o formato pela extensão do nome). */
+const ACCEPT = ".xlsx,.csv,.json";
+
+/** Conteúdo do arquivo em base64, para ir no corpo JSON da API. */
+async function toBase64(file: File): Promise<string> {
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  let binary = "";
+  const chunk = 0x8000; // em blocos: String.fromCharCode estoura a pilha com arquivos grandes
+  for (let i = 0; i < bytes.length; i += chunk) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+  }
+  return btoa(binary);
+}
+
+/** Tamanho legível (KB ou MB). */
+const size = (bytes: number) =>
+  bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 
 /** Colunas do arquivo e o que cada uma significa. */
 const COLUMNS: { name: string; required?: boolean; text: string }[] = [
@@ -23,14 +35,14 @@ const COLUMNS: { name: string; required?: boolean; text: string }[] = [
 
 /**
  * Botão + modal para levar ao histórico uma execução feita fora do painel (outro
- * script, notebook, ambiente…). O arquivo é um CSV no formato do `inferences.csv`;
- * só `item_id` e `status` são obrigatórios. Não chama o modelo.
+ * script, notebook, ambiente…). O arquivo é uma planilha .xlsx, um CSV ou um JSON com as
+ * colunas do `inferences.csv`; só `item_id` e `status` são obrigatórios. Não chama o modelo.
  *
  * @param onImported Chamado com a execução gravada (para recarregar e selecioná-la).
  */
 export function ImportRun({ onImported }: { onImported: (run: RunManifest) => void }) {
   const [open, setOpen] = useState(false);
-  const [file, setFile] = useState<{ name: string; text: string; lines: number } | null>(null);
+  const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -41,12 +53,10 @@ export function ImportRun({ onImported }: { onImported: (run: RunManifest) => vo
     setError(null);
   };
 
-  const pick = async (f: File | undefined) => {
+  const pick = (f: File | undefined) => {
     setError(null);
-    if (!f) return setFile(null);
-    const text = await f.text();
-    const lines = text.split(/\r?\n/).filter((l) => l.trim()).length - 1;
-    setFile({ name: f.name, text, lines: Math.max(0, lines) });
+    setFile(f ?? null);
+    if (input.current) input.current.value = ""; // permite escolher o mesmo arquivo de novo após corrigi-lo
   };
 
   const submit = async () => {
@@ -54,7 +64,7 @@ export function ImportRun({ onImported }: { onImported: (run: RunManifest) => vo
     setBusy(true);
     setError(null);
     try {
-      const run = await api.importRun(file.text, file.name);
+      const run = await api.importRun(await toBase64(file), file.name);
       close();
       onImported(run);
     } catch (e) {
@@ -62,15 +72,6 @@ export function ImportRun({ onImported }: { onImported: (run: RunManifest) => vo
     } finally {
       setBusy(false);
     }
-  };
-
-  const downloadSample = () => {
-    const url = URL.createObjectURL(new Blob([SAMPLE_CSV], { type: "text/csv;charset=utf-8" }));
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "modelo_execucao.csv";
-    a.click();
-    URL.revokeObjectURL(url);
   };
 
   return (
@@ -88,7 +89,7 @@ export function ImportRun({ onImported }: { onImported: (run: RunManifest) => vo
             </p>
 
             <div>
-              <b className="small">Formato: CSV (vírgula ou ponto e vírgula), uma linha por item.</b>
+              <b className="small">Formato: planilha Excel (.xlsx), CSV ou JSON, uma linha por item.</b>
               <table className="import-columns">
                 <tbody>
                   {COLUMNS.map((c) => (
@@ -103,11 +104,13 @@ export function ImportRun({ onImported }: { onImported: (run: RunManifest) => vo
                 </tbody>
               </table>
               <p className="small muted" style={{ marginTop: 6 }}>
-                O <code>inferences.csv</code> gerado pelo <code>main.py</code> já está nesse formato. Uma execução por
+                Na planilha, vale a primeira aba, com os nomes das colunas na primeira linha. No CSV, vírgula ou ponto
+                e vírgula. No JSON, uma lista de objetos com esses campos (ou <code>{"{"}"items": [...]{"}"}</code>). O{" "}
+                <code>inferences.csv</code> gerado pelo <code>main.py</code> já está no formato. Uma execução por
                 arquivo.{" "}
-                <button type="button" className="btn btn-sm btn-ghost" onClick={downloadSample}>
-                  Baixar modelo
-                </button>
+                <a className="btn btn-sm btn-ghost" href={api.importTemplateUrl} download="modelo_execucao.xlsx">
+                  Baixar modelo (.xlsx)
+                </a>
               </p>
             </div>
 
@@ -115,9 +118,9 @@ export function ImportRun({ onImported }: { onImported: (run: RunManifest) => vo
               <input
                 ref={input}
                 type="file"
-                accept=".csv,text/csv"
+                accept={ACCEPT}
                 style={{ display: "none" }}
-                onChange={(e) => void pick(e.target.files?.[0])}
+                onChange={(e) => pick(e.target.files?.[0])}
               />
               <button className="btn" onClick={() => input.current?.click()}>
                 Escolher arquivo…
@@ -125,7 +128,7 @@ export function ImportRun({ onImported }: { onImported: (run: RunManifest) => vo
               <span className="small muted">
                 {file ? (
                   <>
-                    <b>{file.name}</b> · {file.lines} {file.lines === 1 ? "linha" : "linhas"}
+                    <b>{file.name}</b> · {size(file.size)}
                   </>
                 ) : (
                   "nenhum arquivo escolhido"

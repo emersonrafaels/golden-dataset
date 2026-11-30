@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import io
+import json
 from pathlib import Path
 
 import pandas as pd
@@ -9,7 +11,13 @@ import pytest
 
 from verificador.config import AppSettings
 from verificador.models.schemas import InferenceRecord
-from verificador.pipelines import ResultsFileError, RunHistory, parse_results_text
+from verificador.pipelines import (
+    ResultsFileError,
+    RunHistory,
+    parse_results_file,
+    parse_results_text,
+    results_template_xlsx,
+)
 
 
 def _results(run_id: str, executed_at: str, status: str = "FOUND") -> pd.DataFrame:
@@ -107,6 +115,55 @@ def test_import_results_rejects_invalid_files(settings, tmp_path, text, message)
     history, _ = _history(settings, tmp_path)
     with pytest.raises(ResultsFileError, match=message):
         history.import_results(parse_results_text(text), filename="x.csv")
+
+
+def test_parse_results_file_reads_xlsx_json_and_csv() -> None:
+    template = parse_results_file(results_template_xlsx(), "modelo.XLSX")
+    assert list(template["item_id"]) == ["ORC-001", "ORC-011"]
+    assert template["score"].iloc[0] == 0.95
+    assert template["candidate_type"].iloc[1] is None
+
+    sheet = pd.DataFrame(
+        {
+            "Item_ID": ["X-1", None],
+            "status": ["FOUND", None],
+            "candidate_type": ["LPU", None],
+            "input_tokens": [120.0, None],
+        }
+    )
+    buffer = io.BytesIO()
+    sheet.to_excel(buffer, index=False)
+    xlsx = parse_results_file(buffer.getvalue(), "planilha.xlsx")
+    assert list(xlsx["item_id"]) == ["X-1"]  # linha vazia da planilha é ignorada
+    assert xlsx["input_tokens"].iloc[0] == 120
+
+    rows = [
+        {"item_id": "X-1", "status": "FOUND", "candidate_type": "LPU", "score": 0.8},
+        {"item_id": "X-2", "status": "NOT_FOUND", "score": None},
+    ]
+    as_list = parse_results_file(json.dumps(rows).encode(), "r.json")
+    as_object = parse_results_file(json.dumps({"items": rows}).encode(), "r.json")
+    assert list(as_list["item_id"]) == list(as_object["item_id"]) == ["X-1", "X-2"]
+    assert as_list["score"].iloc[0] == 0.8
+    assert as_list["candidate_type"].iloc[1] is None
+
+    ansi = "item_id;status\nX-1;NOT_FOUND\nX-ç;NOT_FOUND\n".encode("cp1252")
+    assert list(parse_results_file(ansi, "r.csv")["item_id"]) == ["X-1", "X-ç"]
+
+
+@pytest.mark.parametrize(
+    ("data", "filename", "message"),
+    [
+        (b"item_id,status", "r.xls", "formato .xls não aceito"),
+        (b"", "r.json", "vazio"),
+        (b"{nada", "r.json", "não foi possível ler o JSON"),
+        (b'{"rows": []}', "r.json", "lista de objetos"),
+        (b"isso nao e uma planilha", "r.xlsx", "não foi possível ler a planilha"),
+    ],
+)
+def test_parse_results_file_rejects_invalid_files(data, filename, message) -> None:
+    with pytest.raises(ResultsFileError, match=message):
+        parse_results_file(data, filename)
 
 
 def test_import_results_rejects_run_already_in_history(settings, tmp_path) -> None:

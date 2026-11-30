@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import warnings
 from pathlib import Path
 
@@ -231,16 +232,38 @@ def test_batch_job_validates_before_starting(client: TestClient) -> None:
     assert client.get("/api/runs/jobs/nao-existe").status_code == 404
 
 
+def _upload(client: TestClient, data: bytes, filename: str):
+    content = base64.b64encode(data).decode()
+    return client.post(
+        "/api/history/import", json={"content_base64": content, "filename": filename}
+    )
+
+
 def test_import_run_from_file(client: TestClient) -> None:
     csv_text = (
         "item_id,item_name,status,candidate_type,candidate\nORC-007,Cabo,FOUND,LPU,Cabo de rede\n"
     )
-    body = client.post("/api/history/import", json={"csv_text": csv_text, "filename": "fora.csv"})
+    body = _upload(client, csv_text.encode(), "fora.csv")
     assert body.status_code == 200
     run = body.json()
     assert (run["source"], run["dataset"], run["items"]) == ("arquivo", "fora.csv", 1)
     assert client.get("/api/history").json()["runs"][0]["run_id"] == run["run_id"]
 
-    bad = client.post("/api/history/import", json={"csv_text": "a,b\n1,2\n", "filename": "x.csv"})
+    bad = _upload(client, b"a,b\n1,2\n", "x.csv")
     assert bad.status_code == 400
     assert "faltam as colunas obrigatórias" in bad.json()["detail"]
+    assert _upload(client, b"x", "x.txt").status_code == 400
+    not_base64 = client.post(
+        "/api/history/import", json={"content_base64": "@@", "filename": "x.csv"}
+    )
+    assert not_base64.status_code == 400
+
+
+def test_import_template_is_xlsx_accepted_by_import(client: TestClient) -> None:
+    template = client.get("/api/history/import/template")
+    assert template.status_code == 200
+    assert "spreadsheetml" in template.headers["content-type"]
+    assert "modelo_execucao.xlsx" in template.headers["content-disposition"]
+    run = _upload(client, template.content, "modelo_execucao.xlsx")
+    assert run.status_code == 200
+    assert run.json()["items"] == 2

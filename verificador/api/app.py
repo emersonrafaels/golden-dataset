@@ -6,12 +6,14 @@ raiz, e o painel inteiro roda num único processo (`python -m verificador.api`).
 
 from __future__ import annotations
 
+import base64
+import binascii
 from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, ValidationError
 
@@ -20,11 +22,16 @@ from verificador.api.service import PanelService, RunParameters
 from verificador.config import PROJECT_ROOT, AppSettings, load_settings
 from verificador.golden import GoldenLabel
 from verificador.models.schemas import CandidateType, MatchStatus
-from verificador.pipelines import DatasetValidationError, ResultsFileError
+from verificador.pipelines import (
+    DatasetValidationError,
+    ResultsFileError,
+    results_template_xlsx,
+)
 from verificador.providers import ProviderError
 
 WEB_DIST = PROJECT_ROOT / "web" / "dist"
 GUIDE = PROJECT_ROOT / "docs" / "guia" / "index.html"
+XLSX_MEDIA_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 
 
 class RunOptions(BaseModel):
@@ -68,10 +75,10 @@ class RunRequest(RunOptions):
 
 
 class ImportRunRequest(BaseModel):
-    """Envio de um CSV de resultados de uma execução feita fora do painel."""
+    """Envio do arquivo de resultados de uma execução feita fora do painel."""
 
-    csv_text: str = Field(max_length=20_000_000)
-    filename: str = Field(default="arquivo.csv", max_length=255)
+    content_base64: str = Field(max_length=30_000_000, description="arquivo em base64")
+    filename: str = Field(min_length=1, max_length=255, description="define o formato")
 
 
 class SearchRequest(BaseModel):
@@ -177,11 +184,24 @@ def create_app(settings: AppSettings | None = None, web_dist: Path | None = WEB_
         """Histórico de execuções: métricas de cada uma e a predição de cada item."""
         return service.history()
 
+    @app.get("/api/history/import/template")
+    def import_template() -> Response:
+        """Modelo de planilha (.xlsx) para importar uma execução feita fora do painel."""
+        return Response(
+            results_template_xlsx(),
+            media_type=XLSX_MEDIA_TYPE,
+            headers={"Content-Disposition": 'attachment; filename="modelo_execucao.xlsx"'},
+        )
+
     @app.post("/api/history/import")
     def import_run(body: ImportRunRequest) -> dict[str, Any]:
-        """Grava no histórico uma execução feita fora do painel (CSV de resultados)."""
+        """Grava no histórico uma execução feita fora do painel (planilha, CSV ou JSON)."""
         try:
-            return service.import_run(body.csv_text, body.filename)
+            data = base64.b64decode(body.content_base64, validate=True)
+        except binascii.Error as exc:
+            raise HTTPException(400, "conteúdo do arquivo inválido (base64)") from exc
+        try:
+            return service.import_run(data, body.filename)
         except ResultsFileError as exc:
             raise HTTPException(400, str(exc)) from exc
 

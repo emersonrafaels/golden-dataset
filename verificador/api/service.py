@@ -32,7 +32,7 @@ from verificador.pipelines import (
     OperationalMetricsCalculator,
     RunHistory,
     RunManifest,
-    parse_results_text,
+    parse_results_file,
 )
 from verificador.pricing import CostEstimator
 
@@ -435,12 +435,12 @@ class PanelService:
             "items": sorted(items.values(), key=lambda i: str(i["item_id"])),
         }
 
-    def import_run(self, csv_text: str, filename: str) -> dict[str, Any]:
-        """Grava no histórico uma execução feita fora do painel (CSV de resultados).
+    def import_run(self, data: bytes, filename: str) -> dict[str, Any]:
+        """Grava no histórico uma execução feita fora do painel (planilha, CSV ou JSON).
 
         Args:
-            csv_text: Conteúdo do arquivo.
-            filename: Nome do arquivo enviado.
+            data: Conteúdo do arquivo.
+            filename: Nome do arquivo enviado (a extensão define o formato).
 
         Returns:
             Metadados da execução gravada.
@@ -449,7 +449,7 @@ class PanelService:
             ResultsFileError: Se o arquivo não tiver o formato esperado.
         """
         manifest = self._history.import_results(
-            parse_results_text(csv_text), filename=Path(filename).name or "arquivo.csv"
+            parse_results_file(data, filename), filename=Path(filename).name
         )
         return self._manifest_dict(manifest)
 

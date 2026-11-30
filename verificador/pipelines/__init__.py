@@ -10,8 +10,10 @@ from verificador.pipelines.history import (
     ResultsFileError,
     RunHistory,
     RunManifest,
+    parse_results_file,
     parse_results_text,
     read_results_csv,
+    results_template_xlsx,
 )
 from verificador.pipelines.metrics import OperationalMetrics, OperationalMetricsCalculator
 
@@ -25,7 +27,9 @@ __all__ = [
     "ResultsFileError",
     "RunHistory",
     "RunManifest",
+    "parse_results_file",
     "parse_results_text",
     "read_results_csv",
+    "results_template_xlsx",
     "run_batch_inference",
 ]
