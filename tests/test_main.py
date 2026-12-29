@@ -1,61 +1,52 @@
-"""Testes das sobrescritas de execução definidas por variáveis no main.py."""
+"""Testes da linha de comando do main.py."""
 
 from __future__ import annotations
 
-from pathlib import Path
+from typing import Any
 
-from main import RunOverrides
-from verificador.config import PROJECT_ROOT, AppSettings
+import pytest
 
+from main import PANEL_HOST, PANEL_PORT, main, parse_args
+from tests.fakes import ScriptedProvider, solve
+from verificador.config import AppSettings
+from verificador.task_agents import AgentConfig, AgentStore
 
-def test_without_overrides_keeps_toml_values(settings: AppSettings) -> None:
-    assert RunOverrides().apply(settings) == settings
-
-
-def test_overrides_replace_paths_and_order(settings: AppSettings, tmp_path: Path) -> None:
-    # tmp_path é absoluto em qualquer sistema ("/tmp/saida" não é absoluto no Windows).
-    output_dir = tmp_path / "saida"
-    overrides = RunOverrides(
-        input_csv=Path("data/input/outro.csv"),
-        output_dir=output_dir,
-        agent_order=("lpu", "material_banco"),
-    )
-    result = overrides.apply(settings)
-
-    assert result.paths.input_csv == PROJECT_ROOT / "data/input/outro.csv"
-    assert result.paths.output_dir == output_dir
-    assert result.orchestrator.agent_order == ("lpu", "material_banco")
-    assert result.agents == settings.agents
+LAB = "/api/golden-lab"
 
 
-def test_cli_defaults_come_from_module_variables() -> None:
-    from main import PANEL_HOST, PANEL_PORT, parse_args
-
+def test_opens_the_panel_by_default() -> None:
     args = parse_args([])
-    assert (args.port, args.host, args.open_panel) == (PANEL_PORT, PANEL_HOST, True)
-    assert args.run is False  # abrir o painel não executa o modelo
+    assert (args.port, args.host, args.agent) == (PANEL_PORT, PANEL_HOST, None)
+    args = parse_args(["-p", "9000", "--host", "0.0.0.0"])
+    assert (args.port, args.host) == (9000, "0.0.0.0")
 
 
-def test_cli_run_executes_a_new_test() -> None:
-    from main import parse_args
-
-    assert parse_args(["--run"]).run is True
-    args = parse_args(["-r", "--no-panel"])
-    assert (args.run, args.open_panel) == (True, False)
-
-
-def test_cli_sets_port_host_and_no_panel() -> None:
-    from main import parse_args
-
-    args = parse_args(["--port", "8081", "--host", "0.0.0.0", "--no-panel"])
-    assert (args.port, args.host, args.open_panel) == (8081, "0.0.0.0", False)
-    assert parse_args(["-p", "9000"]).port == 9000
-
-
-def test_cli_rejects_invalid_port() -> None:
-    import pytest
-
-    from main import parse_args
-
+@pytest.mark.parametrize(
+    "argv", [["--port", "70000"], ["--agent", "x"], ["--dataset", "v1"], ["--judge", "a:b"]]
+)
+def test_rejects_invalid_arguments(argv: list[str]) -> None:
     with pytest.raises(SystemExit):
-        parse_args(["--port", "70000"])
+        parse_args(argv)
+
+
+def test_agent_test_runs_from_the_terminal(
+    isolated: AppSettings, client: Any, llm: ScriptedProvider, capsys: pytest.CaptureFixture[str]
+) -> None:
+    draft = client.get(f"{LAB}/example").json()
+    audit = client.post(f"{LAB}/audit", json=draft).json()
+    client.post(f"{LAB}/versions", json=solve(draft, audit["audit_sample"]))
+    AgentStore(isolated.paths.agents_dir).save(
+        AgentConfig(
+            name="Triagem", kind="classification", model="test:x", instructions="Classifique"
+        )
+    )
+
+    assert main(["--agent", "triagem", "--dataset", "v1"], isolated) == 1
+    output = capsys.readouterr().out
+    assert "Triagem (test:x) × v1 (holdout)" in output
+    assert "✕ BLOQUEAR" in output and "10 chamadas" in output
+    assert client.get(f"{LAB}/tests").json()[0]["method"] == "agent"
+
+    assert main(["--agent", "triagem", "--dataset", "v1", "--split", "dev"], isolated) == 0
+    assert main(["--agent", "outro", "--dataset", "v1"], isolated) == 2
+    assert main(["--agent", "triagem", "--dataset", "v9"], isolated) == 2

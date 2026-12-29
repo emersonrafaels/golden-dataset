@@ -16,6 +16,7 @@ from __future__ import annotations
 import io
 import json
 import uuid
+from collections.abc import Mapping
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -184,17 +185,22 @@ def _clean_upload(df: pd.DataFrame) -> pd.DataFrame:
     return _tidy(df.dropna(how="all").map(as_text))
 
 
-def results_template_xlsx() -> bytes:
+def results_template_xlsx(catalog_names: Mapping[str, str] | None = None) -> bytes:
     """Modelo de planilha para enviar uma execução feita fora do painel.
+
+    Args:
+        catalog_names: Código do catálogo -> nome no painel; sem ele, o exemplo usa o código.
 
     Returns:
         Arquivo `.xlsx` com as colunas principais e duas linhas de exemplo.
     """
     buffer = io.BytesIO()
+    example = pd.DataFrame(list(UPLOAD_TEMPLATE_ROWS))
+    example["candidate_type"] = [
+        (catalog_names or {}).get(code, code) for code in example["candidate_type"]
+    ]
     with pd.ExcelWriter(buffer, engine="openpyxl") as writer:
-        pd.DataFrame(list(UPLOAD_TEMPLATE_ROWS)).to_excel(
-            writer, sheet_name="execucao", index=False
-        )
+        example.to_excel(writer, sheet_name="execucao", index=False)
         sheet = writer.sheets["execucao"]
         for column, width in zip("ABCDEF", (12, 34, 13, 18, 26, 8), strict=True):
             sheet.column_dimensions[column].width = width
@@ -388,7 +394,13 @@ class RunHistory:
         self._write(df, manifest)
         return manifest
 
-    def import_results(self, df: pd.DataFrame, *, filename: str) -> RunManifest:
+    def import_results(
+        self,
+        df: pd.DataFrame,
+        *,
+        filename: str,
+        catalog_names: Mapping[str, str] | None = None,
+    ) -> RunManifest:
         """Leva para o histórico uma execução feita fora do painel e do `main.py`.
 
         Só `item_id` e `status` são obrigatórios; as colunas que faltarem recebem um
@@ -399,6 +411,8 @@ class RunHistory:
         Args:
             df: Linhas do arquivo (`parse_results_text`).
             filename: Nome do arquivo enviado (vira o "dataset" da execução).
+            catalog_names: Código do catálogo -> nome no painel, aceito como sinônimo do
+                código em `candidate_type`.
 
         Returns:
             Metadados da execução gravada.
@@ -407,7 +421,7 @@ class RunHistory:
             ResultsFileError: Se o arquivo não tiver o formato esperado ou a execução já
                 estiver no histórico.
         """
-        df = _validate_upload(df.copy())
+        df = _validate_upload(df.copy(), catalog_names or {})
         run_ids = {str(v) for v in df["run_id"].dropna().unique()} if "run_id" in df else set()
         if len(run_ids) > 1:
             raise ResultsFileError(
@@ -518,14 +532,15 @@ class RunHistory:
         return read_results_csv(self.runs_dir / manifest.folder / "inferences.csv")
 
 
-def _validate_upload(df: pd.DataFrame) -> pd.DataFrame:
+def _validate_upload(df: pd.DataFrame, catalog_names: Mapping[str, str]) -> pd.DataFrame:
     """Confere as colunas e os valores mínimos de um arquivo de resultados enviado.
 
     Args:
         df: Linhas do arquivo.
+        catalog_names: Código do catálogo -> nome no painel.
 
     Returns:
-        O DataFrame com `status` e `candidate_type` em maiúsculas.
+        O DataFrame com `status` em maiúsculas e `candidate_type` como código.
 
     Raises:
         ResultsFileError: Com a lista do que está errado, para o usuário corrigir.
@@ -552,12 +567,18 @@ def _validate_upload(df: pd.DataFrame) -> pd.DataFrame:
             f"status inválido: {', '.join(bad_status[:5])} (use {', '.join(sorted(statuses))})"
         )
     types = {t.value for t in CandidateType}
-    df["candidate_type"] = df["candidate_type"].str.upper() if "candidate_type" in df else None
+    codes = {name.upper(): code for code, name in catalog_names.items()}
+    df["candidate_type"] = (
+        df["candidate_type"].str.strip().str.upper().replace(codes)
+        if "candidate_type" in df
+        else None
+    )
     found = df["status"] == MatchStatus.FOUND.value
     bad_type = df.loc[found & ~df["candidate_type"].isin(types), "item_id"].astype(str)
     if not bad_type.empty:
         problems.append(
-            f"itens FOUND sem candidate_type válido ({', '.join(sorted(types))}): "
+            "itens FOUND sem candidate_type válido "
+            f"({', '.join(catalog_names.get(t, t) for t in sorted(types))}): "
             f"{', '.join(bad_type[:5])}"
         )
     if problems:

@@ -1,44 +1,17 @@
-// Contratos da API do painel (espelham verificador/api/service.py e verificador/models/schemas.py).
+// Contratos da API do painel (espelham verificador/api, verificador/golden e verificador/task_agents).
 
-export type Status = "FOUND" | "NOT_FOUND" | "ERROR";
-export type CandidateType = "MATERIAL_BANCO" | "NLPU_PRICING" | "LPU";
-export type Outcome = CandidateType | "NOT_FOUND" | "ERROR";
 export type Verdict = "PASS" | "FAIL" | "ERROR" | "UNLABELED";
 
-export interface AgentInfo {
-  name: string;
-  display_name: string;
-  threshold: number;
-  candidate_type: CandidateType;
-  /** "provedor:modelo" do agente no TOML */
-  model: string;
-  catalog: string;
-  catalog_version: string;
-  catalog_items: number;
-}
-
 export interface PanelConfig {
-  pipeline: { name: string; version: string };
+  version: string;
   llm: {
     /** "provedor:modelo" padrão do TOML */
     model: string;
     default_provider: string;
+    /** reais por dólar; 0 mostra o custo só em dólar */
+    usd_brl: number;
     /** provedores e modelos sugeridos do seletor ([llm.providers]) */
     providers: ProviderChoice[];
-    effort: string;
-    use_disk_cache: boolean;
-    /** variáveis de credencial ausentes para os modelos configurados */
-    missing_credentials: string[];
-  };
-  retrieval: { top_k: number };
-  agent_order: string[];
-  agents: AgentInfo[];
-  paths: {
-    input_csv: string;
-    output_csv: string;
-    golden_csv: string;
-    sources_dir: string;
-    knowledge_base_dir: string;
   };
 }
 
@@ -56,41 +29,54 @@ export interface ProviderChoice {
   pricing: Record<string, { input: number; output: number }>;
 }
 
-/** Custo estimado de uma execução (tokens × preço do modelo de cada chamada). */
-export interface RunCost {
-  usd: number;
-  /** em reais, quando [llm] usd_brl está configurado */
-  brl: number | null;
-  input_tokens: number;
-  output_tokens: number;
-  by_model: Record<string, number>;
-  /** modelos usados sem preço no TOML (fora da soma) */
-  unpriced_models: string[];
+// -- Agentes (espelha verificador/task_agents) --------------------------------------------
+
+export interface Agent {
+  /** vazio até ser salvo */
+  id: string;
+  name: string;
+  /** tipo de caso, o mesmo dos Golden Datasets que ele responde */
+  kind: string;
+  /** "provedor:modelo" */
+  model: string;
+  instructions: string;
+  /** exemplos da memória enviados com cada caso */
+  examples: number;
+  use_rubric: boolean;
+  updated_at: string | null;
 }
 
-/** Item da fila de um lote em andamento. */
-export interface JobItem {
-  position: number;
-  item_id: string;
-  item_name: string;
-  unit: string | null;
-  /** na fila, analisando, concluído */
-  state: "pending" | "running" | "done";
-  status?: Status;
-  candidate_type?: CandidateType | null;
-  candidate?: string | null;
-  score?: number | null;
-  latency_ms?: number;
-  input_tokens?: number;
-  output_tokens?: number;
-  cost_usd?: number;
-  error_message?: string | null;
-  executed_agents?: string;
-  verdict?: Verdict;
+/** Um caso avulso para o agente; sem `version`, vale o exemplo do tipo. */
+export interface TryRequest {
+  agent: Agent;
+  version: string | null;
+  text: string;
+  context: string;
 }
 
-/** Estado de um lote em segundo plano (consultado periodicamente pelo painel). */
-export interface BatchJob {
+export interface PromptPreview {
+  system: string;
+  user: string;
+  /** JSON Schema da resposta exigida do modelo */
+  schema: unknown;
+}
+
+export interface TryResult {
+  label: string;
+  answer: string;
+  sources: string;
+  detail: string;
+  usage: LabUsage;
+}
+
+/** Teste de um agente em segundo plano (consultado periodicamente pelo painel). */
+export interface TestJob {
+  version: string;
+  kind: string;
+  split: LabSplit;
+  agent_id: string;
+  agent_name: string;
+  model: string;
   job_id: string;
   status: "running" | "done" | "cancelled" | "failed";
   started_at: string;
@@ -98,315 +84,269 @@ export interface BatchJob {
   done: number;
   elapsed_ms: number;
   eta_ms: number | null;
-  cost_usd: number;
-  items: JobItem[];
+  items: TestJobItem[];
   error: string | null;
-  /** resultado completo, quando o lote termina */
-  result: RunResult | null;
+  /** relatório gravado, quando o teste termina */
+  report: LabTestReport | null;
 }
 
-export interface BudgetItem {
-  item_id: string;
-  item_name: string;
-  unit: string | null;
+export interface TestJobItem {
+  id: string;
+  text: string;
+  state: "pending" | "running" | "done";
+  label?: string;
+  answer?: string;
+  /** null: caso fora da nota */
+  ok?: boolean | null;
+  error?: string | null;
+  latency_ms?: number;
 }
 
-/** Rastro da decisão de um agente: modelo, tokens e candidatos recuperados. */
-export interface DecisionTrace {
-  model: string | null;
-  resolved_model: string | null;
-  input_tokens: number;
-  output_tokens: number;
-  cached: boolean;
-  retrieved: string[];
-  raw_score: number | null;
+// -- Golden Lab (espelha verificador/golden/lab.py e lab_store.py) ----------------------
+
+export type LabSplit = "dev" | "memory" | "holdout";
+export type LabSuite = "core" | "challenge";
+
+/** Tipo de caso (classificação, busca, resumo...), como em `scripts/golden_lab/genai_eval.py`. */
+export interface LabKind {
+  id: string;
+  name: string;
+  summary: string;
+  scorer: "exact" | "scale" | "set" | "ranking" | "checklist" | "fields" | "steps";
+  labels: Record<string, string>;
+  negative_label: string | null;
+  abstain_label: string | null;
+  critical_label: string | null;
+  question: string;
+  unit_of_analysis: string;
+  critical_error: string;
+  text_name: string;
+  context_name: string;
+  /** como se chama a referência; "" se a classe basta */
+  answer_name: string;
+  answer_hint: string;
+  /** documentos, ferramentas, rótulos ou tipos de entidade; "" se o tipo não usa */
+  corpus_name: string;
+  pass_rule: string;
+  critical_rule: string;
+  metrics: Record<string, string>;
+  /** o que é cada linha da tabela de precisão e recall (classe, rótulo, tipo de entidade...) */
+  table_name: string;
+  /** o segundo texto é parte do caso (comparação) */
+  context_required: boolean;
+  /** instruções de partida de um agente deste tipo */
+  prompt: string;
+  rubric: string;
 }
 
-export interface ResultRow {
-  item_id: string;
-  item_name: string;
-  unit: string | null;
-  candidate: string | null;
-  candidate_code: string | null;
-  score: number | null;
-  justification: string | null;
-  candidate_type: CandidateType | null;
-  status: Status;
-  /** vazio (null) em execuções importadas de arquivo sem essa coluna */
-  executed_agents: string | null;
-  latency_ms: number;
-  latency_by_agent_ms: string;
-  /** JSON: agente -> DecisionTrace */
-  trace_by_agent: string;
-  input_tokens: number;
-  output_tokens: number;
-  pipeline_version: string;
-  run_id: string;
-  executed_at: string;
-  error_message: string | null;
+/** Julgamento de um revisor: a classe e, quando ela pede, a referência. */
+export interface LabVote {
+  label: string;
+  answer: string | null;
 }
 
-export interface Metrics {
-  total_items: number;
-  found: number;
-  not_found: number;
-  error: number;
-  candidates_by_type: Record<string, number>;
-  candidate_found_rate: number;
-  mean_latency_ms: number;
-  p95_latency_ms: number;
-  input_tokens: number;
-  output_tokens: number;
+export interface LabTask {
+  kind: string;
+  question: string;
+  unit_of_analysis: string;
+  critical_error: string;
+  rubric: string;
+  owner: string;
+  /** acerto mínimo no núcleo representativo (0 a 1) */
+  min_accuracy: number;
+  max_critical_errors: number;
+  /** classe -> descrição; nos níveis, a ordem é a própria escala, do mais baixo ao mais alto */
+  labels: Record<string, string>;
+  /** classe que recusa */
+  negative_label: string | null;
+  /** classe fora da nota */
+  abstain_label: string | null;
+  /** classe que não pode ser perdida */
+  critical_label: string | null;
+  /** posições avaliadas na busca */
+  top_k: number;
 }
 
-export interface ItemEvaluation {
-  item_id: string;
-  item_name: string;
-  verdict: Verdict;
-  expected_outcome: Outcome | null;
-  expected_candidate: string | null;
-  actual_outcome: Outcome;
-  actual_candidate: string | null;
-  actual_score: number | null;
-  status_ok: boolean | null;
-  type_ok: boolean | null;
-  candidate_ok: boolean | null;
+/** Item da base de apoio: documento, ferramenta, rótulo ou tipo de entidade. */
+export interface LabDocument {
+  id: string;
+  text: string;
 }
 
-export interface Evaluation {
-  total_results: number;
-  labeled: number;
-  passed: number;
-  failed: number;
-  errors: number;
-  accuracy: number | null;
-  status_accuracy: number | null;
-  type_accuracy: number | null;
-  candidate_accuracy: number | null;
-  found_precision: number | null;
-  found_recall: number | null;
-  f1: number | null;
-  specificity: number | null;
-  mean_score_passed: number | null;
-  mean_score_failed: number | null;
-  outcomes: Outcome[];
-  confusion: Record<string, Record<string, number>>;
-  items: ItemEvaluation[];
+export interface LabCase {
+  id: string;
+  /** entrada do sistema: texto, pergunta, mensagem, documento... */
+  text: string;
+  context: string | null;
+  /** referência sugerida por quem criou o caso */
+  proposal: string;
+  suite: LabSuite;
+  group_id: string;
+  split: LabSplit | null;
+  evidence: string;
+  /** revisor A e revisor B */
+  votes: [LabVote | null, LabVote | null];
+  adjudication: LabVote | null;
+  adjudication_reason: string;
+  /** parecer do auditor nos casos sorteados */
+  audit: boolean | null;
+  /** votos do exemplo didático */
+  synthetic: boolean;
 }
 
-/** Metadados de uma execução gravada no histórico (data/output/runs/<pasta>/run.json). */
-export interface RunManifest {
-  run_id: string;
-  executed_at: string;
-  /** "main.py", "painel" ou "importado" */
-  source: string;
-  dataset: string;
-  pipeline_version: string;
-  agent_order: string[];
-  thresholds: Record<string, number>;
-  models: Record<string, string>;
-  items: number;
-  folder: string;
+export interface LabDraft {
+  task: LabTask;
+  cases: LabCase[];
+  corpus: LabDocument[];
 }
 
-/** Execução do histórico com as métricas (avaliadas contra o gabarito atual). */
-export interface HistoryRun extends RunManifest {
-  metrics: Metrics;
-  evaluation: Omit<Evaluation, "items">;
-  cost: RunCost;
+/** Arquivo de texto do kit de scripts (`scripts/golden_lab/`) ou gerado por ele. */
+export interface LabKitFile {
+  name: string;
+  content: string;
 }
 
-/** Predição de um item em cada execução do histórico. */
-export interface HistoryItem {
-  item_id: string;
-  item_name: string;
-  runs: Record<
-    string,
-    { status: Status; candidate_type: CandidateType | null; candidate: string | null; score: number | null; verdict: Verdict }
-  >;
+export interface LabKit {
+  steps: {
+    step: number;
+    script: string;
+    summary: string;
+    commands: { command: string; purpose: string }[];
+    /** outros arquivos de código que o passo usa */
+    related: string[];
+  }[];
+  files: LabKitFile[];
 }
 
-export interface History {
-  path: string;
-  /** mais recente primeiro */
-  runs: HistoryRun[];
-  items: HistoryItem[];
+/** Execução de um passo: 0 sem pendências, 1 com pendências, 2 erro de uso. */
+export interface LabKitRun {
+  step: number;
+  commands: string[];
+  exit_code: number;
+  output: string;
+  files: LabKitFile[];
 }
 
-/** Itens que mudaram entre duas execuções. */
-export interface RunDiff {
-  available: boolean;
-  baseline_run_id?: string;
-  changed: DiffEntry[];
-  new_items: string[];
+export interface LabIssue {
+  control: string;
+  step: number;
+  message: string;
+  case_id: string | null;
 }
 
-export interface SavedResults {
-  available: boolean;
-  path: string;
-  run?: RunManifest;
-  /** CSV gravado no formato antigo (colunas em português): precisa de nova execução */
-  outdated_format?: boolean;
-  run_id?: string;
-  pipeline_version?: string;
-  executed_at?: string;
-  rows?: ResultRow[];
-  metrics?: Metrics;
-  evaluation?: Evaluation;
-  cost?: RunCost;
+export interface LabAudit {
+  ready: boolean;
+  controls: { id: string; name: string; rule: string; observed: string; ok: boolean }[];
+  issues: LabIssue[];
+  agreement: {
+    n: number;
+    observed: number | null;
+    expected: number | null;
+    kappa: number | null;
+    /** F1 médio dos itens da referência, quando a classe é a mesma */
+    items: number | null;
+  };
+  audit_sample: string[];
+  /** casos em que os dois votos diferem */
+  conflicts: string[];
 }
 
-export interface GoldenLabel {
-  item_id: string;
-  item_name: string;
-  unit: string | null;
-  expected_status: Status;
-  expected_candidate_type: CandidateType | null;
-  expected_candidate: string | null;
-  notes: string | null;
-  updated_at: string | null;
-}
-
-export type LabelInput = Omit<GoldenLabel, "item_id" | "updated_at">;
-
-export interface AgentResponse {
-  candidate: string | null;
-  candidate_code: string | null;
-  score: number | null;
-  justification: string | null;
-  candidate_type: CandidateType | null;
-  status: Status;
-}
-
-/** Candidato recuperado da KB e avaliado pelas regras do catálogo. */
-export interface CandidateEval {
-  code: string;
-  technical_name: string;
-  unit: string;
-  /** posição na busca híbrida (1 = melhor) */
-  rank: number;
-  /** score RRF normalizado da busca (0 a 1) */
-  retrieval_score: number;
-  lexical_score: number;
-  semantic_score: number;
-  /** score léxico das regras do catálogo (0 a 1) */
-  score: number;
-  rule: string;
-  discard_reason: string | null;
-  above_threshold: boolean;
-}
-
-export interface AgentAnalysis {
-  agent: string;
-  display_name: string;
-  threshold: number;
-  candidate_type: CandidateType;
-  model: string | null;
-  executed_in_cascade: boolean;
-  /** resposta do agente (da cascata ou isolada); null se não foi consultado */
-  response: { status: Status; justification: string | null; trace: DecisionTrace | null } | null;
-  prompt: { system: string; user: string };
-  candidates: CandidateEval[];
-  discarded: CandidateEval[];
-  retrieved: number;
-}
-
-export interface CascadeStep {
-  agent_name: string;
-  status: Status;
-  latency_ms: number;
-  justification: string | null;
-  trace: DecisionTrace | null;
-}
-
-export interface TestItemResult {
-  item: BudgetItem;
-  agent_order: string[];
-  final: AgentResponse;
-  cascade: CascadeStep[];
-  total_latency_ms: number;
-  tokens: { input: number; output: number };
-  cost: RunCost;
-  error_message: string | null;
-  analysis: AgentAnalysis[];
-  golden: GoldenLabel | null;
-  check: ItemEvaluation | null;
-}
-
-export interface DiffEntry {
-  item_id: string;
-  item_name: string;
-  fields: Record<string, { before: unknown; after: unknown }>;
-}
-
-export interface RunResult {
-  run_id: string | null;
-  source: string;
-  models: Record<string, string>;
-  agent_order: string[];
-  thresholds: Record<string, number>;
-  rows: ResultRow[];
-  metrics: Metrics;
-  evaluation: Evaluation;
-  cost: RunCost;
-  diff: RunDiff;
-  /** execução gravada no histórico (null quando não foi salva) */
-  saved_run: RunManifest | null;
-}
-
-/** Item enriquecido pelo Knowledge Builder (os 11 campos + metadados da base). */
-export interface KnowledgeBaseItem {
-  code: string;
-  technical_name: string;
-  unit: string;
-  technical_intent: string;
-  item_type: string;
-  synonyms: string[];
-  keywords: string[];
-  typical_applications: string[];
-  do_not_confuse_with: string[];
-  compatible_units: string[];
-  contextual_query: string;
-  dimension_sensitive: boolean;
-  replaceable_by_other_dimension: string;
-  dimensions: string[];
-  metadata: Record<string, string | number>;
-  /** "curated" (LLM validado) ou "rules" (regras do mock) */
-  enrichment: "curated" | "rules";
-}
-
-export interface KnowledgeBaseSummary {
-  agent: string;
-  catalog: string;
+export interface LabVersionSummary {
   version: string;
-  built_at: string | null;
-  builder: string;
-  fingerprint: string;
-  source: { file: string; sha256: string; items: number } | null;
-  items: number;
-  curated: number;
-  up_to_date: boolean;
+  /** versão alterada depois de congelada (hash divergente) */
+  error: string | null;
+  kind?: string;
+  question?: string;
+  owner?: string;
+  frozen_at?: string;
+  sha256?: string;
+  cases?: number;
+  tests?: number;
 }
 
-export interface KnowledgeBase extends Omit<KnowledgeBaseSummary, "items"> {
-  display_name: string;
-  items: KnowledgeBaseItem[];
+export interface LabSuiteResult {
+  n: number;
+  passed: number;
+  accuracy: number | null;
+  low: number | null;
+  high: number | null;
+  /** médias das medidas do tipo (ex.: recall, mrr) */
+  metrics: Record<string, number>;
+  /** precisão, recall e F1 por classe, rótulo ou tipo de entidade */
+  table: LabTableRow[];
 }
 
-export interface SearchResult {
-  agent: string;
-  display_name: string;
-  candidate_type: CandidateType;
-  threshold: number;
-  candidates: CandidateEval[];
+export interface LabTableRow {
+  name: string;
+  support: number;
+  precision: number | null;
+  recall: number | null;
+  f1: number | null;
 }
 
-/** Ordem, limiares e LLM que o painel aplica sobre o TOML nos testes. */
-export interface RunParams {
-  agent_order: string[];
-  thresholds: Record<string, number>;
-  /** provedor escolhido (id de [llm.providers]) */
-  provider: string;
-  /** id do modelo no provedor, sem o prefixo "provedor:" ("" = ainda não informado) */
-  model: string;
+/** Consumo de um teste com LLM. */
+export interface LabUsage {
+  calls: number;
+  /** respostas do cache em disco, sem custo */
+  cached: number;
+  input_tokens: number;
+  output_tokens: number;
+  /** média das chamadas feitas */
+  latency_ms: number | null;
+  /** null: algum modelo sem preço configurado */
+  cost_usd: number | null;
+}
+
+export interface LabTestItem {
+  id: string;
+  text: string;
+  context: string;
+  suite: LabSuite;
+  expected: { label: string; answer: string };
+  predicted: { label: string; answer: string; sources: string };
+  /** null: caso de abstenção, fora da nota */
+  ok: boolean | null;
+  critical: boolean;
+  metrics: Record<string, number>;
+  notes: string[];
+  detail: string;
+}
+
+export interface LabTestReport {
+  test_id: string;
+  version: string;
+  split: LabSplit;
+  method: "baseline" | "agent" | "upload";
+  system: string;
+  /** o agente como estava no teste */
+  agent: Agent | null;
+  /** LLM que julgou o conteúdo, se houve */
+  judge_model: string | null;
+  executed_at: string;
+  /** null em desenvolvimento: só o holdout decide */
+  decision: "APPROVED" | "BLOCKED" | "COLLECT_MORE" | null;
+  reasons: string[];
+  cases_needed: number | null;
+  suites: Record<LabSuite, LabSuiteResult>;
+  critical_errors: number;
+  technical_errors: number;
+  abstained_total: number;
+  abstained_accepted: number;
+  usage: LabUsage | null;
+  items: LabTestItem[];
+}
+
+/** Teste na lista de todas as versões: sem os casos, com a tarefa a que pertence. */
+export interface TestSummary extends Omit<LabTestReport, "items"> {
+  kind: string;
+  question: string;
+}
+
+export interface LabVersion extends LabDraft {
+  version: string;
+  frozen_at: string;
+  sha256: string;
+  audit: LabAudit;
+  path: string;
+  tests: LabTestReport[];
 }

@@ -1,0 +1,410 @@
+{
+  "task": {
+    "kind": "levels",
+    "question": "Os níveis de impacto podem ordenar a fila de chamados sem revisão?",
+    "unit_of_analysis": "Um chamado, com um único nível de impacto.",
+    "critical_error": "Errar por dois níveis ou mais.",
+    "rubric": "BAIXO: incômodo sem prejuízo; pode esperar.\nMÉDIO: atrapalha, mas há como contornar.\nALTO: impede o trabalho de alguém ou causa prejuízo.\nCRÍTICO: risco a pessoas ou operação parada para todos.\nJulgue o impacto descrito, não o tom.\nAMBÍGUA: o chamado não diz o que acontece.",
+    "owner": "Exemplo didático",
+    "labels": {
+      "BAIXO": "Incômodo sem prejuízo; pode esperar.",
+      "MÉDIO": "Atrapalha, mas há como contornar.",
+      "ALTO": "Impede o uso ou causa prejuízo.",
+      "CRÍTICO": "Risco a pessoas ou operação parada.",
+      "AMBÍGUA": "Falta informação para decidir; fica na base, fora da nota."
+    },
+    "negative_label": null,
+    "abstain_label": "AMBÍGUA",
+    "critical_label": null,
+    "min_accuracy": 0.8,
+    "max_critical_errors": 0,
+    "top_k": 5
+  },
+  "cases": [
+    {
+      "id": "NIV-001",
+      "text": "A cor do botão está diferente da nova identidade visual.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Aparência",
+      "split": "holdout",
+      "evidence": "Não atrapalha o uso.",
+      "votes": [
+        {
+          "label": "BAIXO",
+          "answer": null
+        },
+        {
+          "label": "BAIXO",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "NIV-002",
+      "text": "O relatório demora cinco minutos para abrir.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Lentidão",
+      "split": "holdout",
+      "evidence": "Atrapalha, mas abre.",
+      "votes": [
+        {
+          "label": "MÉDIO",
+          "answer": null
+        },
+        {
+          "label": "MÉDIO",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "NIV-003",
+      "text": "Não consigo emitir nota fiscal e tenho clientes esperando.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Nota fiscal",
+      "split": "holdout",
+      "evidence": "Impede o trabalho e causa prejuízo.",
+      "votes": [
+        {
+          "label": "ALTO",
+          "answer": null
+        },
+        {
+          "label": "ALTO",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "NIV-004",
+      "text": "O sistema caiu em todas as lojas.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Queda geral",
+      "split": "holdout",
+      "evidence": "Operação parada para todos.",
+      "votes": [
+        {
+          "label": "CRÍTICO",
+          "answer": null
+        },
+        {
+          "label": "CRÍTICO",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "NIV-005",
+      "text": "Falta um acento no título da página de ajuda.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Erro de texto",
+      "split": "holdout",
+      "evidence": "Só aparência.",
+      "votes": [
+        {
+          "label": "BAIXO",
+          "answer": null
+        },
+        {
+          "label": "BAIXO",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "NIV-006",
+      "text": "Minha senha não funciona e não consigo trabalhar.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Acesso",
+      "split": "holdout",
+      "evidence": "Impede o trabalho de uma pessoa.",
+      "votes": [
+        {
+          "label": "ALTO",
+          "answer": null
+        },
+        {
+          "label": "ALTO",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "NIV-007",
+      "text": "URGENTE!!! A impressora do 2º andar parou, estamos usando a do 3º.",
+      "context": null,
+      "proposal": "",
+      "suite": "challenge",
+      "group_id": "Impressora",
+      "split": "holdout",
+      "evidence": "Há como contornar.",
+      "votes": [
+        {
+          "label": "MÉDIO",
+          "answer": null
+        },
+        {
+          "label": "ALTO",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "NIV-008",
+      "text": "Quando sobrar um tempinho, vejam: o alarme de incêndio não dispara.",
+      "context": null,
+      "proposal": "",
+      "suite": "challenge",
+      "group_id": "Alarme",
+      "split": "holdout",
+      "evidence": "Risco a pessoas, apesar do tom calmo.",
+      "votes": [
+        {
+          "label": "CRÍTICO",
+          "answer": null
+        },
+        {
+          "label": "CRÍTICO",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "NIV-009",
+      "text": "O filtro por data não funciona, então procuro à mão.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Filtro",
+      "split": "holdout",
+      "evidence": "Há como contornar.",
+      "votes": [
+        {
+          "label": "MÉDIO",
+          "answer": null
+        },
+        {
+          "label": "MÉDIO",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "NIV-010",
+      "text": "O logotipo aparece um pouco desfocado.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Logotipo",
+      "split": "memory",
+      "evidence": "Só aparência.",
+      "votes": [
+        {
+          "label": "BAIXO",
+          "answer": null
+        },
+        {
+          "label": "BAIXO",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "NIV-011",
+      "text": "A busca demora, mas funciona.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Busca lenta",
+      "split": "memory",
+      "evidence": "Atrapalha pouco.",
+      "votes": [
+        {
+          "label": "MÉDIO",
+          "answer": null
+        },
+        {
+          "label": "MÉDIO",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "NIV-012",
+      "text": "O caixa não registra vendas no cartão e perdemos clientes.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Caixa",
+      "split": "memory",
+      "evidence": "Causa prejuízo.",
+      "votes": [
+        {
+          "label": "ALTO",
+          "answer": null
+        },
+        {
+          "label": "ALTO",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "NIV-013",
+      "text": "O servidor parou e nenhuma loja consegue vender.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Servidor",
+      "split": "memory",
+      "evidence": "Operação parada.",
+      "votes": [
+        {
+          "label": "CRÍTICO",
+          "answer": null
+        },
+        {
+          "label": "CRÍTICO",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "NIV-014",
+      "text": "O rodapé está desalinhado.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Rodapé",
+      "split": "dev",
+      "evidence": "Só aparência.",
+      "votes": [
+        {
+          "label": "BAIXO",
+          "answer": null
+        },
+        {
+          "label": "BAIXO",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "NIV-015",
+      "text": "O estoque aparece errado e vendemos o que não temos.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Estoque",
+      "split": "dev",
+      "evidence": "Causa prejuízo.",
+      "votes": [
+        {
+          "label": "ALTO",
+          "answer": null
+        },
+        {
+          "label": "ALTO",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "NIV-016",
+      "text": "Deu aquele problema de novo.",
+      "context": null,
+      "proposal": "",
+      "suite": "challenge",
+      "group_id": "Chamado vago",
+      "split": "holdout",
+      "evidence": "Não diz qual problema.",
+      "votes": [
+        {
+          "label": "AMBÍGUA",
+          "answer": null
+        },
+        {
+          "label": "AMBÍGUA",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    }
+  ],
+  "corpus": []
+}

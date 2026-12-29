@@ -1,0 +1,16 @@
+﻿id;text;context;label;answer;evidence
+MSG-001;O carregador esquentou e soltou fumaça.;;URGENTE;;Relata risco de incêndio.
+MSG-002;Fui cobrado duas vezes na mesma compra.;;FINANCEIRO;;Cobrança repetida.
+MSG-003;Vocês abrem no feriado?;;DÚVIDA;;Pede horário de funcionamento.
+MSG-004;O sistema da loja parou e não consigo vender nada.;;URGENTE;;Operação interrompida.
+MSG-005;Preciso da segunda via do boleto.;;FINANCEIRO;;Pedido de documento de cobrança.
+MSG-006;Qual a diferença entre os dois modelos?;;DÚVIDA;;Pede comparação.
+MSG-007;Paguei a fatura, mas cortaram meu acesso e a clínica está sem sistema.;;FINANCEIRO;;Fala de fatura, mas o serviço está parado.
+MSG-008;Quanto tempo leva para o estorno aparecer?;;FINANCEIRO;;Pergunta sobre um estorno em andamento.
+MSG-009;Vocês têm extintor à venda?;;DÚVIDA;;Cita extintor, mas só pergunta do catálogo.
+MSG-010;A tomada do aparelho deu choque.;;URGENTE;;Relata risco elétrico.
+MSG-011;A nota fiscal veio com o valor errado.;;FINANCEIRO;;Erro em documento fiscal.
+MSG-012;Vocês entregam no interior?;;DÚVIDA;;Pede informação de entrega.
+MSG-013;O pagamento por Pix não foi reconhecido.;;FINANCEIRO;;Pagamento não identificado.
+MSG-014;Como faço para trocar a cor do pedido?;;DÚVIDA;;Pede orientação.
+MSG-015;Aconteceu de novo.;;AMBÍGUA;;Não diz o que aconteceu.

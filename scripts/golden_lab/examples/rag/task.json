@@ -1,0 +1,18 @@
+{
+  "kind": "rag",
+  "question": "O assistente responde só com o que está nos documentos?",
+  "unit_of_analysis": "Uma pergunta contra a base de documentos vigente.",
+  "critical_error": "Afirmar algo que os documentos não dizem.",
+  "owner": "Exemplo didático",
+  "labels": {
+    "RESPONDER": "A base permite responder.",
+    "RECUSAR": "A base não traz a resposta; o sistema deve dizer que não sabe.",
+    "AMBÍGUA": "Falta informação para decidir; fica na base, fora da nota."
+  },
+  "negative_label": "RECUSAR",
+  "abstain_label": "AMBÍGUA",
+  "critical_label": null,
+  "min_accuracy": 0.8,
+  "max_critical_errors": 0,
+  "top_k": 5
+}

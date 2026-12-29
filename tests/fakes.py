@@ -1,4 +1,6 @@
-"""Decisor determinístico usado só pelos testes, no lugar do LLM.
+"""Provedor e decisor determinísticos usados só pelos testes, no lugar do LLM.
+
+Os agentes por tarefa chamam o `ScriptedProvider`, registrado como provedor "test".
 
 O ambiente `test` configura `[llm] model = "test:regras"`. A fixture `no_paid_llm`
 (conftest) intercepta o `LlmDecider` desses modelos e decide pelas regras do catálogo,
@@ -8,12 +10,42 @@ sem rede e sem custo, de forma reproduzível. Modelos de outros provedores (como
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
+from typing import Any
 
 from verificador.agents.base import CandidateEvaluation, CatalogMatchAgent, format_decimal
 from verificador.models.schemas import AgentResponse, BudgetItem, DecisionTrace
+from verificador.providers import Provider, ProviderResponse, Request, Usage
+from verificador.providers.base import T
 
 TEST_PROVIDER = "test"
+
+
+class ScriptedProvider(Provider):
+    """Provedor sem rede: `reply` recebe a requisição e o schema e devolve a resposta.
+
+    Guarda as requisições em `requests`, para conferir o que o modelo viu.
+    """
+
+    name = TEST_PROVIDER
+
+    def __init__(self, reply: Callable[[Request, dict[str, Any]], dict[str, Any]] | None = None):
+        self.reply = reply or first_option
+        self.requests: list[Request] = []
+
+    def generate(self, req: Request, output: type[T]) -> ProviderResponse[T]:
+        self.requests.append(req)
+        reply = self.reply(req, output.model_json_schema())
+        return ProviderResponse(output.model_validate(reply), Usage(100, 10), req.model)
+
+
+def first_option(_: Request, schema: dict[str, Any]) -> dict[str, Any]:
+    """Resposta mínima válida: a primeira classe, listas vazias e textos fixos."""
+    empty = {"array": [], "boolean": True}
+    return {
+        name: about["enum"][0] if "enum" in about else empty.get(about.get("type"), "ok")
+        for name, about in schema["properties"].items()
+    }
 
 
 class RuleBasedDecider:
@@ -104,3 +136,27 @@ class RuleBasedDecider:
             )
             parts.append(f"Descartados: {details}.")
         return " ".join(parts)
+
+
+def solve(draft: dict[str, Any], sample: Sequence[str]) -> dict[str, Any]:
+    """Resolve as pendências que os exemplos do Golden Lab trazem de propósito.
+
+    Args:
+        draft: Rascunho de exemplo, alterado no lugar.
+        sample: Casos sorteados para a auditoria.
+
+    Returns:
+        O próprio rascunho, pronto para congelar.
+    """
+    places: dict[str, set[str]] = {}
+    for case in draft["cases"]:
+        places.setdefault(case["group_id"], set()).add(case["split"])
+    for case in draft["cases"]:
+        first, second = case["votes"]
+        if first != second:  # nos exemplos, vale sempre o revisor A
+            case.update(adjudication=first, adjudication_reason="decisão do especialista")
+        if len(places[case["group_id"]]) > 1:
+            case["split"] = "holdout"
+        if case["id"] in sample:
+            case["audit"] = True
+    return draft

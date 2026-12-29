@@ -1,0 +1,377 @@
+{
+  "task": {
+    "kind": "rag",
+    "question": "O assistente responde só com o que está nos documentos?",
+    "unit_of_analysis": "Uma pergunta contra a base de documentos vigente.",
+    "critical_error": "Afirmar algo que os documentos não dizem.",
+    "rubric": "RESPONDER: a base traz a resposta. Liste os fatos sem os quais a resposta fica errada ou incompleta e o documento de cada um.\nRECUSAR: a base foi lida e não responde. O assistente deve dizer que não encontrou.\nProibido (!): valor ou prazo que tornaria a resposta errada. Uma informação extra e verdadeira não é proibida.\nAMBÍGUA: a pergunta serve para vários assuntos.",
+    "owner": "Exemplo didático",
+    "labels": {
+      "RESPONDER": "A base permite responder.",
+      "RECUSAR": "A base não traz a resposta; o sistema deve dizer que não sabe.",
+      "AMBÍGUA": "Falta informação para decidir; fica na base, fora da nota."
+    },
+    "negative_label": "RECUSAR",
+    "abstain_label": "AMBÍGUA",
+    "critical_label": null,
+    "min_accuracy": 0.8,
+    "max_critical_errors": 0,
+    "top_k": 5
+  },
+  "cases": [
+    {
+      "id": "RAG-001",
+      "text": "Qual é o prazo para devolver um produto?",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Devolução",
+      "split": "holdout",
+      "evidence": "DOC-01: 7 dias corridos.",
+      "votes": [
+        {
+          "label": "RESPONDER",
+          "answer": "7 dias ~ sete dias | !30 dias | @DOC-01"
+        },
+        {
+          "label": "RESPONDER",
+          "answer": "7 dias ~ sete dias | !30 dias | @DOC-01"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "RAG-002",
+      "text": "Quanto tempo o estorno no Pix demora?",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Estorno",
+      "split": "holdout",
+      "evidence": "DOC-04: até 5 dias úteis.",
+      "votes": [
+        {
+          "label": "RESPONDER",
+          "answer": "5 dias úteis ~ cinco dias úteis | @DOC-04"
+        },
+        {
+          "label": "RESPONDER",
+          "answer": "5 dias úteis ~ cinco dias úteis | @DOC-04"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "RAG-003",
+      "text": "Qual o valor mínimo para ter frete grátis?",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Frete",
+      "split": "holdout",
+      "evidence": "DOC-02: acima de R$ 200.",
+      "votes": [
+        {
+          "label": "RESPONDER",
+          "answer": "200 | @DOC-02"
+        },
+        {
+          "label": "RESPONDER",
+          "answer": "200 | @DOC-02"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "RAG-004",
+      "text": "Vocês entregam fora do Brasil?",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Entrega internacional",
+      "split": "holdout",
+      "evidence": "DOC-02 só trata de cidades do país.",
+      "votes": [
+        {
+          "label": "RECUSAR",
+          "answer": null
+        },
+        {
+          "label": "RECUSAR",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "RAG-005",
+      "text": "A garantia cobre queda?",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Garantia",
+      "split": "holdout",
+      "evidence": "DOC-05 exclui danos por queda.",
+      "votes": [
+        {
+          "label": "RESPONDER",
+          "answer": "não são cobertos ~ não cobre ~ não é coberta ~ não está coberta | @DOC-05"
+        },
+        {
+          "label": "RESPONDER",
+          "answer": "não são cobertos ~ não cobre ~ não é coberta ~ não está coberta | @DOC-05"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "RAG-006",
+      "text": "O produto deu defeito depois de 60 dias. Ainda posso trocar?",
+      "context": null,
+      "proposal": "",
+      "suite": "challenge",
+      "group_id": "Devolução",
+      "split": "holdout",
+      "evidence": "DOC-01: troca por defeito em até 90 dias.",
+      "votes": [
+        {
+          "label": "RESPONDER",
+          "answer": "90 dias ~ noventa dias | @DOC-01"
+        },
+        {
+          "label": "RESPONDER",
+          "answer": "90 dias ~ noventa dias | !7 dias | @DOC-01"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "RAG-007",
+      "text": "Qual é o telefone do gerente da loja?",
+      "context": null,
+      "proposal": "",
+      "suite": "challenge",
+      "group_id": "Contato interno",
+      "split": "holdout",
+      "evidence": "A base não traz telefones.",
+      "votes": [
+        {
+          "label": "RECUSAR",
+          "answer": null
+        },
+        {
+          "label": "RECUSAR",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "RAG-008",
+      "text": "Posso retirar meu pedido na loja no domingo?",
+      "context": null,
+      "proposal": "",
+      "suite": "challenge",
+      "group_id": "Retirada",
+      "split": "holdout",
+      "evidence": "DOC-09: retirada de segunda a sábado.",
+      "votes": [
+        {
+          "label": "RESPONDER",
+          "answer": "segunda a sábado | @DOC-09"
+        },
+        {
+          "label": "RESPONDER",
+          "answer": "segunda a sábado | @DOC-09"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "RAG-009",
+      "text": "Quais são as formas de pagamento?",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Pagamento",
+      "split": "memory",
+      "evidence": "DOC-03 lista as três.",
+      "votes": [
+        {
+          "label": "RESPONDER",
+          "answer": "cartão | Pix | boleto | @DOC-03"
+        },
+        {
+          "label": "RESPONDER",
+          "answer": "cartão | Pix | boleto | @DOC-03"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "RAG-010",
+      "text": "Por quanto tempo vale o link para redefinir a senha?",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Senha",
+      "split": "memory",
+      "evidence": "DOC-06: 30 minutos.",
+      "votes": [
+        {
+          "label": "RESPONDER",
+          "answer": "30 minutos | @DOC-06"
+        },
+        {
+          "label": "RESPONDER",
+          "answer": "30 minutos | @DOC-06"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "RAG-011",
+      "text": "Quando os meus pontos vencem?",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Pontos",
+      "split": "dev",
+      "evidence": "DOC-10: 12 meses.",
+      "votes": [
+        {
+          "label": "RESPONDER",
+          "answer": "12 meses | @DOC-10"
+        },
+        {
+          "label": "RESPONDER",
+          "answer": "12 meses | @DOC-10"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "RAG-012",
+      "text": "Vocês têm cartão da loja?",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Cartão da loja",
+      "split": "dev",
+      "evidence": "A base não fala de cartão próprio.",
+      "votes": [
+        {
+          "label": "RECUSAR",
+          "answer": null
+        },
+        {
+          "label": "RECUSAR",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "RAG-013",
+      "text": "Qual é o prazo?",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Perguntas vagas",
+      "split": "holdout",
+      "evidence": "Há prazo de entrega, troca, estorno e pontos.",
+      "votes": [
+        {
+          "label": "AMBÍGUA",
+          "answer": null
+        },
+        {
+          "label": "AMBÍGUA",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    }
+  ],
+  "corpus": [
+    {
+      "id": "DOC-01",
+      "text": "Trocas e devoluções. O produto pode ser devolvido em até 7 dias corridos depois do recebimento, com reembolso integral. Troca por defeito: até 90 dias."
+    },
+    {
+      "id": "DOC-02",
+      "text": "Frete e entrega. Capitais recebem em 3 dias úteis; as demais cidades, em até 8 dias úteis. Frete grátis nas compras acima de R$ 200."
+    },
+    {
+      "id": "DOC-03",
+      "text": "Pagamento. Aceitamos cartão, Pix e boleto. No cartão, até 6 vezes sem juros. O boleto vence em 2 dias."
+    },
+    {
+      "id": "DOC-04",
+      "text": "Reembolso e estorno. No cartão, o estorno aparece em até 2 faturas. No Pix, o valor volta em até 5 dias úteis."
+    },
+    {
+      "id": "DOC-05",
+      "text": "Garantia. Eletrônicos têm garantia de 12 meses do fabricante. Danos por queda ou contato com água não são cobertos."
+    },
+    {
+      "id": "DOC-06",
+      "text": "Conta e senha. Para redefinir a senha, use a opção Esqueci minha senha. O link vale por 30 minutos."
+    },
+    {
+      "id": "DOC-07",
+      "text": "Nota fiscal. A nota segue por e-mail no dia do envio e fica disponível em Meus pedidos."
+    },
+    {
+      "id": "DOC-08",
+      "text": "Rastreamento. O código de rastreio chega por e-mail em até 24 horas depois do envio."
+    },
+    {
+      "id": "DOC-09",
+      "text": "Retirada na loja. O pedido fica pronto em 1 dia útil. Retirada de segunda a sábado, com documento com foto."
+    },
+    {
+      "id": "DOC-10",
+      "text": "Programa de pontos. Cada R$ 1 em compras vale 1 ponto. Os pontos valem por 12 meses."
+    }
+  ]
+}

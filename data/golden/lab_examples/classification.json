@@ -1,0 +1,385 @@
+{
+  "task": {
+    "kind": "classification",
+    "question": "O classificador pode encaminhar as mensagens sem revisão humana?",
+    "unit_of_analysis": "Uma mensagem de cliente, como chegou.",
+    "critical_error": "Mandar uma mensagem urgente para outra fila.",
+    "rubric": "URGENTE: há risco à saúde ou à segurança, ou um serviço parado. Vale mesmo que a mensagem também fale de dinheiro.\nFINANCEIRO: cobrança, pagamento, estorno ou nota fiscal.\nDÚVIDA: pede uma informação, sem problema em aberto.\nAMBÍGUA: o texto não permite decidir. Não chute.",
+    "owner": "Exemplo didático",
+    "labels": {
+      "URGENTE": "Há risco ou serviço parado.",
+      "FINANCEIRO": "Cobrança, pagamento ou nota fiscal.",
+      "DÚVIDA": "Pedido de informação.",
+      "AMBÍGUA": "Falta informação para decidir; fica na base, fora da nota."
+    },
+    "negative_label": null,
+    "abstain_label": "AMBÍGUA",
+    "critical_label": "URGENTE",
+    "min_accuracy": 0.8,
+    "max_critical_errors": 0,
+    "top_k": 5
+  },
+  "cases": [
+    {
+      "id": "MSG-001",
+      "text": "O carregador esquentou e soltou fumaça.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Risco com produto",
+      "split": "holdout",
+      "evidence": "Relata risco de incêndio.",
+      "votes": [
+        {
+          "label": "URGENTE",
+          "answer": null
+        },
+        {
+          "label": "URGENTE",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "MSG-002",
+      "text": "Fui cobrado duas vezes na mesma compra.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Cobrança em dobro",
+      "split": "holdout",
+      "evidence": "Cobrança repetida.",
+      "votes": [
+        {
+          "label": "FINANCEIRO",
+          "answer": null
+        },
+        {
+          "label": "FINANCEIRO",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "MSG-003",
+      "text": "Vocês abrem no feriado?",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Horário",
+      "split": "holdout",
+      "evidence": "Pede horário de funcionamento.",
+      "votes": [
+        {
+          "label": "DÚVIDA",
+          "answer": null
+        },
+        {
+          "label": "DÚVIDA",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "MSG-004",
+      "text": "O sistema da loja parou e não consigo vender nada.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Serviço parado",
+      "split": "holdout",
+      "evidence": "Operação interrompida.",
+      "votes": [
+        {
+          "label": "URGENTE",
+          "answer": null
+        },
+        {
+          "label": "URGENTE",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "MSG-005",
+      "text": "Preciso da segunda via do boleto.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Boleto",
+      "split": "holdout",
+      "evidence": "Pedido de documento de cobrança.",
+      "votes": [
+        {
+          "label": "FINANCEIRO",
+          "answer": null
+        },
+        {
+          "label": "FINANCEIRO",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "MSG-006",
+      "text": "Qual a diferença entre os dois modelos?",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Comparação de produtos",
+      "split": "holdout",
+      "evidence": "Pede comparação.",
+      "votes": [
+        {
+          "label": "DÚVIDA",
+          "answer": null
+        },
+        {
+          "label": "DÚVIDA",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "MSG-007",
+      "text": "Paguei a fatura, mas cortaram meu acesso e a clínica está sem sistema.",
+      "context": null,
+      "proposal": "",
+      "suite": "challenge",
+      "group_id": "Serviço parado",
+      "split": "holdout",
+      "evidence": "Fala de fatura, mas o serviço está parado.",
+      "votes": [
+        {
+          "label": "URGENTE",
+          "answer": null
+        },
+        {
+          "label": "FINANCEIRO",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "MSG-008",
+      "text": "Quanto tempo leva para o estorno aparecer?",
+      "context": null,
+      "proposal": "",
+      "suite": "challenge",
+      "group_id": "Estorno",
+      "split": "holdout",
+      "evidence": "Pergunta sobre um estorno em andamento.",
+      "votes": [
+        {
+          "label": "FINANCEIRO",
+          "answer": null
+        },
+        {
+          "label": "FINANCEIRO",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "MSG-009",
+      "text": "Vocês têm extintor à venda?",
+      "context": null,
+      "proposal": "",
+      "suite": "challenge",
+      "group_id": "Catálogo",
+      "split": "holdout",
+      "evidence": "Cita extintor, mas só pergunta do catálogo.",
+      "votes": [
+        {
+          "label": "DÚVIDA",
+          "answer": null
+        },
+        {
+          "label": "DÚVIDA",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "MSG-010",
+      "text": "A tomada do aparelho deu choque.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Choque elétrico",
+      "split": "memory",
+      "evidence": "Relata risco elétrico.",
+      "votes": [
+        {
+          "label": "URGENTE",
+          "answer": null
+        },
+        {
+          "label": "URGENTE",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "MSG-011",
+      "text": "A nota fiscal veio com o valor errado.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Nota fiscal",
+      "split": "memory",
+      "evidence": "Erro em documento fiscal.",
+      "votes": [
+        {
+          "label": "FINANCEIRO",
+          "answer": null
+        },
+        {
+          "label": "FINANCEIRO",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "MSG-012",
+      "text": "Vocês entregam no interior?",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Entrega",
+      "split": "memory",
+      "evidence": "Pede informação de entrega.",
+      "votes": [
+        {
+          "label": "DÚVIDA",
+          "answer": null
+        },
+        {
+          "label": "DÚVIDA",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "MSG-013",
+      "text": "O pagamento por Pix não foi reconhecido.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Pix",
+      "split": "dev",
+      "evidence": "Pagamento não identificado.",
+      "votes": [
+        {
+          "label": "FINANCEIRO",
+          "answer": null
+        },
+        {
+          "label": "FINANCEIRO",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "MSG-014",
+      "text": "Como faço para trocar a cor do pedido?",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Alteração de pedido",
+      "split": "dev",
+      "evidence": "Pede orientação.",
+      "votes": [
+        {
+          "label": "DÚVIDA",
+          "answer": null
+        },
+        {
+          "label": "DÚVIDA",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "MSG-015",
+      "text": "Aconteceu de novo.",
+      "context": null,
+      "proposal": "",
+      "suite": "challenge",
+      "group_id": "Mensagens vagas",
+      "split": "holdout",
+      "evidence": "Não diz o que aconteceu.",
+      "votes": [
+        {
+          "label": "AMBÍGUA",
+          "answer": null
+        },
+        {
+          "label": "AMBÍGUA",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    }
+  ],
+  "corpus": []
+}

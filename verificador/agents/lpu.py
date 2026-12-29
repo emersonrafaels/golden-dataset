@@ -24,7 +24,7 @@ class LpuAgent(CatalogMatchAgent):
             Frase com o código LPU (ou o código da base, se não houver) e o preço.
         """
         code = reference.metadata.get("lpu_code", reference.code)
-        text = f"Item convertido para o código LPU fictício {code}."
+        text = f"Item convertido para o código fictício {code}."
         price = reference.metadata.get("price_southeast")
         if isinstance(price, int | float):
             text += f" Preço fictício (Sudeste): R$ {format_brl(float(price))}/{reference.unit}."

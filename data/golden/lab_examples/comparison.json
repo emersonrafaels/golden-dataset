@@ -1,0 +1,384 @@
+{
+  "task": {
+    "kind": "comparison",
+    "question": "A comparação pode unir itens repetidos do cadastro sem revisão humana?",
+    "unit_of_analysis": "Um par de descrições de itens.",
+    "critical_error": "Unir dois itens que não são o mesmo.",
+    "rubric": "EQUIVALENTE: um texto pode substituir o outro sem perda. Ordem das palavras, sigla e sinônimo não mudam o item.\nDIFERENTE: muda medida, quantidade, prazo, modalidade ou escopo. Alugar não é comprar.\nINSUFICIENTE: um dos textos não traz o dado que decide.",
+    "owner": "Exemplo didático",
+    "labels": {
+      "EQUIVALENTE": "Os dois textos servem para a mesma coisa.",
+      "DIFERENTE": "Há uma diferença que muda o sentido ou o uso.",
+      "INSUFICIENTE": "Falta informação para decidir; fica na base, fora da nota."
+    },
+    "negative_label": "DIFERENTE",
+    "abstain_label": "INSUFICIENTE",
+    "critical_label": null,
+    "min_accuracy": 0.8,
+    "max_critical_errors": 0,
+    "top_k": 5
+  },
+  "cases": [
+    {
+      "id": "CMP-001",
+      "text": "Tomada 2P+T 20A",
+      "context": "Tomada dois polos mais terra, 20 ampères",
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Tomadas",
+      "split": "holdout",
+      "evidence": "Sigla por extenso; mesma corrente.",
+      "votes": [
+        {
+          "label": "EQUIVALENTE",
+          "answer": null
+        },
+        {
+          "label": "EQUIVALENTE",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "CMP-002",
+      "text": "Cabo UTP categoria 6",
+      "context": "Cabo UTP cat. 6",
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Cabos",
+      "split": "dev",
+      "evidence": "Só a abreviação muda.",
+      "votes": [
+        {
+          "label": "EQUIVALENTE",
+          "answer": null
+        },
+        {
+          "label": "EQUIVALENTE",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "CMP-003",
+      "text": "Rack 19 polegadas 44U",
+      "context": "Rack 19 polegadas 42U",
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Racks",
+      "split": "holdout",
+      "evidence": "Altura diferente.",
+      "votes": [
+        {
+          "label": "DIFERENTE",
+          "answer": null
+        },
+        {
+          "label": "DIFERENTE",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "CMP-004",
+      "text": "Luminária LED 60x60 de embutir",
+      "context": "Luminária de embutir LED 60x60",
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Luminárias",
+      "split": "holdout",
+      "evidence": "Só a ordem muda.",
+      "votes": [
+        {
+          "label": "EQUIVALENTE",
+          "answer": null
+        },
+        {
+          "label": "EQUIVALENTE",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "CMP-005",
+      "text": "Aluguel de plataforma elevatória",
+      "context": "Compra de plataforma elevatória",
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Plataformas",
+      "split": "holdout",
+      "evidence": "Modalidade diferente.",
+      "votes": [
+        {
+          "label": "DIFERENTE",
+          "answer": null
+        },
+        {
+          "label": "DIFERENTE",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "CMP-006",
+      "text": "Câmera dome IP 4 MP",
+      "context": "Câmera IP dome 4 megapixels",
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Câmeras",
+      "split": "holdout",
+      "evidence": "Mesma câmera, unidade por extenso.",
+      "votes": [
+        {
+          "label": "EQUIVALENTE",
+          "answer": null
+        },
+        {
+          "label": "EQUIVALENTE",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "CMP-007",
+      "text": "Cadeira giratória com braços",
+      "context": "Cadeira giratória sem braços",
+      "proposal": "",
+      "suite": "challenge",
+      "group_id": "Cadeiras",
+      "split": "holdout",
+      "evidence": "Uma palavra inverte o item.",
+      "votes": [
+        {
+          "label": "DIFERENTE",
+          "answer": null
+        },
+        {
+          "label": "DIFERENTE",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "CMP-008",
+      "text": "Garantia de 12 meses",
+      "context": "Garantia de um ano",
+      "proposal": "",
+      "suite": "challenge",
+      "group_id": "Garantia",
+      "split": "holdout",
+      "evidence": "Mesmo prazo.",
+      "votes": [
+        {
+          "label": "EQUIVALENTE",
+          "answer": null
+        },
+        {
+          "label": "DIFERENTE",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "CMP-009",
+      "text": "Cabo UTP categoria 5e",
+      "context": "Cabo UTP categoria 6",
+      "proposal": "",
+      "suite": "challenge",
+      "group_id": "Cabos",
+      "split": "holdout",
+      "evidence": "Categoria diferente.",
+      "votes": [
+        {
+          "label": "DIFERENTE",
+          "answer": null
+        },
+        {
+          "label": "DIFERENTE",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "CMP-010",
+      "text": "Parede de gesso simples",
+      "context": "Parede de gesso dupla",
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Paredes",
+      "split": "holdout",
+      "evidence": "Composição diferente.",
+      "votes": [
+        {
+          "label": "DIFERENTE",
+          "answer": null
+        },
+        {
+          "label": "DIFERENTE",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "CMP-011",
+      "text": "Tinta acrílica branca, 18 litros",
+      "context": "Tinta acrílica branca, lata de 18 L",
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Tintas",
+      "split": "memory",
+      "evidence": "Mesma tinta e volume.",
+      "votes": [
+        {
+          "label": "EQUIVALENTE",
+          "answer": null
+        },
+        {
+          "label": "EQUIVALENTE",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "CMP-012",
+      "text": "Disjuntor de 20 ampères",
+      "context": "Disjuntor de 32 ampères",
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Disjuntores",
+      "split": "memory",
+      "evidence": "Corrente diferente.",
+      "votes": [
+        {
+          "label": "DIFERENTE",
+          "answer": null
+        },
+        {
+          "label": "DIFERENTE",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "CMP-013",
+      "text": "Porta de madeira 80 cm",
+      "context": "Porta de madeira com 0,80 m",
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Portas",
+      "split": "dev",
+      "evidence": "Mesma medida.",
+      "votes": [
+        {
+          "label": "EQUIVALENTE",
+          "answer": null
+        },
+        {
+          "label": "EQUIVALENTE",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "CMP-014",
+      "text": "Forro mineral 625x625",
+      "context": "Forro mineral 625x1250",
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Forros",
+      "split": "dev",
+      "evidence": "Medida diferente.",
+      "votes": [
+        {
+          "label": "DIFERENTE",
+          "answer": null
+        },
+        {
+          "label": "DIFERENTE",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "CMP-015",
+      "text": "Disjuntor",
+      "context": "Disjuntor de 20 ampères",
+      "proposal": "",
+      "suite": "challenge",
+      "group_id": "Disjuntores sem dado",
+      "split": "holdout",
+      "evidence": "O primeiro não informa a corrente.",
+      "votes": [
+        {
+          "label": "INSUFICIENTE",
+          "answer": null
+        },
+        {
+          "label": "INSUFICIENTE",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    }
+  ],
+  "corpus": []
+}

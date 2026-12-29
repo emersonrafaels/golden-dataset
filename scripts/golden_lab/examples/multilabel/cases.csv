@@ -1,0 +1,17 @@
+﻿id;text;context;suite;group;proposal
+ROT-001;A entrega atrasou uma semana e a caixa veio amassada.;;core;Entrega com atraso;
+ROT-002;Paguei caro por um fone que parou de funcionar em dois dias.;;core;Defeito;
+ROT-003;Adorei! Chegou antes do prazo.;;core;Entrega no prazo;
+ROT-004;O atendente foi muito educado e resolveu na hora.;;core;Atendimento bom;
+ROT-005;Comprei no dia 12 pelo site.;;core;Relato neutro;
+ROT-006;O tecido é fino, mas pelo preço está ótimo.;;core;Custo-benefício;
+ROT-007;A loja é linda, pena que ninguém atende o telefone.;;challenge;Atendimento ruim;
+ROT-008;Entrega? Que entrega? Estou esperando até hoje.;;challenge;Entrega com atraso;
+ROT-009;Vou avaliar depois que usar.;;challenge;Relato neutro;
+ROT-010;O pacote chegou rasgado.;;core;Embalagem;
+ROT-011;Muito caro para o que oferece.;;core;Preço;
+ROT-012;Demorou, mas o atendente me ajudou com educação.;;core;Entrega e atendimento;
+ROT-013;Segunda compra na loja.;;core;Relato sem opinião;
+ROT-014;A tela veio com um risco.;;core;Tela riscada;
+ROT-015;Atendimento péssimo e produto errado.;;core;Pedido trocado;
+ROT-016;Pois é...;;challenge;Texto vago;

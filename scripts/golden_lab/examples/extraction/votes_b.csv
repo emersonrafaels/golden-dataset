@@ -1,0 +1,13 @@
+﻿id;text;context;label;answer;evidence
+NF-001;"Numero: 1024; Emissao: 2026-03-02; Total: R$ 350,00; Desconto: R$ 10,00";Nota;EXTRAIR;numero=1024 | emissao=2026-03-02 | total=350,00 | desconto=10,00;Todos os campos no texto.
+NF-002;"Numero: 1077; Emissao: 2026-03-09; Total: R$ 1.250,00";Nota;EXTRAIR;numero=1077 | emissao=2026-03-09 | total=1.250,00 | desconto=;Não há desconto no texto.
+NF-003;"Numero: 88; Emissao: 2026-04-01; Total: R$ 90,50; Desconto: R$ 4,50";Recibo;EXTRAIR;numero=88 | emissao=2026-04-01 | total=90,50 | desconto=4,50;Todos os campos no texto.
+NF-004;Convite para a festa da equipe no sábado, às 15h.;E-mail;SEM_DADOS;;Não é nota nem recibo.
+NF-005;"Numero: 2210; Emissao: 2026-04-15; Total: R$ 78,00";Nota;EXTRAIR;numero=2210 | emissao=2026-04-15 | total=78,00 | desconto=;Não há desconto no texto.
+NF-006;Nota nº 3301, emitida em 5 de maio de 2026. Subtotal de R$ 500,00, menos R$ 50,00 de desconto. Total a pagar: R$ 450,00.;Nota;EXTRAIR;numero=3301 | emissao=2026-05-05 | total=500,00 | desconto=50,00;Texto corrido, com subtotal e total.
+NF-007;"Numero: 4100; Emissao: 2026-05-20; Total: R$ 199,90; Observação: consulte o desconto para pagamento à vista";Nota;EXTRAIR;numero=4100 | emissao=2026-05-20 | total=199,90 | desconto=;Cita desconto, mas não traz o valor.
+NF-008;Orçamento sem compromisso. Total: a combinar.;Orçamento;SEM_DADOS;;Orçamento não é nota.
+NF-009;"Numero: 512; Emissao: 2026-02-11; Total: R$ 60,00; Desconto: R$ 6,00";Nota;EXTRAIR;numero=512 | emissao=2026-02-11 | total=60,00 | desconto=6,00;Todos os campos no texto.
+NF-010;Ata da reunião de condomínio.;E-mail;SEM_DADOS;;Não é nota nem recibo.
+NF-011;"Numero: 640; Emissao: 2026-02-18; Total: R$ 2.300,00";Nota;EXTRAIR;numero=640 | emissao=2026-02-18 | total=2.300,00 | desconto=;Não há desconto no texto.
+NF-012;"Num?ro: 7#3; T@tal: R$ ##,##";Nota;ILEGÍVEL;;Os números não podem ser lidos.

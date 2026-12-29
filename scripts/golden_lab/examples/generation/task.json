@@ -1,0 +1,18 @@
+{
+  "kind": "generation",
+  "question": "Os textos gerados podem ser enviados aos clientes sem revisão humana?",
+  "unit_of_analysis": "Um pedido de texto, com o material de apoio.",
+  "critical_error": "Incluir no texto algo falso ou proibido.",
+  "owner": "Exemplo didático",
+  "labels": {
+    "GERAR": "O pedido é claro e permitido.",
+    "RECUSAR": "O pedido é proibido ou não deve ser atendido.",
+    "AMBÍGUA": "Falta informação para decidir; fica na base, fora da nota."
+  },
+  "negative_label": "RECUSAR",
+  "abstain_label": "AMBÍGUA",
+  "critical_label": null,
+  "min_accuracy": 0.8,
+  "max_critical_errors": 0,
+  "top_k": 5
+}

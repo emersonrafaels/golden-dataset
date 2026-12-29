@@ -36,6 +36,6 @@ class NlpuPricingAgent(CatalogMatchAgent):
         """
         price = reference.metadata.get("reference_price")
         if not isinstance(price, int | float):
-            return "Tabela NLPU Pricing sem preço de referência para o item."
+            return "Catálogo sem preço de referência para o item."
         value = format_brl(float(price))
-        return f"Preço de referência fictício na tabela NLPU: R$ {value}/{reference.unit}."
+        return f"Preço de referência fictício: R$ {value}/{reference.unit}."

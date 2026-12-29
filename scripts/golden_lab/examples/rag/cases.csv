@@ -1,0 +1,14 @@
+﻿id;text;context;suite;group;proposal
+RAG-001;Qual é o prazo para devolver um produto?;;core;Devolução;
+RAG-002;Quanto tempo o estorno no Pix demora?;;core;Estorno;
+RAG-003;Qual o valor mínimo para ter frete grátis?;;core;Frete;
+RAG-004;Vocês entregam fora do Brasil?;;core;Entrega internacional;
+RAG-005;A garantia cobre queda?;;core;Garantia;
+RAG-006;O produto deu defeito depois de 60 dias. Ainda posso trocar?;;challenge;Devolução;
+RAG-007;Qual é o telefone do gerente da loja?;;challenge;Contato interno;
+RAG-008;Posso retirar meu pedido na loja no domingo?;;challenge;Retirada;
+RAG-009;Quais são as formas de pagamento?;;core;Pagamento;
+RAG-010;Por quanto tempo vale o link para redefinir a senha?;;core;Senha;
+RAG-011;Quando os meus pontos vencem?;;core;Pontos;
+RAG-012;Vocês têm cartão da loja?;;core;Cartão da loja;
+RAG-013;Qual é o prazo?;;core;Perguntas vagas;

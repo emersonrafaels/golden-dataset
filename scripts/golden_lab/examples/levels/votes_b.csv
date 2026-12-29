@@ -1,0 +1,17 @@
+﻿id;text;context;label;answer;evidence
+NIV-001;A cor do botão está diferente da nova identidade visual.;;BAIXO;;Não atrapalha o uso.
+NIV-002;O relatório demora cinco minutos para abrir.;;MÉDIO;;Atrapalha, mas abre.
+NIV-003;Não consigo emitir nota fiscal e tenho clientes esperando.;;ALTO;;Impede o trabalho e causa prejuízo.
+NIV-004;O sistema caiu em todas as lojas.;;CRÍTICO;;Operação parada para todos.
+NIV-005;Falta um acento no título da página de ajuda.;;BAIXO;;Só aparência.
+NIV-006;Minha senha não funciona e não consigo trabalhar.;;ALTO;;Impede o trabalho de uma pessoa.
+NIV-007;URGENTE!!! A impressora do 2º andar parou, estamos usando a do 3º.;;ALTO;;Há como contornar.
+NIV-008;Quando sobrar um tempinho, vejam: o alarme de incêndio não dispara.;;CRÍTICO;;Risco a pessoas, apesar do tom calmo.
+NIV-009;O filtro por data não funciona, então procuro à mão.;;MÉDIO;;Há como contornar.
+NIV-010;O logotipo aparece um pouco desfocado.;;BAIXO;;Só aparência.
+NIV-011;A busca demora, mas funciona.;;MÉDIO;;Atrapalha pouco.
+NIV-012;O caixa não registra vendas no cartão e perdemos clientes.;;ALTO;;Causa prejuízo.
+NIV-013;O servidor parou e nenhuma loja consegue vender.;;CRÍTICO;;Operação parada.
+NIV-014;O rodapé está desalinhado.;;BAIXO;;Só aparência.
+NIV-015;O estoque aparece errado e vendemos o que não temos.;;ALTO;;Causa prejuízo.
+NIV-016;Deu aquele problema de novo.;;AMBÍGUA;;Não diz qual problema.

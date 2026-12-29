@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Guia do Verificador · Match Contextual</title>
-<meta name="description" content="Guia do Match Contextual do Verificador Inteligente de Orçamentos e do painel do Golden Dataset: o que é, como usar e principais funcionalidades." />
+<title>Guia · Golden Dataset</title>
+<meta name="description" content="Como construir um Golden Dataset para qualquer tarefa de IA, testar um agente contra ele e ler as métricas." />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='none' stroke='%232450B8' stroke-width='3'/><path d='M10 16.5l4 4 8-9' fill='none' stroke='%232450B8' stroke-width='3'/></svg>" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" />
 <style>
-/* Tema "blueprint" do painel (o mesmo do Atest.AI): papel azulado, tinta marinho, azul de planta. */
+/* Tema "blueprint" do painel: papel azulado, tinta marinho, azul de planta. */
 :root {
   color-scheme: light;
   --bg: #eef2f6; --surface: #ffffff; --surface-2: #f5f7fa; --border: #d5dde7;
@@ -154,21 +154,19 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--border
   <nav class="toc" aria-label="Sumário">
     <div class="brand">
       <svg class="brand-logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="3" style="color: var(--accent)"/><path d="M10 16.5l4 4 8-9" fill="none" stroke="var(--accent)" stroke-width="3"/></svg>
-      <div><b>Verificador</b><small>Match Contextual · Guia</small></div>
+      <div><b>Golden Dataset</b><small>Guia de uso</small></div>
     </div>
     <ol>
       <li><a href="#produto">O que é</a></li>
-      <li><a href="#funcionamento">Como funciona</a></li>
       <li><a href="#comecar">Primeiros passos</a></li>
-      <li><a href="#painel">Usando o painel</a></li>
-      <li><a href="#curadoria">Montar o Golden Dataset</a></li>
-      <li><a href="#features">Principais recursos</a></li>
-      <li><a href="#provedores">Provedores de LLM</a></li>
-      <li><a href="#bases">Bases e Knowledge Bases</a></li>
-      <li><a href="#configuracao">Configuração</a></li>
-      <li><a href="#dados">Arquivos de dados</a></li>
+      <li><a href="#tarefas">As tarefas</a></li>
+      <li><a href="#construir">Construa a base</a></li>
+      <li><a href="#agentes">Configure um agente</a></li>
+      <li><a href="#testar">Teste e leia as métricas</a></li>
+      <li><a href="#python">Em Python e no terminal</a></li>
+      <li><a href="#provedores">Provedores e custo</a></li>
+      <li><a href="#arquivos">Onde ficam os dados</a></li>
       <li><a href="#problemas">Solução de problemas</a></li>
-      <li><a href="#glossario">Glossário</a></li>
     </ol>
     <div class="theme">
       <select id="theme" aria-label="Tema">
@@ -181,424 +179,216 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--border
 
   <main>
     <header class="hero">
-      <div class="eyebrow">Verificador Inteligente de Orçamentos de Obras</div>
-      <h1>Match Contextual e Golden Dataset</h1>
+      <div class="eyebrow">Guia de uso</div>
+      <h1>Da base às métricas</h1>
       <p class="lead">
-        Como o Verificador decide se um item de orçamento corresponde a um item das bases do banco
-        (Material Banco, NLPU Pricing e LPU), como testar essas decisões e como transformar os acertos
-        e erros num Golden Dataset que mede a qualidade dos agentes.
+        Construa um Golden Dataset para a sua tarefa de IA, teste um agente contra ele e saiba se dá para confiar no resultado.
       </p>
     </header>
 
-    <!-- 1 -------------------------------------------------------------- -->
     <section id="produto">
       <h2>O que é</h2>
       <p>
-        Orçamentos de obra trazem itens escritos de muitas formas. O <b>Match Contextual</b> compara cada
-        item que não está na LPU com três bases do banco e responde, por item, se há um equivalente técnico
-        e qual é ele. A comparação vai pela função e pela especificação do item, não só pela grafia.
+        Um <b>Golden Dataset</b> é um conjunto de casos com a resposta certa já decidida por pessoas. Ele responde a três
+        perguntas sobre um agente de IA: ele acerta, onde erra, e a última mudança melhorou ou piorou.
       </p>
-      <div class="cards">
-        <div class="card">
-          <h4><span class="dot" style="background: var(--s1)"></span>Material Banco</h4>
-          <p>Materiais que o próprio banco fornece. Um match indica que a construtora <b>não deveria cobrar</b> o item.</p>
-        </div>
-        <div class="card">
-          <h4><span class="dot" style="background: var(--s2)"></span>NLPU Pricing</h4>
-          <p>Itens fora da LPU com <b>preço de referência</b>. Um match permite apontar preço acima da tabela.</p>
-        </div>
-        <div class="card">
-          <h4><span class="dot" style="background: var(--s3)"></span>Não LPU → LPU</h4>
-          <p>Itens da LPU <b>escritos de outra forma</b> ("parede removível" = "parede drywall"). Um match converte o item em LPU.</p>
-        </div>
-      </div>
-      <p>
-        Este projeto reúne o <b>pipeline</b> que roda essa cascata sobre um lote de itens, um <b>painel web</b>
-        para inspecionar e testar cada decisão e as ferramentas do <b>Golden Dataset</b>: o gabarito curado por
-        pessoas, contra o qual cada versão dos agentes (prompt, modelo, base, limiar) é medida.
-      </p>
-      <div class="callout warn">
-        <b>Bases fictícias nesta etapa</b>
-        <p>As bases em <code>data/sources/</code> imitam o formato das bases reais, mas o conteúdo é inventado. O fluxo e as chamadas ao LLM são reais; troque os CSVs pelas bases do banco para usar dados de verdade.</p>
-      </div>
-    </section>
-
-    <!-- 2 -------------------------------------------------------------- -->
-    <section id="funcionamento">
-      <h2>Como funciona</h2>
-      <p>São duas fases: uma prepara o conhecimento quando as bases mudam, a outra decide item a item.</p>
-
-      <figure>
-        <svg viewBox="0 0 920 330" role="img" aria-labelledby="flow-title">
-          <title id="flow-title">Fluxo: bases de itens, Knowledge Builder, KB, busca, decisão pelo LLM e cascata de agentes</title>
-          <defs>
-            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color: var(--muted)"></path>
-            </marker>
-          </defs>
-          <!-- Fase 1 -->
-          <text x="10" y="20" class="flow-sub">FASE 1 · QUANDO A BASE MUDA</text>
-          <rect x="10" y="32" width="190" height="62" rx="10" class="flow-box"/>
-          <text x="24" y="58" class="flow-text">Bases de itens</text>
-          <text x="24" y="78" class="flow-sub">nome técnico + unidade</text>
-          <rect x="250" y="32" width="190" height="62" rx="10" class="flow-box"/>
-          <text x="264" y="58" class="flow-text">Knowledge Builder</text>
-          <text x="264" y="78" class="flow-sub">11 campos de enriquecimento</text>
-          <rect x="490" y="32" width="190" height="62" rx="10" class="flow-box"/>
-          <text x="504" y="58" class="flow-text">KB por agente</text>
-          <text x="504" y="78" class="flow-sub">versão + impressão digital</text>
-          <rect x="730" y="32" width="180" height="62" rx="10" class="flow-box"/>
-          <text x="744" y="58" class="flow-text">Índice de busca</text>
-          <text x="744" y="78" class="flow-sub">BM25 + embedding</text>
-          <path d="M200 63 H246" class="flow-line" marker-end="url(#arrow)"/>
-          <path d="M440 63 H486" class="flow-line" marker-end="url(#arrow)"/>
-          <path d="M680 63 H726" class="flow-line" marker-end="url(#arrow)"/>
-          <!-- Fase 2 -->
-          <text x="10" y="138" class="flow-sub">FASE 2 · PARA CADA ITEM DO ORÇAMENTO</text>
-          <rect x="10" y="150" width="190" height="62" rx="10" class="flow-accent"/>
-          <text x="24" y="176" class="flow-text">Item do orçamento</text>
-          <text x="24" y="196" class="flow-sub">descrição + unidade</text>
-          <rect x="250" y="150" width="190" height="62" rx="10" class="flow-box"/>
-          <text x="264" y="176" class="flow-text">Busca top-k na KB</text>
-          <text x="264" y="196" class="flow-sub">candidatos do catálogo</text>
-          <rect x="490" y="150" width="190" height="62" rx="10" class="flow-box"/>
-          <text x="504" y="176" class="flow-text">LLM escolhe</text>
-          <text x="504" y="196" class="flow-sub">candidato + score + motivo</text>
-          <rect x="730" y="150" width="180" height="62" rx="10" class="flow-box"/>
-          <text x="744" y="176" class="flow-text">Limiar do agente</text>
-          <text x="744" y="196" class="flow-sub">score ≥ limiar?</text>
-          <path d="M200 181 H246" class="flow-line" marker-end="url(#arrow)"/>
-          <path d="M440 181 H486" class="flow-line" marker-end="url(#arrow)"/>
-          <path d="M680 181 H726" class="flow-line" marker-end="url(#arrow)"/>
-          <path d="M820 94 V146" class="flow-line" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
-          <!-- Cascata -->
-          <text x="10" y="252" class="flow-sub">CASCATA (o primeiro FOUND encerra)</text>
-          <rect x="10" y="264" width="200" height="48" rx="10" class="flow-box"/>
-          <text x="24" y="293" class="flow-text">1 · Material Banco</text>
-          <rect x="260" y="264" width="200" height="48" rx="10" class="flow-box"/>
-          <text x="274" y="293" class="flow-text">2 · NLPU Pricing</text>
-          <rect x="510" y="264" width="200" height="48" rx="10" class="flow-box"/>
-          <text x="524" y="293" class="flow-text">3 · Não LPU → LPU</text>
-          <rect x="760" y="264" width="150" height="48" rx="10" class="flow-box"/>
-          <text x="774" y="293" class="flow-text">NOT_FOUND</text>
-          <path d="M210 288 H256" class="flow-line" marker-end="url(#arrow)"/>
-          <path d="M460 288 H506" class="flow-line" marker-end="url(#arrow)"/>
-          <path d="M710 288 H756" class="flow-line" marker-end="url(#arrow)"/>
-          <text x="216" y="280" class="flow-sub">não</text>
-          <text x="466" y="280" class="flow-sub">não</text>
-          <text x="716" y="280" class="flow-sub">não</text>
-        </svg>
-        <figcaption>As fases e a cascata. Cada agente repete a busca e a decisão sobre a KB do seu catálogo.</figcaption>
-      </figure>
-
-      <h3>Fase 1 · Do catálogo à Knowledge Base</h3>
-      <p>
-        A base de origem traz só o <b>nome técnico</b>, a <b>unidade</b> e alguns atributos (preço,
-        fornecimento, código LPU). O <b>Knowledge Builder</b> enriquece cada item com 11 campos: intenção
-        técnica, tipo, sinônimos, palavras-chave, aplicações típicas, "não confundir com", unidades
-        compatíveis, query contextual, se é sensível à dimensão, se pode ser trocado por outra dimensão e as
-        dimensões extraídas. O resultado é a <b>KB do agente</b>, com versão e impressão digital.
-      </p>
-      <p>
-        A KB é <b>reconstruída sozinha</b> quando a base de origem, a curadoria ou as regras mudam: na
-        próxima execução, o Verificador percebe o hash diferente e gera de novo.
-      </p>
-
-      <h3>Fase 2 · A decisão de cada agente</h3>
+      <p>O aplicativo cobre o caminho inteiro, em três etapas:</p>
       <ol class="steps">
-        <li><b>Busca.</b> O agente recupera da sua KB os <code>top_k</code> candidatos mais parecidos com a descrição do item (padrão: 10).</li>
-        <li><b>Decisão.</b> O LLM recebe o item e os candidatos com os campos da KB e responde em JSON: qual candidato (<code>candidate_code</code>), o score de confiança, a justificativa e o status.</li>
-        <li><b>Guardas.</b> O código escolhido precisa estar entre os recuperados; senão, a resposta é um ERROR. Score abaixo do limiar do agente vira NOT_FOUND.</li>
-        <li><b>Cascata.</b> O primeiro FOUND encerra o fluxo. Sem candidato em nenhum agente, o item segue como Não LPU. Uma falha técnica vira ERROR e para a cascata: ela nunca se transforma em NOT_FOUND.</li>
+        <li><b>Construa a base</b> No Golden Lab, em sete passos, até congelar uma versão que não muda mais.</li>
+        <li><b>Configure um agente</b> Uma tarefa, um modelo e instruções.</li>
+        <li><b>Teste e veja as métricas</b> O agente responde aos casos reservados e cada resposta é conferida com a referência.</li>
       </ol>
     </section>
 
-    <!-- 3 -------------------------------------------------------------- -->
     <section id="comecar">
       <h2>Primeiros passos</h2>
+      <pre><code>pip install -e ".[dev]"
+cd web &amp;&amp; npm install &amp;&amp; npm run build &amp;&amp; cd ..
+python main.py</code></pre>
+      <p>
+        O painel abre no navegador, com um tour. Para usar agentes, copie <code>config/.secrets.toml.example</code> para
+        <code>config/.secrets.toml</code> e preencha a chave do provedor. Construir a base e testar a linha de base não precisam
+        de chave.
+      </p>
+      <h3>Em dez minutos, com um exemplo</h3>
       <ol class="steps">
-        <li>
-          <b>Instale.</b> Requer Python 3.11+ e, para o painel, Node 20+.
-<pre><code>python -m venv .venv
-.venv\Scripts\activate            # Linux/macOS: source .venv/bin/activate
-pip install -e ".[dev]"
-cd web &amp;&amp; npm install &amp;&amp; npm run build &amp;&amp; cd ..</code></pre>
-        </li>
-        <li>
-          <b>Configure a chave do provedor.</b> Copie o modelo e preencha só os provedores que usar.
-<pre><code>copy config\.secrets.toml.example config\.secrets.toml</code></pre>
-          <p class="muted">O arquivo fica fora do git. Os agentes sempre decidem com um LLM, então é preciso ao menos a chave de um provedor.</p>
-        </li>
-        <li>
-          <b>Rode.</b> <code>python main.py</code> abre o painel com a última execução gravada, sem chamar o modelo. Para um novo teste, use <code>--run</code> (ou a aba Executar lote do painel).
-<pre><code>python main.py                  # painel em http://127.0.0.1:8000, com a última execução
-python main.py --run            # novo teste: executa, grava no histórico e abre o painel
-python main.py --run --no-panel # só executa e grava
-python main.py --port 8080      # outra porta (ou -p 8080)
-python main.py --host 0.0.0.0   # aceita conexões de outras máquinas</code></pre>
-          <p class="muted">Se a porta estiver ocupada, o painel usa a próxima livre e avisa no terminal. <kbd>Ctrl</kbd>+<kbd>C</kbd> encerra.</p>
-        </li>
+        <li><b>Escolha a tarefa</b> No Início, clique na que mais se parece com a sua.</li>
+        <li><b>Carregue o exemplo</b> O botão fica no alto do Golden Lab. Os casos já vêm rotulados, com um conflito de propósito.</li>
+        <li><b>Resolva o passo 5</b> Decida o conflito, escreva o motivo e dê o parecer nos casos sorteados.</li>
+        <li><b>Congele no passo 6</b> Se um controle falhar, a tela diz o que falta. O exemplo de comparação traz também um grupo dividido entre conjuntos.</li>
+        <li><b>Teste a linha de base</b> Sem LLM, ela mostra como é um relatório.</li>
+        <li><b>Crie um agente e teste</b> As instruções de partida já vêm preenchidas.</li>
       </ol>
-      <div class="callout">
-        <b>Histórico de execuções</b>
-        <p>Cada execução (do <code>main.py --run</code> ou do painel) fica numa pasta em <code>data/output/runs/</code>, com o resultado e um <code>run.json</code> (modelos, limiares e ordem usados). O <code>data/output/inferences.csv</code> é a cópia da última.</p>
-      </div>
     </section>
 
-    <!-- 4 -------------------------------------------------------------- -->
-    <section id="painel">
-      <h2>Usando o painel</h2>
-      <p>O cabeçalho mostra o LLM padrão do <code>settings.toml</code> (ex.: <code>anthropic:claude-opus-5-5</code>). Nos <b>Parâmetros da execução</b> (abas Testar item e Executar lote) você escolhe o <b>provedor</b> e o <b>modelo</b> da lista, ou <b>Outro…</b> para digitar qualquer id. Provedores sem credencial aparecem desabilitados.</p>
+    <section id="tarefas">
+      <h2>As tarefas</h2>
       <p>
-        Na primeira visita, um <b>tour guiado</b> percorre as abas destacando cada área do painel
-        (<kbd>←</kbd> <kbd>→</kbd> navegam, <kbd>Esc</kbd> sai). Para vê-lo de novo, clique em
-        <b>🧭 Tour</b> no cabeçalho.
+        A tarefa define as classes de partida, a forma da referência, a regra de acerto e as métricas. Você ajusta as classes;
+        a regra é fixa.
       </p>
-
-      <h3>Visão geral</h3>
-      <p>
-        Mostra o <b>histórico de execuções</b>, sem chamar o modelo. Abre na última; escolha a
-        <b>execução analisada</b> e outra para <b>comparar</b>. Para a analisada: acurácia, precisão e recall
-        dos itens encontrados, acerto de candidato, cobertura do gabarito, latência e tokens, e a matriz
-        <b>rótulo × predição</b>. Entre execuções: a <b>evolução</b> de cada métrica (clique num ponto para
-        analisar aquela execução), os itens que <b>mudaram</b> contra a comparada e a <b>estabilidade</b> de cada
-        item (quantas predições diferentes teve e quanto acertou). Todas as execuções são reavaliadas contra
-        o gabarito atual. Clique num item para ver a justificativa, o modelo e os tokens de cada agente e
-        para editar o gabarito.
-      </p>
-
-      <h3>Testar item</h3>
-      <p>
-        Rode a cascata para um item do dataset ou para uma descrição livre. Você vê em que etapa a cascata
-        parou e, por agente, a decisão (modelo, tokens, se veio do cache), os <b>candidatos recuperados</b>
-        da KB com a posição na busca e o score das regras, os descartes e o <b>prompt enviado</b>. É possível
-        trocar o modo, o modelo, a ordem e os limiares só para o teste. Para compartilhar um caso, use um
-        link direto: <code>/#/playground?id=ORC-009</code>.
-      </p>
-      <div class="callout">
-        <b>Custo no modo LLM</b>
-        <p>No modo LLM, mudar um limiar não reexecuta o teste sozinho, porque o limiar entra no prompt e cada ajuste seria uma chamada paga. Clique em <b>Testar</b> de novo. A consulta aos agentes que a cascata não chamou é opcional (custa uma chamada a mais por agente).</p>
-      </div>
-
-      <h3>Executar lote</h3>
-      <p>
-        Rode o pipeline inteiro com os parâmetros escolhidos, sobre o CSV configurado ou outro CSV enviado.
-        O resultado vem conferido contra o gabarito e com a lista do que <b>mudou</b> em relação à última
-        execução (status, predição, candidato, score). Com "Salvar no histórico" marcado (padrão para o CSV
-        configurado), a execução entra no histórico e vira a última da Visão geral. O painel pede
-        confirmação antes de rodar, porque cada item custa chamadas ao LLM.
-      </p>
-
-      <h3>Gabarito</h3>
-      <p>Cobertura do dataset, rótulo de cada item (editar, remover, rotular os que faltam) e download do CSV.</p>
-
-      <h3>Knowledge Bases</h3>
-      <p>
-        <b>Buscar nas bases</b> testa o retrieval sem chamar o LLM: digite uma descrição e veja o top 5 de cada
-        catálogo, com o score da busca e o que as regras disseram (✓ acima do limiar ou o motivo do descarte).
-        Abaixo ficam a origem de cada KB (arquivo, versão, se está em dia, itens curados × por regra), os itens
-        enriquecidos e o botão <b>Reconstruir KBs</b>.
-      </p>
-    </section>
-
-    <!-- 5 -------------------------------------------------------------- -->
-    <section id="curadoria">
-      <h2>Montar o Golden Dataset</h2>
-      <p>O gabarito diz, para cada item, o que a cascata <i>deveria</i> responder. Um fluxo de trabalho que funciona:</p>
-      <ol class="steps">
-        <li><b>Rode o lote</b> e abra a Visão geral. Filtre por "Sem gabarito".</li>
-        <li><b>Abra cada item</b> e leia a justificativa. Na dúvida, use "Testar no playground" para ver os candidatos de todos os catálogos.</li>
-        <li><b>Registre o desfecho esperado.</b> Se o resultado está certo, use "Aceitar resultado atual como gabarito". Se está errado, escolha o desfecho correto e, quando souber, o nome técnico exato do candidato.</li>
-        <li><b>Escreva a observação</b> com o motivo da decisão ("compra não equivale a locação"). Ela ajuda quem revisar depois.</li>
-        <li><b>Meça cada mudança.</b> Ao trocar o prompt, o modelo, um limiar ou a base, rode o lote e compare: a acurácia contra o gabarito e a lista de diferenças mostram se melhorou ou piorou.</li>
-      </ol>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Um item confere quando…</th><th>Observação</th></tr></thead>
+          <thead><tr><th>Tarefa</th><th>A referência é</th><th>Acerta quando</th><th>Além do acerto, mostra</th></tr></thead>
           <tbody>
-            <tr><td>o status bate (FOUND ou NOT_FOUND)</td><td>ERROR nunca é desfecho esperado: é falha técnica</td></tr>
-            <tr><td>o tipo de candidato bate (catálogo)</td><td>obrigatório em FOUND</td></tr>
-            <tr><td>o candidato bate, se o gabarito informar</td><td>sem diferenciar maiúsculas e acentos</td></tr>
+            <tr><td><b>Classificação de texto</b></td><td>uma classe</td><td>a classe é a mesma</td><td>F1 macro</td></tr>
+            <tr><td><b>Classificação multirrótulo</b></td><td>os rótulos que se aplicam</td><td>os rótulos são exatamente os mesmos</td><td>Precisão (micro), Recall (micro), F1 (micro), F1 macro</td></tr>
+            <tr><td><b>Níveis (escala)</b></td><td>um nível da escala</td><td>o nível é o mesmo</td><td>Certo ou a um nível, Erro médio, em níveis, Kappa ponderado, F1 macro</td></tr>
+            <tr><td><b>Comparação de textos</b></td><td>equivalente ou diferente</td><td>a classe é a mesma</td><td>F1 macro</td></tr>
+            <tr><td><b>Extração de entidades</b></td><td>tipo e trecho de cada entidade</td><td>todas saem certas, sem sobra</td><td>Precisão (micro), Recall (micro), F1 (micro), F1 macro</td></tr>
+            <tr><td><b>Retrieval (busca)</b></td><td>os documentos relevantes</td><td>todos estão entre os primeiros <code>top_k</code></td><td>Recall@k, Precisão@k, MRR, nDCG@k</td></tr>
+            <tr><td><b>RAG (resposta com fontes)</b></td><td>fatos, fontes e o que é proibido</td><td>fatos presentes, fontes citadas, nada proibido</td><td>Fatos presentes, Fontes citadas</td></tr>
+            <tr><td><b>Chatbot (conversa)</b></td><td>fatos e o que é proibido</td><td>tudo o que é exigido aparece, nada proibido</td><td>Fatos presentes, Fontes citadas</td></tr>
+            <tr><td><b>Resumo</b></td><td>pontos obrigatórios e proibidos</td><td>todos os pontos aparecem, nada proibido</td><td>Pontos presentes</td></tr>
+            <tr><td><b>Geração de texto</b></td><td>requisitos e o que é proibido</td><td>todos os requisitos aparecem, nada proibido</td><td>Requisitos presentes</td></tr>
+            <tr><td><b>Extração de campos</b></td><td><code>campo=valor</code></td><td>todos os campos têm o valor certo</td><td>Campos certos</td></tr>
+            <tr><td><b>Uso de ferramentas</b></td><td>ferramentas, na ordem</td><td>todas são chamadas, na ordem, sem proibidas</td><td>Chamadas esperadas feitas, Chamadas necessárias</td></tr>
           </tbody>
         </table>
       </div>
-      <h3>As métricas</h3>
+      <p>
+        Todas trazem ainda precisão, recall e F1 por classe, rótulo, nível ou tipo de entidade. Sua tarefa não está na lista?
+        Parta da mais parecida: tradução e reescrita, por exemplo, cabem em geração de texto.
+      </p>
+    </section>
+
+    <section id="construir">
+      <h2>Construa a base</h2>
+      <p>O Golden Lab segue as sete decisões do <a href="/golden-lab">material oficial</a>. Cada passo mostra o que falta resolver.</p>
+      <ol class="steps">
+        <li><b>Defina a tarefa</b> Uma pergunta com resposta sim ou não, o erro que não pode passar e os critérios de aprovação. Decida antes de ver qualquer resultado.</li>
+        <li><b>Desenhe a amostra</b> O núcleo representa a operação; o desafio testa as fronteiras. Conforme a tarefa, inclua a base de apoio: documentos, ferramentas, rótulos ou tipos de entidade.</li>
+        <li><b>Escreva a rubrica</b> A regra que duas pessoas leem e aplicam do mesmo jeito.</li>
+        <li><b>Rotule de forma independente</b> Dois revisores, sem ver o voto um do outro, com a evidência de cada voto.</li>
+        <li><b>Adjudique e valide</b> Resolva os conflitos com um motivo. Uma terceira pessoa confere uma amostra sorteada.</li>
+        <li><b>Separe e congele</b> Casos parecidos ficam no mesmo grupo, e o grupo inteiro vai para um só conjunto.</li>
+        <li><b>Teste um agente</b> Os casos do holdout decidem; os de desenvolvimento servem para ajustar.</li>
+      </ol>
+      <h3>Como escrever a referência</h3>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Métrica</th><th>O que responde</th></tr></thead>
+          <thead><tr><th>Escrita</th><th>Significado</th></tr></thead>
           <tbody>
-            <tr><td>Acurácia</td><td>Dos itens com gabarito, quantos conferem por inteiro?</td></tr>
-            <tr><td>Precisão (FOUND)</td><td>Quando a cascata aponta um candidato, quantas vezes está certa? Falso positivo aqui encerra a cascata no catálogo errado.</td></tr>
-            <tr><td>Recall (FOUND)</td><td>Dos itens que deveriam ter match, quantos a cascata acertou?</td></tr>
-            <tr><td>Acerto de candidato</td><td>Nos itens com candidato no gabarito, o nome técnico bate?</td></tr>
-            <tr><td>Matriz esperado × obtido</td><td>Em que catálogo a cascata erra (ex.: esperava LPU, deu NLPU).</td></tr>
+            <tr><td><code>a | b</code></td><td>itens separados: rótulos, documentos, fatos, campos</td></tr>
+            <tr><td><code>7 dias ~ sete dias</code></td><td>qualquer uma das formas serve</td></tr>
+            <tr><td><code>!30 dias</code></td><td>não pode aparecer</td></tr>
+            <tr><td><code>@DOC-01</code></td><td>fonte que precisa ser citada</td></tr>
+            <tr><td><code>PESSOA=Ana Souza</code></td><td>entidade, com o tipo</td></tr>
+            <tr><td><code>total=1.250,00</code></td><td>campo extraído; sem valor, o documento não o traz</td></tr>
+            <tr><td><code>buscar &gt; abrir</code></td><td>ferramentas, nesta ordem</td></tr>
           </tbody>
         </table>
       </div>
+      <p>Em classificação, níveis e comparação, basta escolher a classe.</p>
+      <div class="callout warn">
+        <b>Os exemplos são didáticos</b>
+        <p>Os casos são fictícios e os votos não são de especialistas. Servem para aprender, não para aprovar uma mudança real.</p>
+      </div>
     </section>
 
-    <!-- 6 -------------------------------------------------------------- -->
-    <section id="features">
-      <h2>Principais recursos</h2>
+    <section id="agentes">
+      <h2>Configure um agente</h2>
+      <p>Na aba <b>Agentes</b>, preencha o nome, a tarefa, o provedor e o modelo, e ajuste as instruções de partida.</p>
       <div class="cards">
-        <div class="card"><h4>🔎 Busca híbrida</h4><p>BM25 sobre nome, sinônimos e palavras-chave, mais um embedding de n-gramas que tolera grafia e acentos, fundidos por RRF.</p></div>
-        <div class="card"><h4>🤖 LLM real, qualquer provedor</h4><p>Anthropic, OpenAI, Google, IARA ou StackSpot, por "provedor:modelo". Cada agente pode usar um modelo diferente.</p></div>
-        <div class="card"><h4>🛡️ Guardas fora do modelo</h4><p>Candidato inventado vira ERROR; score abaixo do limiar vira NOT_FOUND. O limiar é aplicado pelo serviço.</p></div>
-        <div class="card"><h4>💾 Cache de respostas</h4><p>Pedidos idênticos (mesmo prompt e modelo) não são cobrados de novo; ficam em <code>.cache/llm</code>.</p></div>
-        <div class="card"><h4>🎛️ Provedor e modelo por execução</h4><p>No painel, escolha o provedor e o modelo da lista ou digite outro, sem mexer no TOML.</p></div>
-        <div class="card"><h4>📚 KB que se atualiza</h4><p>Mudou a base, a curadoria ou as regras? A KB é reconstruída na próxima execução, com nova versão.</p></div>
-        <div class="card"><h4>🥇 Gabarito e métricas</h4><p>Acurácia, precisão e recall contra o Golden Dataset, matriz de confusão e diff entre execuções.</p></div>
-        <div class="card"><h4>🧾 Rastro de cada decisão</h4><p>Modelo pedido e efetivo, tokens, cache e candidatos recuperados ficam gravados por agente no CSV.</p></div>
+        <div class="card"><h4>Instruções</h4><p>O papel, as regras de decisão e o que evitar. As classes e o formato da resposta são acrescentados pelo painel.</p></div>
+        <div class="card"><h4>Exemplos da memória</h4><p>De 0 a 10 casos já resolvidos, os mais parecidos com o que será respondido. Vêm só do conjunto de memória.</p></div>
+        <div class="card"><h4>Rubrica</h4><p>Opcional: o agente recebe as mesmas regras que os revisores leram.</p></div>
       </div>
-
-    </section>
-
-    <!-- 7 -------------------------------------------------------------- -->
-    <section id="provedores">
-      <h2>Provedores de LLM</h2>
-      <p>O modelo é uma string <code>"provedor:modelo"</code> em <code>[llm] model</code> (vale para todos os agentes) ou em <code>[agents.&lt;nome&gt;] model</code> (só aquele agente).</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Provedor</th><th>Exemplo</th><th>Credenciais em <code>.secrets.toml</code></th></tr></thead>
-          <tbody>
-            <tr><td>Anthropic</td><td><code>anthropic:claude-opus-5-5</code> (padrão)</td><td><code>anthropic_api_key</code></td></tr>
-            <tr><td>OpenAI</td><td><code>openai:gpt-5.5</code></td><td><code>openai_api_key</code></td></tr>
-            <tr><td>IARA GenAI (Itaú)</td><td><code>iara:gpt-4.1</code>, <code>iara:bedrock/&lt;modelo&gt;</code></td><td><code>iara_client_id</code>, <code>iara_client_secret</code> + SDK <code>iara_genai_sdk</code></td></tr>
-            <tr><td>StackSpot AI (Itaú)</td><td><code>stackspot:&lt;id do agente&gt;</code></td><td><code>stackspot_client_id</code>, <code>stackspot_client_secret</code>, <code>stackspot_realm</code></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <h3>StackSpot AI</h3>
       <p>
-        No StackSpot o "modelo" é o <b>id do agente</b> criado no portal; o LLM e o prompt base ficam no
-        agente. O Verificador obtém o token da Service Credential (<code>client_credentials</code> no IDM do
-        StackSpot), chama o endpoint de chat do agente e valida o JSON da resposta. Como a Agents API não
-        oferece saída estruturada, o formato esperado vai no próprio prompt.
+        Em <b>Experimente em um caso</b>, veja a resposta para um texto, seu ou do dataset. <b>Ver o que seria enviado</b> mostra o
+        prompt inteiro sem chamar o modelo.
       </p>
-<pre><code>[agents.lpu]
-model = "stackspot:01J9EXEMPLO..."     # id do agente no portal
-
-[llm.provider_options.stackspot]
-stackspot_knowledge = false            # true: o agente também consulta a base do StackSpot</code></pre>
-      <p class="muted">Só texto: imagens e PDFs exigiriam o fluxo de upload da Agents API, ainda não integrado.</p>
-    </section>
-
-    <!-- 8 -------------------------------------------------------------- -->
-    <section id="bases">
-      <h2>Bases e Knowledge Bases</h2>
-      <p>Cada catálogo é um CSV em <code>data/sources/</code> com as colunas obrigatórias <code>code</code>, <code>technical_name</code> e <code>unit</code>. As demais colunas viram atributos do item.</p>
-<pre><code>code,lpu_code,technical_name,unit,price_southeast,price_south,price_northeast
-LPU-0201,LPU-CIV-0201,Parede drywall,M2,138.00,142.00,151.00</code></pre>
-      <h3>Como o enriquecimento é feito hoje</h3>
-      <ul>
-        <li><b>Curadoria</b> (<code>data/sources/curated_enrichment.json</code>): os campos que o LLM do Knowledge Builder produziria, já validados, por código do item.</li>
-        <li><b>Regras</b> (<code>config/knowledge_builder.toml</code>): para os demais itens. Grupos de sinônimos ("locação" ↔ "aluguel"), intenção técnica por termos, unidades compatíveis por família, dimensões tiradas do nome e "não confundir com" com os itens irmãos.</li>
-      </ul>
-      <p>Para trocar pelas bases reais, substitua os CSVs mantendo as três colunas obrigatórias. A KB é reconstruída na próxima execução.</p>
-<pre><code>python -m verificador.knowledge build                      # reconstrói todas as KBs
-python -m verificador.knowledge status                     # cada KB está em dia?
-python -m verificador.knowledge search "aluguel de caçamba" # testa a busca</code></pre>
-    </section>
-
-    <!-- 9 -------------------------------------------------------------- -->
-    <section id="configuracao">
-      <h2>Configuração</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Arquivo</th><th>O que define</th></tr></thead>
-          <tbody>
-            <tr><td><code>config/settings.toml</code></td><td>Caminhos, ordem da cascata, limiar/modelo/base de cada agente, <code>[llm]</code>, <code>[retrieval]</code>, <code>[knowledge_builder]</code>, normalização e logging</td></tr>
-            <tr><td><code>config/prompts.toml</code></td><td>Prompts em pt-BR de cada agente e o formato de resposta</td></tr>
-            <tr><td><code>config/knowledge_builder.toml</code></td><td>Regras do enriquecimento por regras</td></tr>
-            <tr><td><code>config/.secrets.toml</code></td><td>Chaves dos provedores (fora do git)</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <h3>Ajustes mais comuns</h3>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Quero…</th><th>Onde</th></tr></thead>
-          <tbody>
-            <tr><td>Trocar o modelo de todos os agentes</td><td><code>[llm] model</code></td></tr>
-            <tr><td>Usar um agente do StackSpot só na LPU</td><td><code>[agents.lpu] model = "stackspot:&lt;id&gt;"</code></td></tr>
-            <tr><td>Ser mais exigente num catálogo</td><td><code>[agents.&lt;nome&gt;] threshold</code></td></tr>
-            <tr><td>Mandar mais candidatos ao LLM</td><td><code>[retrieval] top_k</code></td></tr>
-            <tr><td>Oferecer outro modelo no seletor do painel</td><td><code>[llm.providers.&lt;nome&gt;] models</code></td></tr>
-            <tr><td>Mudar a porta do painel</td><td><code>python main.py --port 8080</code></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>Qualquer chave também pode vir de variável de ambiente, com o prefixo <code>VERIFICADOR_</code> e <code>__</code> separando os níveis:</p>
-<pre><code>VERIFICADOR_LLM__MODEL="openai:gpt-5.5" python main.py --run
-VERIFICADOR_AGENTS__LPU__THRESHOLD=0.8 python main.py --run</code></pre>
-    </section>
-
-    <!-- 10 ------------------------------------------------------------- -->
-    <section id="dados">
-      <h2>Arquivos de dados</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Arquivo</th><th>Conteúdo</th></tr></thead>
-          <tbody>
-            <tr><td><code>data/input/budget_items_sample.csv</code></td><td>Itens de orçamento: <code>item_id</code>, <code>item_name</code> e, opcional, <code>unit</code></td></tr>
-            <tr><td><code>data/output/runs/</code></td><td>Histórico: uma pasta por execução, com <code>inferences.csv</code>, <code>.parquet</code> e <code>run.json</code></td></tr>
-            <tr><td><code>data/output/inferences.csv</code></td><td>Cópia da última execução: candidato, score, justificativa, status, agentes chamados, latência, rastro por agente e tokens</td></tr>
-            <tr><td><code>data/golden/golden_labels.csv</code></td><td>Gabarito: <code>expected_status</code>, <code>expected_candidate_type</code>, <code>expected_candidate</code>, <code>notes</code></td></tr>
-            <tr><td><code>data/sources/</code></td><td>Bases de itens e curadoria do enriquecimento</td></tr>
-            <tr><td><code>data/knowledge_bases/</code></td><td>KBs publicadas (geradas; não edite à mão)</td></tr>
-          </tbody>
-        </table>
+      <div class="callout">
+        <b>O que o agente não recebe</b>
+        <p>A referência do caso testado nunca vai para o modelo. Em uso de ferramentas, ele só planeja as chamadas; nada é executado.</p>
       </div>
     </section>
 
-    <!-- 11 ------------------------------------------------------------- -->
+    <section id="testar">
+      <h2>Teste e leia as métricas</h2>
+      <p>
+        Na aba <b>Testes</b> (ou no passo 7), escolha a versão, o conjunto e o agente. O painel pede confirmação, porque faz uma
+        chamada ao modelo por caso, e mostra o andamento. Dá para interromper: um teste incompleto não é gravado.
+      </p>
+      <h3>A decisão</h3>
+      <div class="cards">
+        <div class="card"><h4>✓ Aprovar</h4><p>O limite inferior do intervalo, no núcleo, alcança o acerto mínimo, sem passar do limite de erros impeditivos.</p></div>
+        <div class="card"><h4>✕ Bloquear</h4><p>Há erros impeditivos demais ou o acerto ficou abaixo do mínimo.</p></div>
+        <div class="card"><h4>… Coletar mais</h4><p>O acerto parece bom, mas faltam casos para garantir. A tela estima quantos.</p></div>
+      </div>
+      <h3>As medidas</h3>
+      <dl class="glossary">
+        <dt>Acerto</dt><dd>Casos corretos sobre casos pontuáveis, com intervalo de cerca de 95%. É o que decide.</dd>
+        <dt>Precisão</dt><dd>Do que o agente apontou como uma classe, quanto era mesmo.</dd>
+        <dt>Recall</dt><dd>Do que era de uma classe, quanto o agente encontrou.</dd>
+        <dt>F1</dt><dd>Equilíbrio entre precisão e recall. No macro, toda classe pesa igual; no micro, todo item pesa igual.</dd>
+        <dt>Kappa ponderado</dt><dd>Nos níveis: concordância que penaliza mais os erros distantes.</dd>
+        <dt>Recall@k, MRR, nDCG</dt><dd>Na busca: se os documentos vieram e em que posição.</dd>
+        <dt>Fatos presentes</dt><dd>Em textos livres: parte dos fatos exigidos que apareceu.</dd>
+      </dl>
+      <h3>Compare</h3>
+      <p>
+        Os testes da mesma versão aparecem lado a lado. Escolha outro para ver quais casos só um dos dois acerta. Comece sempre
+        pela <b>linha de base</b>, sem LLM: um agente que não a supera não se paga.
+      </p>
+      <h3>LLM juiz</h3>
+      <p>
+        Em RAG, chatbot, resumo e geração, cada fato é procurado no texto da resposta. Se a mesma ideia pode vir com outras palavras,
+        ligue o juiz. Ele só avalia o conteúdo: não conserta uma decisão errada, como responder o que deveria recusar. Antes de confiar
+        nele, compare alguns pareceres com os de uma pessoa.
+      </p>
+      <h3>Sistemas fora do painel</h3>
+      <p>Baixe as entradas em CSV, rode o seu sistema e envie as respostas. O relatório é o mesmo.</p>
+    </section>
+
+    <section id="python">
+      <h2>Em Python e no terminal</h2>
+      <p>Todo passo do Golden Lab tem um script, sem dependências, em <code>scripts/golden_lab/</code>. O painel executa o script com o seu rascunho e baixa o kit com os seus dados.</p>
+      <pre><code>cd scripts/golden_lab
+python run_example.py --kind levels                  # os sete passos com o exemplo
+python step1_task.py --dir meu_golden --kind rag     # comece o seu</code></pre>
+      <p>Para testar um agente salvo sem abrir o painel, por exemplo em CI:</p>
+      <pre><code>python main.py --agent "Triagem" --dataset v1</code></pre>
+      <p>O código de saída é 0 se aprovado, 1 se não aprovado e 2 em erro de uso.</p>
+    </section>
+
+    <section id="provedores">
+      <h2>Provedores e custo</h2>
+      <p>
+        Anthropic, OpenAI, Google, IARA e StackSpot. As chaves ficam em <code>config/.secrets.toml</code>, fora do git. Um provedor
+        sem chave aparece desabilitado no seletor. Em <b>Outro…</b>, digite qualquer modelo do provedor.
+      </p>
+      <p>
+        O custo é tokens × preço do modelo, com os preços em <code>[llm.providers.&lt;nome&gt;.pricing]</code>, no
+        <code>config/settings.toml</code>. Respostas iguais às anteriores vêm do cache, sem custo.
+      </p>
+    </section>
+
+    <section id="arquivos">
+      <h2>Onde ficam os dados</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Caminho</th><th>Conteúdo</th></tr></thead>
+          <tbody>
+            <tr><td><code>data/golden/lab/v1/</code></td><td>uma versão congelada: dados, rótulos em CSV, ficha e testes. Se alguém alterar o arquivo, a versão é recusada</td></tr>
+            <tr><td><code>data/agents/</code></td><td>os agentes salvos</td></tr>
+            <tr><td>navegador</td><td>o rascunho do Golden Lab, até ser congelado</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <section id="problemas">
       <h2>Solução de problemas</h2>
-      <details>
-        <summary>"falta credencial do LLM: ANTHROPIC_API_KEY"</summary>
-        <p>Preencha a chave do provedor em <code>config/.secrets.toml</code> ou troque o modelo para um provedor com chave (no painel, pelo seletor de provedor).</p>
-      </details>
-      <details>
-        <summary>A porta 8000 já está em uso</summary>
-        <p>O painel usa a próxima porta livre e avisa no terminal. Para escolher a porta: <code>python main.py --port 8080</code>.</p>
-      </details>
-      <details>
-        <summary>Um item deu ERROR</summary>
-        <p>É falha técnica: provedor fora do ar, timeout, ou o modelo escolheu um código que não estava entre os candidatos. A mensagem fica em <code>error_message</code> e no detalhe do item. A cascata para nesse item de propósito, para um erro não virar "não encontrado".</p>
-      </details>
-      <details>
-        <summary>O candidato certo não aparece para o LLM</summary>
-        <p>Teste em <b>Knowledge Bases → Buscar nas bases</b>. Se ele não está no top-k, aumente <code>[retrieval] top_k</code> ou acrescente sinônimos ao item (curadoria ou grupo de sinônimos nas regras).</p>
-      </details>
-      <details>
-        <summary>A Visão geral diz que o resultado está no formato antigo</summary>
-        <p>O CSV gravado é de uma versão anterior (colunas em português). Rode um novo teste: <code>python main.py --run</code> ou a aba Executar lote.</p>
-      </details>
-      <details>
-        <summary>Mudei uma base e nada mudou</summary>
-        <p>Confira com <code>python -m verificador.knowledge status</code>. Com <code>[knowledge_builder] auto_build = true</code> (padrão), a KB é reconstruída na próxima execução; também há o botão <b>Reconstruir KBs</b> no painel.</p>
-      </details>
-    </section>
-
-    <!-- 12 ------------------------------------------------------------- -->
-    <section id="glossario">
-      <h2>Glossário</h2>
-      <dl class="glossary">
-        <dt>LPU</dt><dd>Lista de Preços Unitários: o catálogo de referência de itens e preços.</dd>
-        <dt>Não LPU</dt><dd>Item lançado fora da LPU. O agente Não LPU → LPU verifica se ele é, na verdade, um item da LPU escrito de outra forma.</dd>
-        <dt>Match contextual</dt><dd>Equivalência por função, especificação e uso, não só pela grafia.</dd>
-        <dt>Knowledge Base (KB)</dt><dd>Catálogo enriquecido que o agente consulta: base de origem + 11 campos de enriquecimento.</dd>
-        <dt>Knowledge Builder</dt><dd>Etapa que gera a KB a partir da base de origem.</dd>
-        <dt>Top-k</dt><dd>Quantidade de candidatos que a busca entrega ao agente.</dd>
-        <dt>Limiar</dt><dd>Score mínimo para aceitar o candidato de um agente.</dd>
-        <dt>Cascata</dt><dd>Ordem fixa dos agentes; o primeiro FOUND encerra o fluxo.</dd>
-        <dt>Golden Dataset / gabarito</dt><dd>Desfecho esperado de cada item, curado por pessoas, usado para medir os agentes.</dd>
-      </dl>
+      <details><summary>O botão Congelar está desabilitado</summary><p>Algum controle falhou. O passo 6 mostra qual, e a lista de passos indica onde há pendências.</p></details>
+      <details><summary>Falta a credencial do provedor</summary><p>Preencha a chave em <code>config/.secrets.toml</code> e reinicie o painel, ou escolha outro provedor no agente.</p></details>
+      <details><summary>A linha de base pede casos na memória</summary><p>Em algumas tarefas ela copia o exemplo mais parecido. Ponha ao menos um grupo no conjunto de memória, no passo 6, e congele outra versão.</p></details>
+      <details><summary>O agente errou, mas a resposta parece certa</summary><p>Leia a coluna “Por quê”. Se faltou uma forma equivalente, inclua-a com <code>~</code> numa nova versão, ou use o LLM juiz.</p></details>
+      <details><summary>O holdout virou ajuste</summary><p>Depois de alguns testes no mesmo holdout, ele deixa de ser neutro. Ajuste no desenvolvimento e reserve casos novos para decidir.</p></details>
     </section>
 
     <footer>
-      Verificador Inteligente de Orçamentos · Match Contextual · Guia do produto.
-      Detalhes técnicos no <code>README.md</code> do repositório.
+      Golden Dataset · Guia de uso. Detalhes técnicos no <code>README.md</code> do repositório.
     </footer>
   </main>
 </div>

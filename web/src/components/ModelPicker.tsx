@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import { usePanel } from "../context";
+import { splitModel } from "../format";
 import type { ProviderChoice } from "../types";
 import { Notice } from "./ui";
 
@@ -7,18 +8,19 @@ import { Notice } from "./ui";
 const OTHER = "__other__";
 
 /**
- * Seletores do LLM da execução: provedor e modelo.
+ * Seletores de provedor e modelo de um LLM; o valor é "provedor:modelo".
  *
  * O modelo vem da lista sugerida do provedor (`[llm.providers.<nome>] models` no TOML)
  * ou, com "Outro…", é digitado pela pessoa. Provedores sem credencial aparecem
  * desabilitados, com as variáveis que faltam.
  */
-export function ModelPicker() {
-  const { config, params, setParams } = usePanel();
+export function ModelPicker(props: { value: string; onChange: (model: string) => void }) {
+  const { config } = usePanel();
+  const params = splitModel(props.value, config.llm.default_provider);
+  const setParams = (next: { provider: string; model: string }) => props.onChange(`${next.provider}:${next.model}`);
   const providerId = useId();
   const modelId = useId();
-  // Servidor antigo (sem [llm.providers]) não manda a lista: o campo vira digitação livre.
-  const providers = config.llm.providers ?? [];
+  const { providers } = config.llm;
   const choice = providers.find((p) => p.id === params.provider);
   const suggested = choice?.models ?? [];
   // "Outro…" é escolha explícita: digitar um id que coincide com a lista não troca o campo.
@@ -30,7 +32,7 @@ export function ModelPicker() {
     const next = providers.find((p) => p.id === id);
     const first = next?.models[0] ?? "";
     setCustom(!first);
-    setParams({ ...params, provider: id, model: first });
+    setParams({ provider: id, model: first });
   };
   const pickModel = (value: string) => {
     if (value === OTHER) {
@@ -92,7 +94,7 @@ export function ModelPicker() {
           </span>
         </label>
       )}
-      {!params.model && <Notice kind="error">Informe o modelo para executar.</Notice>}
+      {!params.model && <Notice kind="error">Informe o modelo.</Notice>}
       {choice && choice.missing_credentials.length > 0 && (
         <Notice kind="error">
           {choice.label} sem credencial: <code>{choice.missing_credentials.join(", ")}</code>. Preencha{" "}

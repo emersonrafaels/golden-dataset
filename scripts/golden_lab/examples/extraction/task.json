@@ -1,0 +1,18 @@
+{
+  "kind": "extraction",
+  "question": "A extração das notas pode alimentar o sistema sem conferência manual?",
+  "unit_of_analysis": "O texto de um documento.",
+  "critical_error": "Preencher um campo que o documento não traz.",
+  "owner": "Exemplo didático",
+  "labels": {
+    "EXTRAIR": "O documento traz os campos pedidos.",
+    "SEM_DADOS": "Não é o tipo de documento esperado.",
+    "ILEGÍVEL": "Falta informação para decidir; fica na base, fora da nota."
+  },
+  "negative_label": "SEM_DADOS",
+  "abstain_label": "ILEGÍVEL",
+  "critical_label": null,
+  "min_accuracy": 0.8,
+  "max_critical_errors": 0,
+  "top_k": 5
+}

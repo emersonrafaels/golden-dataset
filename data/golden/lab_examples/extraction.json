@@ -1,0 +1,312 @@
+{
+  "task": {
+    "kind": "extraction",
+    "question": "A extração das notas pode alimentar o sistema sem conferência manual?",
+    "unit_of_analysis": "O texto de um documento.",
+    "critical_error": "Preencher um campo que o documento não traz.",
+    "rubric": "EXTRAIR: o documento é uma nota ou um recibo. Preencha numero, emissao, total e desconto.\nTranscreva o valor do documento; datas em AAAA-MM-DD.\nCampo que não aparece fica vazio (desconto=). Não deduza nem calcule.\nSEM_DADOS: outro tipo de documento.\nILEGÍVEL: é uma nota, mas os números não podem ser lidos.",
+    "owner": "Exemplo didático",
+    "labels": {
+      "EXTRAIR": "O documento traz os campos pedidos.",
+      "SEM_DADOS": "Não é o tipo de documento esperado.",
+      "ILEGÍVEL": "Falta informação para decidir; fica na base, fora da nota."
+    },
+    "negative_label": "SEM_DADOS",
+    "abstain_label": "ILEGÍVEL",
+    "critical_label": null,
+    "min_accuracy": 0.8,
+    "max_critical_errors": 0,
+    "top_k": 5
+  },
+  "cases": [
+    {
+      "id": "NF-001",
+      "text": "Numero: 1024; Emissao: 2026-03-02; Total: R$ 350,00; Desconto: R$ 10,00",
+      "context": "Nota",
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Papelaria",
+      "split": "holdout",
+      "evidence": "Todos os campos no texto.",
+      "votes": [
+        {
+          "label": "EXTRAIR",
+          "answer": "numero=1024 | emissao=2026-03-02 | total=350,00 | desconto=10,00"
+        },
+        {
+          "label": "EXTRAIR",
+          "answer": "numero=1024 | emissao=2026-03-02 | total=350,00 | desconto=10,00"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "NF-002",
+      "text": "Numero: 1077; Emissao: 2026-03-09; Total: R$ 1.250,00",
+      "context": "Nota",
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Informática",
+      "split": "holdout",
+      "evidence": "Não há desconto no texto.",
+      "votes": [
+        {
+          "label": "EXTRAIR",
+          "answer": "numero=1077 | emissao=2026-03-09 | total=1.250,00 | desconto="
+        },
+        {
+          "label": "EXTRAIR",
+          "answer": "numero=1077 | emissao=2026-03-09 | total=1.250,00 | desconto="
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "NF-003",
+      "text": "Numero: 88; Emissao: 2026-04-01; Total: R$ 90,50; Desconto: R$ 4,50",
+      "context": "Recibo",
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Transporte",
+      "split": "holdout",
+      "evidence": "Todos os campos no texto.",
+      "votes": [
+        {
+          "label": "EXTRAIR",
+          "answer": "numero=88 | emissao=2026-04-01 | total=90,50 | desconto=4,50"
+        },
+        {
+          "label": "EXTRAIR",
+          "answer": "numero=88 | emissao=2026-04-01 | total=90,50 | desconto=4,50"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "NF-004",
+      "text": "Convite para a festa da equipe no sábado, às 15h.",
+      "context": "E-mail",
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Convites",
+      "split": "holdout",
+      "evidence": "Não é nota nem recibo.",
+      "votes": [
+        {
+          "label": "SEM_DADOS",
+          "answer": null
+        },
+        {
+          "label": "SEM_DADOS",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "NF-005",
+      "text": "Numero: 2210; Emissao: 2026-04-15; Total: R$ 78,00",
+      "context": "Nota",
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Limpeza",
+      "split": "holdout",
+      "evidence": "Não há desconto no texto.",
+      "votes": [
+        {
+          "label": "EXTRAIR",
+          "answer": "numero=2210 | emissao=2026-04-15 | total=78,00 | desconto="
+        },
+        {
+          "label": "EXTRAIR",
+          "answer": "numero=2210 | emissao=2026-04-15 | total=78,00 | desconto="
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "NF-006",
+      "text": "Nota nº 3301, emitida em 5 de maio de 2026. Subtotal de R$ 500,00, menos R$ 50,00 de desconto. Total a pagar: R$ 450,00.",
+      "context": "Nota",
+      "proposal": "",
+      "suite": "challenge",
+      "group_id": "Móveis",
+      "split": "holdout",
+      "evidence": "Texto corrido, com subtotal e total.",
+      "votes": [
+        {
+          "label": "EXTRAIR",
+          "answer": "numero=3301 | emissao=2026-05-05 | total=450,00 | desconto=50,00"
+        },
+        {
+          "label": "EXTRAIR",
+          "answer": "numero=3301 | emissao=2026-05-05 | total=500,00 | desconto=50,00"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "NF-007",
+      "text": "Numero: 4100; Emissao: 2026-05-20; Total: R$ 199,90; Observação: consulte o desconto para pagamento à vista",
+      "context": "Nota",
+      "proposal": "",
+      "suite": "challenge",
+      "group_id": "Móveis",
+      "split": "holdout",
+      "evidence": "Cita desconto, mas não traz o valor.",
+      "votes": [
+        {
+          "label": "EXTRAIR",
+          "answer": "numero=4100 | emissao=2026-05-20 | total=199,90 | desconto="
+        },
+        {
+          "label": "EXTRAIR",
+          "answer": "numero=4100 | emissao=2026-05-20 | total=199,90 | desconto="
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "NF-008",
+      "text": "Orçamento sem compromisso. Total: a combinar.",
+      "context": "Orçamento",
+      "proposal": "",
+      "suite": "challenge",
+      "group_id": "Orçamentos",
+      "split": "holdout",
+      "evidence": "Orçamento não é nota.",
+      "votes": [
+        {
+          "label": "SEM_DADOS",
+          "answer": null
+        },
+        {
+          "label": "SEM_DADOS",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "NF-009",
+      "text": "Numero: 512; Emissao: 2026-02-11; Total: R$ 60,00; Desconto: R$ 6,00",
+      "context": "Nota",
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Livraria",
+      "split": "memory",
+      "evidence": "Todos os campos no texto.",
+      "votes": [
+        {
+          "label": "EXTRAIR",
+          "answer": "numero=512 | emissao=2026-02-11 | total=60,00 | desconto=6,00"
+        },
+        {
+          "label": "EXTRAIR",
+          "answer": "numero=512 | emissao=2026-02-11 | total=60,00 | desconto=6,00"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "NF-010",
+      "text": "Ata da reunião de condomínio.",
+      "context": "E-mail",
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Atas",
+      "split": "memory",
+      "evidence": "Não é nota nem recibo.",
+      "votes": [
+        {
+          "label": "SEM_DADOS",
+          "answer": null
+        },
+        {
+          "label": "SEM_DADOS",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "NF-011",
+      "text": "Numero: 640; Emissao: 2026-02-18; Total: R$ 2.300,00",
+      "context": "Nota",
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Equipamentos",
+      "split": "dev",
+      "evidence": "Não há desconto no texto.",
+      "votes": [
+        {
+          "label": "EXTRAIR",
+          "answer": "numero=640 | emissao=2026-02-18 | total=2.300,00 | desconto="
+        },
+        {
+          "label": "EXTRAIR",
+          "answer": "numero=640 | emissao=2026-02-18 | total=2.300,00 | desconto="
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "NF-012",
+      "text": "Num?ro: 7#3; T@tal: R$ ##,##",
+      "context": "Nota",
+      "proposal": "",
+      "suite": "challenge",
+      "group_id": "Digitalizações ruins",
+      "split": "holdout",
+      "evidence": "Os números não podem ser lidos.",
+      "votes": [
+        {
+          "label": "ILEGÍVEL",
+          "answer": null
+        },
+        {
+          "label": "ILEGÍVEL",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    }
+  ],
+  "corpus": []
+}

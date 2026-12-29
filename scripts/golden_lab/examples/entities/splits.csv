@@ -1,0 +1,15 @@
+﻿id;text;group;split
+ENT-001;Ana Souza assinou o contrato com a Loja Azul em 12/05/2026.;Assinaturas;holdout
+ENT-002;A Mercado Sol pagou R$ 1.250,00 pela consultoria.;Pagamentos;holdout
+ENT-003;A reunião foi remarcada para a próxima semana.;Reuniões;holdout
+ENT-004;Bruno Lima e Carla Dias aprovaram o orçamento de R$ 8.000,00.;Aprovações;holdout
+ENT-005;O prazo termina em 30/06/2026.;Prazos;holdout
+ENT-006;O gerente da Loja Azul ligou para Rui Melo.;Contatos;holdout
+ENT-007;Rosa comprou uma rosa na Casa Rosa.;Nomes repetidos;holdout
+ENT-008;Ele disse que ela resolve isso amanhã.;Pronomes;holdout
+ENT-009;A Loja Azul recebeu a visita de Ana Souza.;Visitas;memory
+ENT-010;O boleto de R$ 90,50 vence em 01/04/2026.;Boletos;memory
+ENT-011;Obrigado pelo retorno.;Agradecimentos;memory
+ENT-012;Lia Prado entregou o relatório em 03/02/2026.;Relatórios;dev
+ENT-013;A Mercado Sol abriu uma vaga.;Vagas;dev
+ENT-014;Aurora confirmou.;Nome sem tipo;holdout

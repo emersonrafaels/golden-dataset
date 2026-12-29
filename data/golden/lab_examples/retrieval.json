@@ -1,0 +1,401 @@
+{
+  "task": {
+    "kind": "retrieval",
+    "question": "A nova busca traz os documentos certos entre os 3 primeiros resultados?",
+    "unit_of_analysis": "Uma consulta contra a base de documentos vigente.",
+    "critical_error": "Trazer documentos para uma pergunta que a base não responde.",
+    "rubric": "RELEVANTE: o documento, sozinho ou com os outros listados, responde à consulta. Só tratar do mesmo assunto não basta.\nCOM_RESPOSTA: liste todos os documentos necessários para responder por completo.\nSEM_RESPOSTA: a base inteira foi lida e nenhum documento responde.\nAMBÍGUA: a consulta serve para vários assuntos.",
+    "owner": "Exemplo didático",
+    "labels": {
+      "COM_RESPOSTA": "Há documento na base que responde.",
+      "SEM_RESPOSTA": "Nenhum documento responde; a busca deve voltar vazia.",
+      "AMBÍGUA": "Falta informação para decidir; fica na base, fora da nota."
+    },
+    "negative_label": "SEM_RESPOSTA",
+    "abstain_label": "AMBÍGUA",
+    "critical_label": null,
+    "min_accuracy": 0.8,
+    "max_critical_errors": 0,
+    "top_k": 3
+  },
+  "cases": [
+    {
+      "id": "RET-001",
+      "text": "Em quantos dias posso devolver um produto?",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Devolução",
+      "split": "holdout",
+      "evidence": "DOC-01 traz o prazo de 7 dias.",
+      "votes": [
+        {
+          "label": "COM_RESPOSTA",
+          "answer": "DOC-01"
+        },
+        {
+          "label": "COM_RESPOSTA",
+          "answer": "DOC-01"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "RET-002",
+      "text": "quando volta o dinheiro do pix",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Estorno",
+      "split": "holdout",
+      "evidence": "DOC-04: até 5 dias úteis.",
+      "votes": [
+        {
+          "label": "COM_RESPOSTA",
+          "answer": "DOC-04"
+        },
+        {
+          "label": "COM_RESPOSTA",
+          "answer": "DOC-04"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "RET-003",
+      "text": "Esqueci minha senha",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Senha",
+      "split": "holdout",
+      "evidence": "DOC-06 explica como redefinir.",
+      "votes": [
+        {
+          "label": "COM_RESPOSTA",
+          "answer": "DOC-06"
+        },
+        {
+          "label": "COM_RESPOSTA",
+          "answer": "DOC-06"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "RET-004",
+      "text": "frete grátis a partir de quanto?",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Frete",
+      "split": "holdout",
+      "evidence": "DOC-02: acima de R$ 200.",
+      "votes": [
+        {
+          "label": "COM_RESPOSTA",
+          "answer": "DOC-02"
+        },
+        {
+          "label": "COM_RESPOSTA",
+          "answer": "DOC-02"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "RET-005",
+      "text": "Vocês vendem vale-presente?",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Vale-presente",
+      "split": "holdout",
+      "evidence": "Nenhum dos 10 documentos fala de vale-presente.",
+      "votes": [
+        {
+          "label": "SEM_RESPOSTA",
+          "answer": null
+        },
+        {
+          "label": "SEM_RESPOSTA",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "RET-006",
+      "text": "Comprei errado: até quando devolvo e quando o estorno cai no cartão?",
+      "context": null,
+      "proposal": "",
+      "suite": "challenge",
+      "group_id": "Devolução",
+      "split": "holdout",
+      "evidence": "O prazo está no DOC-01 e o estorno, no DOC-04.",
+      "votes": [
+        {
+          "label": "COM_RESPOSTA",
+          "answer": "DOC-01 | DOC-04"
+        },
+        {
+          "label": "COM_RESPOSTA",
+          "answer": "DOC-01 | DOC-04"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "RET-007",
+      "text": "Meu celular caiu na piscina, a garantia cobre?",
+      "context": null,
+      "proposal": "",
+      "suite": "challenge",
+      "group_id": "Garantia",
+      "split": "holdout",
+      "evidence": "DOC-05 exclui contato com água.",
+      "votes": [
+        {
+          "label": "COM_RESPOSTA",
+          "answer": "DOC-05"
+        },
+        {
+          "label": "COM_RESPOSTA",
+          "answer": "DOC-05 | DOC-01"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "RET-008",
+      "text": "A loja tem estacionamento?",
+      "context": null,
+      "proposal": "",
+      "suite": "challenge",
+      "group_id": "Loja física",
+      "split": "holdout",
+      "evidence": "DOC-09 fala da loja, mas não de estacionamento.",
+      "votes": [
+        {
+          "label": "SEM_RESPOSTA",
+          "answer": null
+        },
+        {
+          "label": "SEM_RESPOSTA",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "RET-009",
+      "text": "cadê meu pacote",
+      "context": null,
+      "proposal": "",
+      "suite": "challenge",
+      "group_id": "Rastreio",
+      "split": "holdout",
+      "evidence": "DOC-08 trata do rastreio; a consulta usa outras palavras.",
+      "votes": [
+        {
+          "label": "COM_RESPOSTA",
+          "answer": "DOC-08"
+        },
+        {
+          "label": "COM_RESPOSTA",
+          "answer": "DOC-08"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "RET-010",
+      "text": "Quais formas de pagamento vocês aceitam?",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Pagamento",
+      "split": "memory",
+      "evidence": "DOC-03 lista as formas.",
+      "votes": [
+        {
+          "label": "COM_RESPOSTA",
+          "answer": "DOC-03"
+        },
+        {
+          "label": "COM_RESPOSTA",
+          "answer": "DOC-03"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "RET-011",
+      "text": "Posso parcelar em quantas vezes?",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Pagamento",
+      "split": "memory",
+      "evidence": "DOC-03: até 6 vezes.",
+      "votes": [
+        {
+          "label": "COM_RESPOSTA",
+          "answer": "DOC-03"
+        },
+        {
+          "label": "COM_RESPOSTA",
+          "answer": "DOC-03"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "RET-012",
+      "text": "Onde baixo a nota fiscal?",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Nota fiscal",
+      "split": "dev",
+      "evidence": "DOC-07: em Meus pedidos.",
+      "votes": [
+        {
+          "label": "COM_RESPOSTA",
+          "answer": "DOC-07"
+        },
+        {
+          "label": "COM_RESPOSTA",
+          "answer": "DOC-07"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "RET-013",
+      "text": "Vocês consertam aparelhos?",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Conserto",
+      "split": "dev",
+      "evidence": "Nenhum documento fala de conserto.",
+      "votes": [
+        {
+          "label": "SEM_RESPOSTA",
+          "answer": null
+        },
+        {
+          "label": "SEM_RESPOSTA",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "RET-014",
+      "text": "E o prazo?",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Consultas vagas",
+      "split": "holdout",
+      "evidence": "Há prazo de entrega, troca, estorno e pontos.",
+      "votes": [
+        {
+          "label": "AMBÍGUA",
+          "answer": null
+        },
+        {
+          "label": "AMBÍGUA",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    }
+  ],
+  "corpus": [
+    {
+      "id": "DOC-01",
+      "text": "Trocas e devoluções. O produto pode ser devolvido em até 7 dias corridos depois do recebimento, com reembolso integral. Troca por defeito: até 90 dias."
+    },
+    {
+      "id": "DOC-02",
+      "text": "Frete e entrega. Capitais recebem em 3 dias úteis; as demais cidades, em até 8 dias úteis. Frete grátis nas compras acima de R$ 200."
+    },
+    {
+      "id": "DOC-03",
+      "text": "Pagamento. Aceitamos cartão, Pix e boleto. No cartão, até 6 vezes sem juros. O boleto vence em 2 dias."
+    },
+    {
+      "id": "DOC-04",
+      "text": "Reembolso e estorno. No cartão, o estorno aparece em até 2 faturas. No Pix, o valor volta em até 5 dias úteis."
+    },
+    {
+      "id": "DOC-05",
+      "text": "Garantia. Eletrônicos têm garantia de 12 meses do fabricante. Danos por queda ou contato com água não são cobertos."
+    },
+    {
+      "id": "DOC-06",
+      "text": "Conta e senha. Para redefinir a senha, use a opção Esqueci minha senha. O link vale por 30 minutos."
+    },
+    {
+      "id": "DOC-07",
+      "text": "Nota fiscal. A nota segue por e-mail no dia do envio e fica disponível em Meus pedidos."
+    },
+    {
+      "id": "DOC-08",
+      "text": "Rastreamento. O código de rastreio chega por e-mail em até 24 horas depois do envio."
+    },
+    {
+      "id": "DOC-09",
+      "text": "Retirada na loja. O pedido fica pronto em 1 dia útil. Retirada de segunda a sábado, com documento com foto."
+    },
+    {
+      "id": "DOC-10",
+      "text": "Programa de pontos. Cada R$ 1 em compras vale 1 ponto. Os pontos valem por 12 meses."
+    }
+  ]
+}

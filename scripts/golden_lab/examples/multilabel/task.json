@@ -1,0 +1,18 @@
+{
+  "kind": "multilabel",
+  "question": "Os rótulos das avaliações podem alimentar o relatório mensal sem revisão?",
+  "unit_of_analysis": "Uma avaliação de cliente, com todos os rótulos que se aplicam.",
+  "critical_error": "Rotular uma avaliação a que nenhum rótulo se aplica.",
+  "owner": "Exemplo didático",
+  "labels": {
+    "COM_RÓTULO": "Ao menos um rótulo da lista se aplica.",
+    "SEM_RÓTULO": "Nenhum rótulo da lista se aplica.",
+    "AMBÍGUA": "Falta informação para decidir; fica na base, fora da nota."
+  },
+  "negative_label": "SEM_RÓTULO",
+  "abstain_label": "AMBÍGUA",
+  "critical_label": null,
+  "min_accuracy": 0.8,
+  "max_critical_errors": 0,
+  "top_k": 5
+}

@@ -1,0 +1,13 @@
+﻿id;text;group;split
+NF-001;"Numero: 1024; Emissao: 2026-03-02; Total: R$ 350,00; Desconto: R$ 10,00";Papelaria;holdout
+NF-002;"Numero: 1077; Emissao: 2026-03-09; Total: R$ 1.250,00";Informática;holdout
+NF-003;"Numero: 88; Emissao: 2026-04-01; Total: R$ 90,50; Desconto: R$ 4,50";Transporte;holdout
+NF-004;Convite para a festa da equipe no sábado, às 15h.;Convites;holdout
+NF-005;"Numero: 2210; Emissao: 2026-04-15; Total: R$ 78,00";Limpeza;holdout
+NF-006;Nota nº 3301, emitida em 5 de maio de 2026. Subtotal de R$ 500,00, menos R$ 50,00 de desconto. Total a pagar: R$ 450,00.;Móveis;holdout
+NF-007;"Numero: 4100; Emissao: 2026-05-20; Total: R$ 199,90; Observação: consulte o desconto para pagamento à vista";Móveis;holdout
+NF-008;Orçamento sem compromisso. Total: a combinar.;Orçamentos;holdout
+NF-009;"Numero: 512; Emissao: 2026-02-11; Total: R$ 60,00; Desconto: R$ 6,00";Livraria;memory
+NF-010;Ata da reunião de condomínio.;Atas;memory
+NF-011;"Numero: 640; Emissao: 2026-02-18; Total: R$ 2.300,00";Equipamentos;dev
+NF-012;"Num?ro: 7#3; T@tal: R$ ##,##";Digitalizações ruins;holdout

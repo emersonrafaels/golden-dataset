@@ -1,0 +1,15 @@
+﻿id;text;context;label;answer;evidence
+RET-001;Em quantos dias posso devolver um produto?;;COM_RESPOSTA;DOC-01;DOC-01 traz o prazo de 7 dias.
+RET-002;quando volta o dinheiro do pix;;COM_RESPOSTA;DOC-04;DOC-04: até 5 dias úteis.
+RET-003;Esqueci minha senha;;COM_RESPOSTA;DOC-06;DOC-06 explica como redefinir.
+RET-004;frete grátis a partir de quanto?;;COM_RESPOSTA;DOC-02;DOC-02: acima de R$ 200.
+RET-005;Vocês vendem vale-presente?;;SEM_RESPOSTA;;Nenhum dos 10 documentos fala de vale-presente.
+RET-006;Comprei errado: até quando devolvo e quando o estorno cai no cartão?;;COM_RESPOSTA;DOC-01 | DOC-04;O prazo está no DOC-01 e o estorno, no DOC-04.
+RET-007;Meu celular caiu na piscina, a garantia cobre?;;COM_RESPOSTA;DOC-05;DOC-05 exclui contato com água.
+RET-008;A loja tem estacionamento?;;SEM_RESPOSTA;;DOC-09 fala da loja, mas não de estacionamento.
+RET-009;cadê meu pacote;;COM_RESPOSTA;DOC-08;"DOC-08 trata do rastreio; a consulta usa outras palavras."
+RET-010;Quais formas de pagamento vocês aceitam?;;COM_RESPOSTA;DOC-03;DOC-03 lista as formas.
+RET-011;Posso parcelar em quantas vezes?;;COM_RESPOSTA;DOC-03;DOC-03: até 6 vezes.
+RET-012;Onde baixo a nota fiscal?;;COM_RESPOSTA;DOC-07;DOC-07: em Meus pedidos.
+RET-013;Vocês consertam aparelhos?;;SEM_RESPOSTA;;Nenhum documento fala de conserto.
+RET-014;E o prazo?;;AMBÍGUA;;Há prazo de entrega, troca, estorno e pontos.

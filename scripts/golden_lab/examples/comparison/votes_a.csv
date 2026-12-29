@@ -1,0 +1,16 @@
+﻿id;text;context;label;answer;evidence
+CMP-001;Tomada 2P+T 20A;Tomada dois polos mais terra, 20 ampères;EQUIVALENTE;;"Sigla por extenso; mesma corrente."
+CMP-002;Cabo UTP categoria 6;Cabo UTP cat. 6;EQUIVALENTE;;Só a abreviação muda.
+CMP-003;Rack 19 polegadas 44U;Rack 19 polegadas 42U;DIFERENTE;;Altura diferente.
+CMP-004;Luminária LED 60x60 de embutir;Luminária de embutir LED 60x60;EQUIVALENTE;;Só a ordem muda.
+CMP-005;Aluguel de plataforma elevatória;Compra de plataforma elevatória;DIFERENTE;;Modalidade diferente.
+CMP-006;Câmera dome IP 4 MP;Câmera IP dome 4 megapixels;EQUIVALENTE;;Mesma câmera, unidade por extenso.
+CMP-007;Cadeira giratória com braços;Cadeira giratória sem braços;DIFERENTE;;Uma palavra inverte o item.
+CMP-008;Garantia de 12 meses;Garantia de um ano;EQUIVALENTE;;Mesmo prazo.
+CMP-009;Cabo UTP categoria 5e;Cabo UTP categoria 6;DIFERENTE;;Categoria diferente.
+CMP-010;Parede de gesso simples;Parede de gesso dupla;DIFERENTE;;Composição diferente.
+CMP-011;Tinta acrílica branca, 18 litros;Tinta acrílica branca, lata de 18 L;EQUIVALENTE;;Mesma tinta e volume.
+CMP-012;Disjuntor de 20 ampères;Disjuntor de 32 ampères;DIFERENTE;;Corrente diferente.
+CMP-013;Porta de madeira 80 cm;Porta de madeira com 0,80 m;EQUIVALENTE;;Mesma medida.
+CMP-014;Forro mineral 625x625;Forro mineral 625x1250;DIFERENTE;;Medida diferente.
+CMP-015;Disjuntor;Disjuntor de 20 ampères;INSUFICIENTE;;O primeiro não informa a corrente.

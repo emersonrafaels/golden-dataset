@@ -1,0 +1,18 @@
+{
+  "kind": "entities",
+  "question": "As entidades dos contratos podem preencher o cadastro sem conferência?",
+  "unit_of_analysis": "Um trecho de contrato ou mensagem, com todas as entidades dos tipos pedidos.",
+  "critical_error": "Inventar uma entidade que o texto não cita.",
+  "owner": "Exemplo didático",
+  "labels": {
+    "COM_ENTIDADES": "O texto cita ao menos uma entidade dos tipos pedidos.",
+    "SEM_ENTIDADES": "Nenhuma entidade dos tipos pedidos.",
+    "AMBÍGUA": "Falta informação para decidir; fica na base, fora da nota."
+  },
+  "negative_label": "SEM_ENTIDADES",
+  "abstain_label": "AMBÍGUA",
+  "critical_label": null,
+  "min_accuracy": 0.8,
+  "max_critical_errors": 0,
+  "top_k": 5
+}

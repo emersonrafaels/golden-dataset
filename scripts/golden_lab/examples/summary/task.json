@@ -1,0 +1,18 @@
+{
+  "kind": "summary",
+  "question": "O resumo substitui a leitura da ata sem perder decisões e prazos?",
+  "unit_of_analysis": "Uma ata ou recado completo.",
+  "critical_error": "Trocar uma decisão, um valor ou um prazo.",
+  "owner": "Exemplo didático",
+  "labels": {
+    "RESUMIR": "O texto tem conteúdo para resumir.",
+    "SEM_CONTEÚDO": "Não há o que resumir; o sistema deve dizer isso.",
+    "AMBÍGUA": "Falta informação para decidir; fica na base, fora da nota."
+  },
+  "negative_label": "SEM_CONTEÚDO",
+  "abstain_label": "AMBÍGUA",
+  "critical_label": null,
+  "min_accuracy": 0.8,
+  "max_critical_errors": 0,
+  "top_k": 5
+}

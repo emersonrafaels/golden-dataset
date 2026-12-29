@@ -10,8 +10,8 @@ from __future__ import annotations
 import io
 import math
 import uuid
-from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from collections.abc import Callable, Mapping, Sequence
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
 
@@ -132,6 +132,8 @@ class BatchRun:
     save: bool
     run_id: str
     baseline: pd.DataFrame | None
+    # Referência da conferência; None usa o gabarito do painel.
+    labels: Mapping[str, GoldenLabel] | None = None
 
 
 class PanelService:
@@ -220,11 +222,10 @@ class PanelService:
             agents.append(
                 {
                     "name": name,
-                    "display_name": agent_settings.display_name,
+                    "display_name": agent_settings.label,
                     "threshold": agent_settings.threshold,
                     "candidate_type": factory.candidate_type(name),
                     "model": self._settings.model_for(name),
-                    "catalog": agent_settings.catalog,
                     "catalog_version": kb["version"],
                     "catalog_items": kb["items"],
                 }
@@ -253,6 +254,14 @@ class PanelService:
             },
         }
 
+    def catalog_names(self) -> dict[str, str]:
+        """Nome de cada catálogo no painel, por código (`candidate_type`)."""
+        factory = AgentFactory(self._settings)
+        return {
+            factory.candidate_type(name): agent.label
+            for name, agent in self._settings.agents.items()
+        }
+
     # -- Bases de conhecimento ---------------------------------------------------------
 
     def knowledge_bases(self) -> list[dict[str, Any]]:
@@ -267,7 +276,7 @@ class PanelService:
             result.append(
                 {
                     **self._repository.describe(name),
-                    "display_name": agent_settings.display_name,
+                    "display_name": agent_settings.label,
                     "items": [item.model_dump(mode="json") for item in kb.items],
                 }
             )
@@ -302,7 +311,7 @@ class PanelService:
             result.append(
                 {
                     "agent": name,
-                    "display_name": agent.display_name,
+                    "display_name": settings.agents[name].label,
                     "candidate_type": agent.candidate_type.value,
                     "threshold": agent.threshold,
                     "candidates": [
@@ -449,7 +458,9 @@ class PanelService:
             ResultsFileError: Se o arquivo não tiver o formato esperado.
         """
         manifest = self._history.import_results(
-            parse_results_file(data, filename), filename=Path(filename).name
+            parse_results_file(data, filename),
+            filename=Path(filename).name,
+            catalog_names=self.catalog_names(),
         )
         return self._manifest_dict(manifest)
 
@@ -530,7 +541,7 @@ class PanelService:
             analysis.append(
                 {
                     "agent": agent.name,
-                    "display_name": agent.display_name,
+                    "display_name": settings.agents[agent.name].label,
                     "threshold": agent.threshold,
                     "candidate_type": agent.candidate_type.value,
                     "model": settings.model_for(agent.name),
@@ -669,6 +680,10 @@ class PanelService:
         params: RunParameters | None = None,
         csv_text: str | None = None,
         save: bool | None = None,
+        *,
+        labels: Mapping[str, GoldenLabel] | None = None,
+        source: str | None = None,
+        on_done: Callable[[dict[str, Any]], None] | None = None,
     ) -> dict[str, Any]:
         """Inicia o lote em segundo plano e devolve a fila (todos os itens "na fila").
 
@@ -679,6 +694,9 @@ class PanelService:
             params: Ordem, limiares e modelo da execução. None mantém o TOML.
             csv_text: CSV de itens enviado pelo painel; None usa o configurado.
             save: Como em `run_batch`.
+            labels: Referência da conferência; None usa o gabarito do painel.
+            source: Nome da origem dos itens, para exibição (None usa a do CSV).
+            on_done: Recebe o resultado quando o lote termina sem interrupção.
 
         Returns:
             Estado inicial do lote (`snapshot`).
@@ -688,6 +706,7 @@ class PanelService:
             RuntimeError: Já há um lote em andamento.
         """
         batch = self._prepare_batch(params, csv_text, save)
+        batch = replace(batch, labels=labels, source=source or batch.source)
         loader = BudgetItemLoader(batch.settings.dataset)
         id_column, name_column = loader.required_columns
         unit_column = loader.unit_column
@@ -699,10 +718,10 @@ class PanelService:
             }
             for _, row in batch.df_items.iterrows()
         ]
-        labels = self._golden.by_id()
+        reference = self._labels_of(batch)
 
         def verdict_of(row: Mapping[str, Any]) -> str:
-            label = labels.get(str(row["item_id"]))
+            label = reference.get(str(row["item_id"]))
             if label is None:
                 return "UNLABELED"
             return self._evaluator.evaluate([row], {label.item_id: label}).items[0].verdict.value
@@ -714,10 +733,13 @@ class PanelService:
             df_results = batch.pipeline.run(batch.df_items, run_id=batch.run_id, progress=job)
             if job.should_stop():
                 # Interrompido: mostra o que já foi analisado, mas não entra no histórico.
-                partial = BatchRun(**{**batch.__dict__, "save": False})
+                partial = replace(batch, save=False)
                 job.finish(CANCELLED, result=self._complete_batch(partial, df_results))
             else:
-                job.finish(DONE, result=self._complete_batch(batch, df_results))
+                result = self._complete_batch(batch, df_results)
+                if on_done is not None:
+                    on_done(result)
+                job.finish(DONE, result=result)
 
         return self._jobs.start(BatchJob(items, verdict_of, cost_of), work).snapshot()
 
@@ -802,6 +824,17 @@ class PanelService:
             baseline=self._read_saved_results(),
         )
 
+    def _labels_of(self, batch: BatchRun) -> Mapping[str, GoldenLabel]:
+        """Referência usada para conferir o lote (padrão: o gabarito do painel).
+
+        Args:
+            batch: Lote preparado.
+
+        Returns:
+            Rótulos por ID do item.
+        """
+        return self._golden.by_id() if batch.labels is None else batch.labels
+
     def _complete_batch(self, batch: BatchRun, df_results: pd.DataFrame) -> dict[str, Any]:
         """Avalia, compara, calcula o custo e (se pedido) grava o lote no histórico.
 
@@ -839,7 +872,7 @@ class PanelService:
             "thresholds": {name: a.threshold for name, a in settings.agents.items()},
             "rows": rows,
             "metrics": self._metrics.calculate(df_results).model_dump(),
-            "evaluation": self._evaluator.evaluate(rows, self._golden.by_id()).model_dump(),
+            "evaluation": self._evaluator.evaluate(rows, self._labels_of(batch)).model_dump(),
             "cost": cost.model_dump(),
             "diff": self._diff(rows, batch.baseline),
             "saved_run": saved_run,

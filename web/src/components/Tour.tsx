@@ -7,158 +7,160 @@ export interface TourStep {
   tab?: TabId;
   /** Valor do atributo `data-tour` do elemento destacado; sem alvo, o passo abre centralizado. */
   target?: string;
+  /** Passo do Golden Lab mostrado enquanto este passo está aberto (não muda o progresso salvo). */
+  labStep?: number;
+  /** Entra também no tour de novidades, para quem já viu uma versão anterior. */
+  isNew?: boolean;
   title: string;
   body: ReactNode;
 }
 
-/** Chave do navegador que marca o tour como visto (não abre sozinho de novo). */
+/** Chave do navegador com a última versão do tour já vista (ela não abre sozinha de novo). */
 export const TOUR_SEEN_KEY = "panel-tour-seen";
+
+/**
+ * Versão do tour. Ao mudar o painel, aumente-a e marque com `isNew` só os passos novos: quem
+ * já viu a versão anterior recebe, uma vez, o tour de novidades.
+ */
+export const TOUR_VERSION = "3";
 
 /** Passos do tour guiado pelo painel, na ordem em que são mostrados. */
 export const PANEL_TOUR: TourStep[] = [
   {
-    title: "Bem-vindo ao painel do Golden Dataset",
+    title: "Bem-vindo ao Golden Dataset",
     body: (
       <>
         <p>
-          Aqui você acompanha e testa o <strong>Verificador Inteligente</strong>: agentes em cascata
-          (Material Banco → NLPU Pricing → LPU) procuram nas knowledge bases, o candidato compatível com
-          cada item de orçamento.
+          Aqui você <strong>constrói um Golden Dataset</strong>, a base com a resposta certa de cada caso, e depois{" "}
+          <strong>testa um agente de IA</strong> contra ela para ver as métricas.
         </p>
         <p>
-          O <strong>gabarito</strong> (Golden Dataset) guarda a resposta correta de cada item (a classe real) e
-          mede se os agentes acertam. Esse tour leva cerca de um minuto; use <kbd>←</kbd> <kbd>→</kbd> para navegar e{" "}
-          <kbd>Esc</kbd> para sair.
+          O tour leva cerca de dois minutos. Use <kbd>←</kbd> <kbd>→</kbd> para navegar e <kbd>Esc</kbd> para sair.
         </p>
       </>
     ),
   },
   {
-    target: "tabs",
-    title: "As abas do painel",
+    tab: "home",
+    target: "flow",
+    isNew: true,
+    title: "Três etapas",
     body: (
       <p>
-        <strong>Visão geral</strong> mostra o último resultado gravado; <strong>Testar item</strong> e{" "}
-        <strong>Executar lote</strong> rodam a cascata; <strong>Gabarito</strong> é onde você define e revisa
-        a resposta correta de cada item (o Golden Dataset); <strong>Knowledge Bases</strong> mostra as bases que os agentes consultam.
+        Construa a base no <strong>Golden Lab</strong>, configure um agente em <strong>Agentes</strong> e meça em{" "}
+        <strong>Testes</strong>. O Início mostra o que você já tem em cada etapa.
       </p>
     ),
   },
   {
-    tab: "overview",
-    target: "overview-run",
-    title: "Histórico de execuções",
+    tab: "home",
+    target: "tasks",
+    isNew: true,
+    title: "Para qualquer tarefa",
     body: (
       <p>
-        A Visão geral mostra as execuções gravadas, sem chamar o modelo: abre na última e você escolhe outra
-        para analisar e uma para comparar. Um novo teste se executa na aba <strong>Executar lote</strong> ou com{" "}
-        <code>python main.py --run</code>.
+        Classificação, vários rótulos, níveis, comparação, entidades, busca, resumo e outras. Cada tarefa traz as
+        métricas que fazem sentido para ela. Clique numa para começar o Golden Lab já configurado.
       </p>
     ),
   },
   {
-    tab: "overview",
-    target: "overview-kpis",
-    title: "Métricas contra o gabarito",
+    tab: "lab",
+    target: "lab-steps",
+    labStep: 1,
+    title: "Golden Lab: sete passos",
     body: (
       <p>
-        Acurácia, Precisão, Recall, F1, Especificidade, acerto de classe e de candidato e a calibração da
-        confiança da execução analisada, calculados só sobre os itens que têm gabarito.{" "}
-        <strong>Clique num card</strong> para ver a conta feita e quais itens acertaram ou erraram. Mais
-        abaixo, a evolução dessas métricas entre execuções e a estabilidade de cada item.
+        Da definição da tarefa ao dataset congelado. Cada passo mostra o que falta resolver e aponta para a tela do{" "}
+        <strong>material oficial</strong> que explica o porquê. O rascunho fica salvo neste navegador.
       </p>
     ),
   },
   {
-    tab: "overview",
-    target: "overview-items",
-    title: "Item a item",
+    tab: "lab",
+    target: "lab-kinds",
+    labStep: 1,
+    title: "Escolha o tipo de caso",
     body: (
       <p>
-        Clique num item para ver a justificativa, o modelo e os tokens de cada agente, e para aceitar ou
-        corrigir a classe real. Clique no título de uma coluna para ordenar e use a linha de filtros
-        abaixo dele; o <strong>i</strong> ao lado de cada título explica a coluna.
+        O tipo define as classes de partida e como a resposta é conferida; você ajusta as classes logo abaixo. Para
+        aprender fazendo, clique em <strong>Carregar o exemplo</strong>, no alto da página: há um para cada tipo.
       </p>
     ),
   },
   {
-    tab: "playground",
-    target: "playground-item",
-    title: "Testar um item",
+    tab: "lab",
+    target: "lab-script",
+    labStep: 1,
+    title: "Os mesmos passos em Python",
     body: (
       <p>
-        Escolha um item do dataset ou descreva um item livremente e clique em <strong>Testar</strong>. O
-        resultado mostra onde a cascata parou, o ranking da busca, os descartes e o prompt enviado.
+        Todo passo traz o comando e o código. Abra esta seção para executar o script com o seu rascunho ou{" "}
+        <strong>baixar o kit com os seus dados</strong> e reusar em outros projetos.
       </p>
     ),
   },
   {
-    tab: "playground",
-    target: "run-params",
-    title: "Parâmetros da execução",
+    tab: "agents",
+    target: "agent-form",
+    isNew: true,
+    title: "Configure um agente",
     body: (
       <p>
-        Provedor e modelo do LLM (escolha da lista ou digite outro em <strong>Outro…</strong>), ordem da
-        cascata e limiares de cada agente. Valem só para os testes do painel: o TOML não muda.
+        Uma tarefa, um modelo e instruções, que já vêm preenchidas para você ajustar. As classes, os rótulos e os
+        documentos não entram aqui: vêm do Golden Dataset em que ele é testado.
       </p>
     ),
   },
   {
-    tab: "batch",
-    target: "batch-dataset",
-    title: "Executar o lote",
+    tab: "agents",
+    target: "agent-try",
+    isNew: true,
+    title: "Experimente antes de medir",
     body: (
       <p>
-        Roda o dataset inteiro (o CSV configurado ou outro enviado), confere contra o gabarito e compara
-        item a item com o resultado gravado. Marque <strong>Gravar como resultado oficial</strong> para
-        substituí-lo. O painel pede confirmação antes de gastar tokens.
+        Veja a resposta do agente para um caso, ou só <strong>o que seria enviado</strong> ao modelo, sem custo. Dá para
+        testar um ajuste antes de salvar.
       </p>
     ),
   },
   {
-    tab: "golden",
-    target: "golden-kpis",
-    title: "O gabarito",
+    tab: "tests",
+    target: "lab-test",
+    isNew: true,
+    title: "Teste e veja as métricas",
     body: (
       <p>
-        Quanto do dataset já tem gabarito. Na tabela abaixo fica a classe real e, quando houver, o
-        candidato exato de cada item: edite, remova ou baixe o CSV. Tudo é gravado em{" "}
-        <code>data/golden/golden_labels.csv</code>.
-      </p>
-    ),
-  },
-  {
-    tab: "kb",
-    target: "kb-search",
-    title: "Buscar nas bases",
-    body: (
-      <p>
-        Teste a busca sem chamar o LLM: veja quais candidatos cada agente receberia para uma descrição
-        e quais regras do catálogo os descartariam.
-      </p>
-    ),
-  },
-  {
-    tab: "kb",
-    target: "kb-catalogs",
-    title: "Knowledge Bases",
-    body: (
-      <p>
-        Cada base de itens (<code>data/sources</code>) vira uma KB enriquecida com sinônimos, “não confundir
-        com”, unidades e dimensões. Escolha a KB aqui, veja abaixo a proveniência e os itens, e use{" "}
-        <strong>Reconstruir KBs</strong> quando as bases mudarem.
+        Escolha o Golden Dataset congelado e rode o agente: o painel pede confirmação antes de gastar tokens. Saem o
+        acerto com intervalo, precisão, recall e F1 por classe, o custo e uma decisão. A <strong>linha de base</strong>,
+        sem LLM, mostra o piso a superar.
       </p>
     ),
   },
   {
     target: "help",
-    title: "Rever o tour",
+    title: "Sempre à mão",
     body: (
       <p>
-        Pronto! Para rever este tour quando quiser, clique em <strong>🧭 Tour</strong>.
+        <strong>📘 Material oficial</strong> abre os fundamentos do Golden Dataset, com laboratórios e glossário.{" "}
+        <strong>🧭 Tour</strong> mostra este passo a passo completo quando você quiser.
       </p>
     ),
   },
+];
+
+/** Tour curto de quem já viu uma versão anterior: só o que entrou desde então. */
+export const NEWS_TOUR: TourStep[] = [
+  {
+    title: "O painel mudou",
+    body: (
+      <p>
+        Agora ele serve para qualquer tarefa de IA: você constrói o Golden Dataset, <strong>cria um agente</strong> para a
+        tarefa e vê as métricas dele. Conheça as novidades em um minuto; <kbd>Esc</kbd> sai.
+      </p>
+    ),
+  },
+  ...PANEL_TOUR.filter((s) => s.isNew),
 ];
 
 const GAP = 12; // distância entre o destaque e o cartão
@@ -203,7 +205,7 @@ function scrollToTarget(el: Element) {
  * esquerda), senão sobreposto no rodapé da janela.
  */
 function cardPosition(box: Box | null, card: { width: number; height: number }) {
-  const vw = window.innerWidth;
+  const vw = document.documentElement.clientWidth; // sem a barra de rolagem
   const vh = window.innerHeight;
   if (!box) return { top: Math.max((vh - card.height) / 2, MARGIN), left: (vw - card.width) / 2 };
   const left = Math.min(Math.max(box.left, MARGIN), vw - card.width - MARGIN);
@@ -224,11 +226,11 @@ function cardPosition(box: Box | null, card: { width: number; height: number }) 
  * de cada passo e mostra um cartão com a explicação e a navegação.
  *
  * Abre a aba de cada passo, rola até o alvo e acompanha rolagem e redimensionamento.
- * Alvo ausente (ex.: ainda não há resultado gravado) abre o passo centralizado.
- * Teclado: ← e → navegam, Esc fecha.
+ * Alvo ausente abre o passo centralizado.
+ * Teclado: ← e → navegam, Esc fecha. Ao fechar, o foco volta para onde estava.
  *
  * @param steps Passos do tour.
- * @param onNavigate Troca de aba pedida por um passo.
+ * @param onNavigate Mostra a aba (e o passo do Golden Lab) que o passo pede; referência estável.
  * @param onClose Chamado ao concluir ou pular o tour.
  */
 export function Tour({
@@ -237,7 +239,7 @@ export function Tour({
   onClose,
 }: {
   steps: TourStep[];
-  onNavigate: (tab: TabId) => void;
+  onNavigate: (step: TourStep) => void;
   onClose: () => void;
 }) {
   const [index, setIndex] = useState(0);
@@ -251,21 +253,21 @@ export function Tour({
 
   // Abre a aba do passo e espera o alvo aparecer (a aba renderiza depois da troca).
   useEffect(() => {
-    if (step.tab) onNavigate(step.tab);
+    onNavigate(step);
     target.current = null;
     if (!step.target) {
       setBox(null);
       return;
     }
-    // O destaque anterior fica onde está até o novo alvo aparecer (e desliza até ele).
+    // O destaque anterior desliza até o novo alvo; se ele demora, o cartão vai para o centro.
     let cancelled = false;
     let tries = 0;
     const find = () => {
       if (cancelled) return;
       const el = document.querySelector(`[data-tour="${step.target}"]`);
       if (!el) {
-        if (tries++ < 40) window.setTimeout(find, 50);
-        else setBox(null);
+        if (tries++ === 8) setBox(null);
+        if (tries < 60) window.setTimeout(find, 50);
         return;
       }
       target.current = el;
@@ -278,7 +280,7 @@ export function Tour({
     };
   }, [step, onNavigate]);
 
-  // Acompanha rolagem (inclusive a suave do scrollIntoView) e redimensionamento.
+  // Acompanha rolagem (inclusive a suave), redimensionamento e conteúdo que carrega depois.
   useEffect(() => {
     let frame = 0;
     const update = () => {
@@ -287,8 +289,11 @@ export function Tour({
     };
     window.addEventListener("scroll", update, true);
     window.addEventListener("resize", update);
+    const content = new ResizeObserver(update);
+    content.observe(document.body);
     return () => {
       cancelAnimationFrame(frame);
+      content.disconnect();
       window.removeEventListener("scroll", update, true);
       window.removeEventListener("resize", update);
     };
@@ -301,6 +306,13 @@ export function Tour({
     const { offsetWidth: width, offsetHeight: height } = el;
     setCardSize((s) => (s.width === width && s.height === height ? s : { width, height }));
   });
+
+  // Guarda o foco antes de o painel ficar inerte e o devolve ao fechar.
+  const previous = useRef<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    previous.current = document.activeElement as HTMLElement | null;
+  }, []);
+  useEffect(() => () => previous.current?.focus({ preventScroll: true }), []);
 
   useEffect(() => primary.current?.focus(), [index]);
 
@@ -329,7 +341,7 @@ export function Tour({
 
   return (
     <div className="tour" role="dialog" aria-modal="true" aria-labelledby="tour-title">
-      {/* Captura os cliques: o painel fica inerte enquanto o tour está aberto. */}
+      {/* Captura os cliques; o painel atrás fica inerte (ver App) enquanto o tour está aberto. */}
       <div className={`tour-backdrop${box ? "" : " tour-backdrop-dim"}`} />
       {box && <div className="tour-spotlight" style={box} />}
       <div ref={card} className="tour-card" style={pos}>

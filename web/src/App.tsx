@@ -1,34 +1,26 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { api } from "./api";
-import itauLogo from "./assets/itau.png";
-import { PANEL_TOUR, Tour, TOUR_SEEN_KEY } from "./components/Tour";
+import { NEWS_TOUR, PANEL_TOUR, Tour, TOUR_SEEN_KEY, TOUR_VERSION, type TourStep } from "./components/Tour";
 import { ErrorBoundary, Loading, Notice } from "./components/ui";
-import { defaultParams, PanelContext, type PanelState, type TabId } from "./context";
-import { Batch } from "./pages/Batch";
-import { Golden } from "./pages/Golden";
-import { KnowledgeBases } from "./pages/KnowledgeBases";
-import { Overview } from "./pages/Overview";
-import { Playground } from "./pages/Playground";
-import type { BudgetItem, CandidateType, GoldenLabel, KnowledgeBase, PanelConfig, RunParams } from "./types";
+import { PanelContext, type Focus, type PanelState, type TabId } from "./context";
+import { Agents } from "./pages/Agents";
+import { GoldenLab } from "./pages/GoldenLab";
+import { Home } from "./pages/Home";
+import { Tests } from "./pages/Tests";
+import type { Agent, LabKind, PanelConfig } from "./types";
 
 const TABS: { id: TabId; label: string }[] = [
-  { id: "overview", label: "Visão geral" },
-  { id: "playground", label: "Testar item" },
-  { id: "batch", label: "Executar lote" },
-  { id: "golden", label: "Gabarito" },
-  { id: "kb", label: "Knowledge Bases" },
+  { id: "home", label: "Início" },
+  { id: "lab", label: "Golden Lab" },
+  { id: "agents", label: "Agentes" },
+  { id: "tests", label: "Testes" },
 ];
 
-/** Rota no hash: `#/<aba>?id=<item_id>` (o id abre o item no playground). */
-const parseHash = () => {
-  const [path, query = ""] = window.location.hash.replace(/^#\/?/, "").split("?");
-  const id = path as TabId;
-  return {
-    tab: TABS.some((t) => t.id === id) ? id : ("overview" as TabId),
-    itemId: new URLSearchParams(query).get("id"),
-  };
-};
-const tabFromHash = (): TabId => parseHash().tab;
+/** Aba da rota no hash (`#/<aba>`). */
+function tabFromHash(): TabId {
+  const id = window.location.hash.replace(/^#\/?/, "").split("?")[0];
+  return TABS.find((t) => t.id === id)?.id ?? "home";
+}
 
 type Theme = "auto" | "light" | "dark";
 
@@ -55,27 +47,37 @@ function useTheme() {
 }
 
 /**
- * Estado do tour guiado: abre sozinho na primeira visita e, ao fechar, volta para a
- * aba em que a pessoa estava.
+ * Estado do tour guiado: abre sozinho na primeira visita (completo) e depois de uma
+ * atualização do painel (só as novidades). Ao fechar, volta para a aba em que a pessoa estava.
  *
  * @param ready Painel carregado (os alvos do tour já podem existir).
  * @param tab Aba atual.
  * @param goTo Troca de aba.
  */
 function useTour(ready: boolean, tab: TabId, goTo: (id: TabId) => void) {
-  const [open, setOpen] = useState(false);
+  const [steps, setSteps] = useState<TourStep[] | null>(null);
   const [startTab, setStartTab] = useState<TabId>(tab);
+  const [labStep, setLabStep] = useState<number | null>(null);
 
-  const start = useCallback(() => {
+  const start = (tourSteps: TourStep[]) => {
     setStartTab(tab);
-    setOpen(true);
-  }, [tab]);
+    setSteps(tourSteps);
+  };
+
+  const show = useCallback(
+    (step: TourStep) => {
+      setLabStep(step.labStep ?? null);
+      if (step.tab) goTo(step.tab);
+    },
+    [goTo],
+  );
 
   const close = useCallback(() => {
-    setOpen(false);
+    setSteps(null);
+    setLabStep(null);
     goTo(startTab);
     try {
-      localStorage.setItem(TOUR_SEEN_KEY, "1");
+      localStorage.setItem(TOUR_SEEN_KEY, TOUR_VERSION);
     } catch {
       /* armazenamento indisponível */
     }
@@ -83,60 +85,35 @@ function useTour(ready: boolean, tab: TabId, goTo: (id: TabId) => void) {
 
   useEffect(() => {
     if (!ready) return;
-    let seen = false;
+    let seen: string | null;
     try {
-      seen = localStorage.getItem(TOUR_SEEN_KEY) === "1";
+      seen = localStorage.getItem(TOUR_SEEN_KEY);
     } catch {
-      seen = true; // sem armazenamento, o tour abriria em toda visita
+      seen = TOUR_VERSION; // sem armazenamento, o tour abriria em toda visita
     }
-    if (!seen) start();
+    if (seen !== TOUR_VERSION) start(seen ? NEWS_TOUR : PANEL_TOUR);
     // Só na carga do painel.
   }, [ready]);
 
-  return { open, start, close };
+  return { steps, labStep, start, show, close };
 }
 
-interface Boot {
-  config: PanelConfig;
-  knowledgeBases: KnowledgeBase[];
-  items: BudgetItem[];
-}
-
-/** Raiz do painel: carrega configuração, KBs, dataset e gabarito, e alterna as abas. */
+/** Raiz do painel: carrega a configuração, os tipos de caso e os agentes, e alterna as abas. */
 export function App() {
   const [tab, setTab] = useState<TabId>(tabFromHash);
-  const [boot, setBoot] = useState<Boot | null>(null);
+  const [focus, setFocus] = useState<Focus>({});
+  const [boot, setBoot] = useState<{ config: PanelConfig; kinds: LabKind[] } | null>(null);
   const [bootError, setBootError] = useState<string | null>(null);
-  const [golden, setGolden] = useState<Record<string, GoldenLabel>>({});
-  const [params, setParams] = useState<RunParams | null>(null);
-  const [playgroundItem, setPlaygroundItem] = useState<(BudgetItem & { autorun?: boolean }) | null>(null);
+  const [agents, setAgents] = useState<Agent[]>([]);
   const [theme, setTheme] = useTheme();
 
-  const reloadGolden = useCallback(async () => {
-    const { labels } = await api.golden();
-    setGolden(Object.fromEntries(labels.map((l) => [l.item_id, l])));
-  }, []);
-
-  const reloadKnowledgeBases = useCallback(async () => {
-    const knowledgeBases = await api.knowledgeBases();
-    setBoot((current) => (current ? { ...current, knowledgeBases } : current));
-  }, []);
+  const reloadAgents = useCallback(async () => setAgents(await api.agents.all()), []);
 
   useEffect(() => {
-    Promise.all([api.config(), api.knowledgeBases(), api.dataset().catch(() => ({ path: "", items: [] })), reloadGolden()])
-      .then(([config, knowledgeBases, dataset]) => {
-        setBoot({ config, knowledgeBases, items: dataset.items });
-        setParams(defaultParams(config));
-        const { itemId } = parseHash();
-        const linked = itemId ? dataset.items.find((i) => i.item_id === itemId) : undefined;
-        if (linked) {
-          // Link direto (#/playground?id=…): só preenche; abrir o painel não chama o modelo.
-          setPlaygroundItem({ ...linked, autorun: false });
-          setTab("playground");
-        }
-      })
+    Promise.all([api.config(), api.lab.kinds(), reloadAgents()])
+      .then(([config, kinds]) => setBoot({ config, kinds }))
       .catch((e) => setBootError(e instanceof Error ? e.message : String(e)));
-  }, [reloadGolden]);
+  }, [reloadAgents]);
 
   useEffect(() => {
     const onHash = () => setTab(tabFromHash());
@@ -144,63 +121,49 @@ export function App() {
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
-  const [focusRunId, setFocusRunId] = useState<string | null>(null);
-
-  const goTo = useCallback((id: TabId) => {
+  const goTo = useCallback((id: TabId, next: Focus = {}) => {
+    setFocus(next);
     window.location.hash = `/${id}`;
     setTab(id);
+    window.scrollTo({ top: 0 });
   }, []);
 
-  const tour = useTour(boot !== null && params !== null, tab, goTo);
+  const tour = useTour(boot !== null, tab, goTo);
 
-  const value = useMemo<PanelState | null>(() => {
-    if (!boot || !params) return null;
-    const catalogNames = {} as Record<CandidateType, string[]>;
-    for (const kb of boot.knowledgeBases) {
-      const type = boot.config.agents.find((a) => a.name === kb.agent)?.candidate_type;
-      if (type) catalogNames[type] = kb.items.map((i) => i.technical_name);
-    }
-    return {
-      ...boot,
-      catalogNames,
-      golden,
-      reloadGolden,
-      reloadKnowledgeBases,
-      params,
-      setParams,
-      playgroundItem,
-      openInPlayground: (item) => {
-        setPlaygroundItem({ ...item, autorun: true });
-        goTo("playground");
-      },
-      goTo,
-      focusRunId,
-      openRunInOverview: (runId) => {
-        setFocusRunId(runId);
-        goTo("overview");
-      },
-      clearFocusRun: () => setFocusRunId(null),
-    };
-  }, [boot, params, golden, reloadGolden, reloadKnowledgeBases, playgroundItem, goTo, focusRunId]);
+  const value = useMemo<PanelState | null>(
+    () => boot && { ...boot, agents, reloadAgents, goTo, focus, tourLabStep: tour.labStep },
+    [boot, agents, reloadAgents, goTo, focus, tour.labStep],
+  );
 
   return (
     <>
-      <header className="app-header">
+      <header className="app-header" inert={tour.steps !== null}>
         <div className="header-inner">
           <div className="brand">
-            <img className="brand-logo" src={itauLogo} alt="Itaú" width={36} height={36} />
+            <svg className="brand-logo" viewBox="0 0 36 36" width={36} height={36} aria-hidden>
+              <rect width="36" height="36" fill="var(--accent)" />
+              <circle cx="18" cy="18" r="10" fill="none" stroke="#fff" strokeWidth="2.5" />
+              <path d="M13.5 18.5l3.2 3.2 6-6.8" fill="none" stroke="#fff" strokeWidth="2.5" />
+            </svg>
             <span className="brand-divider" aria-hidden />
             <div>
               <h1>Golden Dataset</h1>
-              <small>
-                Verificador Inteligente · Match Contextual{boot && <> · v{boot.config.pipeline.version}</>}
-              </small>
+              <small>Construa a base, teste o agente, veja as métricas{boot && <> · v{boot.config.version}</>}</small>
             </div>
           </div>
-          <div className="header-meta">
+          <div className="header-meta" data-tour="help">
             {boot && (
               <>
-                <button className="btn btn-sm" data-tour="help" onClick={tour.start} title="Tour guiado pelo painel">
+                <a
+                  className="btn btn-sm"
+                  href="/golden-lab"
+                  target="_blank"
+                  rel="noreferrer"
+                  title="Material oficial do Golden Lab: fundamentos, construção, laboratórios e glossário"
+                >
+                  📘 Material oficial
+                </a>
+                <button className="btn btn-sm" onClick={() => tour.start(PANEL_TOUR)} title="Tour guiado pelo painel">
                   🧭 Tour
                 </button>
               </>
@@ -231,35 +194,28 @@ export function App() {
         </div>
       </header>
 
-      <main>
+      <main inert={tour.steps !== null}>
         {bootError && (
           <Notice kind="error">
-            Não foi possível falar com a API: {bootError}. Ela está rodando? <code>python -m verificador.api</code>
-          </Notice>
-        )}
-        {!bootError && !value && <Loading what="painel" />}
-        {value && !Array.isArray(value.config.llm.providers) && (
-          <Notice kind="error">
             <span>
-              <b>O servidor do painel está desatualizado.</b> Esta tela é de uma versão mais nova do que o servidor em
-              execução, e algumas funções (como a escolha de provedor e modelo) não vão funcionar. Pare o processo
+              Não foi possível carregar o painel: {bootError}. Confira se o servidor está rodando e atualizado: pare o processo
               (Ctrl+C) e rode <code>python main.py</code> de novo.
             </span>
           </Notice>
         )}
+        {!bootError && !value && <Loading what="painel" />}
         {value && (
           <PanelContext.Provider value={value}>
             <ErrorBoundary resetKey={tab}>
-              {tab === "overview" && <Overview />}
-              {tab === "playground" && <Playground />}
-              {tab === "batch" && <Batch />}
-              {tab === "golden" && <Golden />}
-              {tab === "kb" && <KnowledgeBases />}
+              {tab === "home" && <Home />}
+              {tab === "lab" && <GoldenLab />}
+              {tab === "agents" && <Agents />}
+              {tab === "tests" && <Tests />}
             </ErrorBoundary>
           </PanelContext.Provider>
         )}
       </main>
-      {value && tour.open && <Tour steps={PANEL_TOUR} onNavigate={goTo} onClose={tour.close} />}
+      {value && tour.steps && <Tour steps={tour.steps} onNavigate={tour.show} onClose={tour.close} />}
     </>
   );
 }

@@ -1,0 +1,16 @@
+﻿id;text;group;split
+MSG-001;O carregador esquentou e soltou fumaça.;Risco com produto;holdout
+MSG-002;Fui cobrado duas vezes na mesma compra.;Cobrança em dobro;holdout
+MSG-003;Vocês abrem no feriado?;Horário;holdout
+MSG-004;O sistema da loja parou e não consigo vender nada.;Serviço parado;holdout
+MSG-005;Preciso da segunda via do boleto.;Boleto;holdout
+MSG-006;Qual a diferença entre os dois modelos?;Comparação de produtos;holdout
+MSG-007;Paguei a fatura, mas cortaram meu acesso e a clínica está sem sistema.;Serviço parado;holdout
+MSG-008;Quanto tempo leva para o estorno aparecer?;Estorno;holdout
+MSG-009;Vocês têm extintor à venda?;Catálogo;holdout
+MSG-010;A tomada do aparelho deu choque.;Choque elétrico;memory
+MSG-011;A nota fiscal veio com o valor errado.;Nota fiscal;memory
+MSG-012;Vocês entregam no interior?;Entrega;memory
+MSG-013;O pagamento por Pix não foi reconhecido.;Pix;dev
+MSG-014;Como faço para trocar a cor do pedido?;Alteração de pedido;dev
+MSG-015;Aconteceu de novo.;Mensagens vagas;holdout

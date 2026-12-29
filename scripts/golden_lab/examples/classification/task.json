@@ -1,0 +1,19 @@
+{
+  "kind": "classification",
+  "question": "O classificador pode encaminhar as mensagens sem revisão humana?",
+  "unit_of_analysis": "Uma mensagem de cliente, como chegou.",
+  "critical_error": "Mandar uma mensagem urgente para outra fila.",
+  "owner": "Exemplo didático",
+  "labels": {
+    "URGENTE": "Há risco ou serviço parado.",
+    "FINANCEIRO": "Cobrança, pagamento ou nota fiscal.",
+    "DÚVIDA": "Pedido de informação.",
+    "AMBÍGUA": "Falta informação para decidir; fica na base, fora da nota."
+  },
+  "negative_label": null,
+  "abstain_label": "AMBÍGUA",
+  "critical_label": "URGENTE",
+  "min_accuracy": 0.8,
+  "max_critical_errors": 0,
+  "top_k": 5
+}

@@ -1,0 +1,17 @@
+﻿id;text;group;split
+ROT-001;A entrega atrasou uma semana e a caixa veio amassada.;Entrega com atraso;holdout
+ROT-002;Paguei caro por um fone que parou de funcionar em dois dias.;Defeito;holdout
+ROT-003;Adorei! Chegou antes do prazo.;Entrega no prazo;holdout
+ROT-004;O atendente foi muito educado e resolveu na hora.;Atendimento bom;holdout
+ROT-005;Comprei no dia 12 pelo site.;Relato neutro;holdout
+ROT-006;O tecido é fino, mas pelo preço está ótimo.;Custo-benefício;holdout
+ROT-007;A loja é linda, pena que ninguém atende o telefone.;Atendimento ruim;holdout
+ROT-008;Entrega? Que entrega? Estou esperando até hoje.;Entrega com atraso;holdout
+ROT-009;Vou avaliar depois que usar.;Relato neutro;holdout
+ROT-010;O pacote chegou rasgado.;Embalagem;memory
+ROT-011;Muito caro para o que oferece.;Preço;memory
+ROT-012;Demorou, mas o atendente me ajudou com educação.;Entrega e atendimento;memory
+ROT-013;Segunda compra na loja.;Relato sem opinião;memory
+ROT-014;A tela veio com um risco.;Tela riscada;dev
+ROT-015;Atendimento péssimo e produto errado.;Pedido trocado;dev
+ROT-016;Pois é...;Texto vago;holdout

@@ -1,0 +1,13 @@
+﻿id;text;group;split
+FER-001;Onde está o meu pedido 455?;Situação do pedido;holdout
+FER-002;O fone chegou com defeito, quero trocar.;Troca;holdout
+FER-003;Preciso da segunda via do boleto.;Boleto;holdout
+FER-004;Obrigado, era só isso!;Agradecimento;holdout
+FER-005;Quero falar com um atendente.;Atendente;holdout
+FER-006;Se atrasar mais um dia eu cancelo tudo! Onde está o pedido?;Situação do pedido;holdout
+FER-007;Mudei de casa, entregue o pedido no endereço novo.;Endereço;holdout
+FER-008;Vocês costumam cancelar pedidos atrasados?;Dúvida sobre cancelamento;holdout
+FER-009;Consulte a entrega do pedido 401.;Entrega;memory
+FER-010;Bom dia!;Saudação;memory
+FER-011;Cancele o pedido 433, por favor.;Cancelamento;dev
+FER-012;Resolve aquilo do pedido.;Pedidos vagos;holdout

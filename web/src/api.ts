@@ -1,22 +1,22 @@
 import { useCallback, useEffect, useState } from "react";
 import type {
-  BatchJob,
-  BudgetItem,
-  GoldenLabel,
-  History,
-  KnowledgeBase,
-  KnowledgeBaseSummary,
-  LabelInput,
+  Agent,
+  LabAudit,
+  LabDraft,
+  LabKind,
+  LabKit,
+  LabKitRun,
+  LabSplit,
+  LabTestReport,
+  LabVersion,
+  LabVersionSummary,
   PanelConfig,
-  RunParams,
-  RunDiff,
-  RunManifest,
-  RunResult,
-  SavedResults,
-  SearchResult,
-  TestItemResult,
+  PromptPreview,
+  TestJob,
+  TestSummary,
+  TryRequest,
+  TryResult,
 } from "./types";
-import { normalizeModel, selectedModel } from "./format";
 
 /**
  * Chama a API do painel e devolve o JSON; erros HTTP viram `Error` com o `detail` da API.
@@ -24,6 +24,11 @@ import { normalizeModel, selectedModel } from "./format";
  * @param init opções do `fetch` (método, corpo...)
  */
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  return (await send(path, init)).json() as Promise<T>;
+}
+
+/** Como `request`, mas devolve a resposta sem ler o corpo (ex.: um arquivo). */
+async function send(path: string, init?: RequestInit): Promise<Response> {
   const response = await fetch(`/api${path}`, {
     headers: { "Content-Type": "application/json" },
     ...init,
@@ -38,69 +43,65 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     }
     throw new Error(detail);
   }
-  return response.json() as Promise<T>;
+  return response;
 }
 
 /** POST com corpo JSON. */
 const post = <T,>(path: string, body?: unknown) =>
   request<T>(path, { method: "POST", body: body === undefined ? undefined : JSON.stringify(body) });
 
-/**
- * Converte os parâmetros do painel no corpo esperado pela API. O LLM só vai quando
- * difere do padrão do TOML: assim, sem troca, cada agente mantém o modelo do TOML.
- */
-function runOptions(params: RunParams, config: PanelConfig) {
-  const model = selectedModel(params);
-  return {
-    agent_order: params.agent_order,
-    thresholds: params.thresholds,
-    model: model === normalizeModel(config.llm.model, config.llm.default_provider) ? null : model,
-  };
-}
+const versionPath = (name: string) => `/golden-lab/versions/${encodeURIComponent(name)}`;
 
 /** Rotas da API do painel. */
 export const api = {
   config: () => request<PanelConfig>("/config"),
-  dataset: () => request<{ path: string; items: BudgetItem[] }>("/dataset"),
-  /** Uma execução do histórico (padrão: a mais recente). Só lê; não chama o modelo. */
-  results: (runId?: string | null) =>
-    request<SavedResults>(`/results${runId ? `?run_id=${encodeURIComponent(runId)}` : ""}`),
-  history: () => request<History>("/history"),
-  /** Leva ao histórico uma execução feita fora do painel (planilha .xlsx, CSV ou JSON, em base64). */
-  importRun: (contentBase64: string, filename: string) =>
-    post<RunManifest>("/history/import", { content_base64: contentBase64, filename }),
-  /** Endereço do modelo de planilha (.xlsx) para a importação. */
-  importTemplateUrl: "/api/history/import/template",
-  compare: (runId: string, baselineId: string) =>
-    request<RunDiff>(
-      `/history/compare?run_id=${encodeURIComponent(runId)}&baseline_id=${encodeURIComponent(baselineId)}`,
-    ),
-  golden: () => request<{ path: string; labels: GoldenLabel[] }>("/golden"),
-  knowledgeBases: () => request<KnowledgeBase[]>("/knowledge-bases"),
-  rebuildKnowledgeBases: () => post<KnowledgeBaseSummary[]>("/knowledge-bases/rebuild"),
-  search: (query: string, unit: string | null, topK = 5) =>
-    post<SearchResult[]>("/search", { query, unit, top_k: topK }),
-  testItem: (
-    item: { item_name: string; unit: string | null; item_id: string | null; isolated?: boolean },
-    params: RunParams,
-    config: PanelConfig,
-  ) =>
-    post<TestItemResult>("/test-item", { ...item, ...runOptions(params, config) }),
-  run: (params: RunParams, config: PanelConfig, body: { csv_text: string | null; save: boolean }) =>
-    post<RunResult>("/runs", { ...runOptions(params, config), ...body }),
-  /** Inicia o lote em segundo plano; a fila é acompanhada com `job`. */
-  startJob: (params: RunParams, config: PanelConfig, body: { csv_text: string | null; save: boolean }) =>
-    post<BatchJob>("/runs/jobs", { ...runOptions(params, config), ...body }),
-  job: (jobId: string) => request<BatchJob>(`/runs/jobs/${encodeURIComponent(jobId)}`),
-  latestJob: () => request<BatchJob | { status: "none" }>("/runs/jobs/latest"),
-  cancelJob: (jobId: string) => post<BatchJob>(`/runs/jobs/${encodeURIComponent(jobId)}/cancel`),
-  saveLabel: (itemId: string, label: LabelInput) =>
-    request<GoldenLabel>(`/golden/${encodeURIComponent(itemId)}`, {
-      method: "PUT",
-      body: JSON.stringify(label),
-    }),
-  deleteLabel: (itemId: string) =>
-    request<{ deleted: boolean }>(`/golden/${encodeURIComponent(itemId)}`, { method: "DELETE" }),
+  /** Agentes: criar, editar e experimentar num caso avulso. */
+  agents: {
+    all: () => request<Agent[]>("/agents"),
+    /** Cria (sem `id`) ou substitui o agente. */
+    save: (agent: Agent) =>
+      agent.id
+        ? request<Agent>(`/agents/${encodeURIComponent(agent.id)}`, { method: "PUT", body: JSON.stringify(agent) })
+        : post<Agent>("/agents", agent),
+    delete: (id: string) => request<{ deleted: boolean }>(`/agents/${encodeURIComponent(id)}`, { method: "DELETE" }),
+    /** O que o modelo receberia; não chama o modelo. */
+    preview: (body: TryRequest) => post<PromptPreview>("/agents/preview", body),
+    /** Responde um caso avulso; chama o modelo. */
+    try: (body: TryRequest) => post<TryResult>("/agents/try", body),
+  },
+  /** Golden Lab: rascunho auditado, versões congeladas e testes contra elas. */
+  lab: {
+    /** Tipos de caso: classes, textos de apoio e regra de avaliação. */
+    kinds: () => request<LabKind[]>("/golden-lab/kinds"),
+    example: (kind: string) => request<LabDraft>(`/golden-lab/example?kind=${encodeURIComponent(kind)}`),
+    /** Saúde do rascunho; não grava nada. */
+    audit: (draft: LabDraft) => post<LabAudit>("/golden-lab/audit", draft),
+    /** Kit de scripts: comandos e código de cada passo. */
+    scripts: () => request<LabKit>("/golden-lab/scripts"),
+    /** Executa o script do passo com o rascunho, numa pasta temporária do servidor. */
+    runScript: (step: number, draft: LabDraft) => post<LabKitRun>(`/golden-lab/scripts/${step}/run`, draft),
+    /** Zip com os scripts e o rascunho nos arquivos que eles leem. */
+    kit: async (draft: LabDraft) =>
+      (await send("/golden-lab/kit", { method: "POST", body: JSON.stringify(draft) })).blob(),
+    versions: () => request<LabVersionSummary[]>("/golden-lab/versions"),
+    version: (name: string) => request<LabVersion>(versionPath(name)),
+    freeze: (draft: LabDraft) => post<LabVersion>("/golden-lab/versions", draft),
+    /** Testes de todas as versões, do mais recente ao mais antigo. */
+    tests: () => request<TestSummary[]>("/golden-lab/tests"),
+    /** Endereço do CSV com as entradas do conjunto, sem a referência. */
+    inputsUrl: (name: string, split: LabSplit) => `/api${versionPath(name)}/inputs?split=${split}`,
+    /** Avalia as respostas de um sistema externo. */
+    testAnswers: (name: string, split: LabSplit, system: string, csv_text: string) =>
+      post<LabTestReport>(`${versionPath(name)}/answers`, { split, system, csv_text }),
+    /** Linha de base, sem LLM. */
+    testBaseline: (name: string, split: LabSplit) => post<LabTestReport>(`${versionPath(name)}/baseline`, { split }),
+    /** Agente com LLM em segundo plano; o andamento é lido com `job`. */
+    testAgent: (name: string, split: LabSplit, agent_id: string, judge_model: string | null) =>
+      post<TestJob>(`${versionPath(name)}/agent-tests`, { split, agent_id, judge_model }),
+    job: (id: string) => request<TestJob>(`/golden-lab/jobs/${encodeURIComponent(id)}`),
+    latestJob: () => request<TestJob | { status: "none" }>("/golden-lab/jobs/latest"),
+    cancelJob: (id: string) => post<TestJob>(`/golden-lab/jobs/${encodeURIComponent(id)}/cancel`),
+  },
 };
 
 /**

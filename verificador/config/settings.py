@@ -86,9 +86,26 @@ class PathSettings(_FrozenModel):
         description="KBs enriquecidas publicadas pelo Knowledge Builder, uma por agente",
     )
     golden_csv: Path = Field(default=Path("data/golden/golden_labels.csv"), validate_default=True)
+    golden_lab_dir: Path = Field(
+        default=Path("data/golden/lab"),
+        validate_default=True,
+        description="versões congeladas do Golden Lab e os testes de cada uma",
+    )
+    agents_dir: Path = Field(
+        default=Path("data/agents"),
+        validate_default=True,
+        description="agentes criados no painel, um JSON por agente",
+    )
 
     @field_validator(
-        "input_csv", "output_dir", "sources_dir", "knowledge_base_dir", "golden_csv", mode="after"
+        "input_csv",
+        "output_dir",
+        "sources_dir",
+        "knowledge_base_dir",
+        "golden_csv",
+        "golden_lab_dir",
+        "agents_dir",
+        mode="after",
     )
     @classmethod
     def _resolve_relative_to_project(cls, value: Path) -> Path:
@@ -155,17 +172,23 @@ class AgentSettings(_FrozenModel):
         default=None,
         description='"provedor:modelo" deste agente (ex.: "stackspot:<id>"); None usa llm.model',
     )
-    display_name: str = Field(min_length=1)
-    threshold: float = Field(ge=0.0, le=1.0)
-    catalog: str = Field(
-        min_length=1, description="nome do catálogo exibido nos prompts e no painel"
+    display_name: str = Field(min_length=1, description="nome nos prompts e nos logs")
+    panel_name: str | None = Field(
+        default=None, min_length=1, description="nome no painel web; None usa display_name"
     )
+    threshold: float = Field(ge=0.0, le=1.0)
+    catalog: str = Field(min_length=1, description="nome do catálogo exibido nos prompts")
     source: str = Field(
         min_length=1, description="CSV da base de itens de origem em paths.sources_dir"
     )
     knowledge_base: str = Field(
         min_length=1, description="JSON da KB gerada em paths.knowledge_base_dir"
     )
+
+    @property
+    def label(self) -> str:
+        """Nome do catálogo no painel."""
+        return self.panel_name or self.display_name
 
 
 class KnowledgeBuilderSettings(_FrozenModel):

@@ -1,0 +1,13 @@
+﻿id;text;context;suite;group;proposal
+NF-001;"Numero: 1024; Emissao: 2026-03-02; Total: R$ 350,00; Desconto: R$ 10,00";Nota;core;Papelaria;
+NF-002;"Numero: 1077; Emissao: 2026-03-09; Total: R$ 1.250,00";Nota;core;Informática;
+NF-003;"Numero: 88; Emissao: 2026-04-01; Total: R$ 90,50; Desconto: R$ 4,50";Recibo;core;Transporte;
+NF-004;Convite para a festa da equipe no sábado, às 15h.;E-mail;core;Convites;
+NF-005;"Numero: 2210; Emissao: 2026-04-15; Total: R$ 78,00";Nota;core;Limpeza;
+NF-006;Nota nº 3301, emitida em 5 de maio de 2026. Subtotal de R$ 500,00, menos R$ 50,00 de desconto. Total a pagar: R$ 450,00.;Nota;challenge;Móveis;
+NF-007;"Numero: 4100; Emissao: 2026-05-20; Total: R$ 199,90; Observação: consulte o desconto para pagamento à vista";Nota;challenge;Móveis;
+NF-008;Orçamento sem compromisso. Total: a combinar.;Orçamento;challenge;Orçamentos;
+NF-009;"Numero: 512; Emissao: 2026-02-11; Total: R$ 60,00; Desconto: R$ 6,00";Nota;core;Livraria;
+NF-010;Ata da reunião de condomínio.;E-mail;core;Atas;
+NF-011;"Numero: 640; Emissao: 2026-02-18; Total: R$ 2.300,00";Nota;core;Equipamentos;
+NF-012;"Num?ro: 7#3; T@tal: R$ ##,##";Nota;challenge;Digitalizações ruins;

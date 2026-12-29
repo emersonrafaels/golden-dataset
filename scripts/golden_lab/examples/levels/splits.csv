@@ -1,0 +1,17 @@
+﻿id;text;group;split
+NIV-001;A cor do botão está diferente da nova identidade visual.;Aparência;holdout
+NIV-002;O relatório demora cinco minutos para abrir.;Lentidão;holdout
+NIV-003;Não consigo emitir nota fiscal e tenho clientes esperando.;Nota fiscal;holdout
+NIV-004;O sistema caiu em todas as lojas.;Queda geral;holdout
+NIV-005;Falta um acento no título da página de ajuda.;Erro de texto;holdout
+NIV-006;Minha senha não funciona e não consigo trabalhar.;Acesso;holdout
+NIV-007;URGENTE!!! A impressora do 2º andar parou, estamos usando a do 3º.;Impressora;holdout
+NIV-008;Quando sobrar um tempinho, vejam: o alarme de incêndio não dispara.;Alarme;holdout
+NIV-009;O filtro por data não funciona, então procuro à mão.;Filtro;holdout
+NIV-010;O logotipo aparece um pouco desfocado.;Logotipo;memory
+NIV-011;A busca demora, mas funciona.;Busca lenta;memory
+NIV-012;O caixa não registra vendas no cartão e perdemos clientes.;Caixa;memory
+NIV-013;O servidor parou e nenhuma loja consegue vender.;Servidor;memory
+NIV-014;O rodapé está desalinhado.;Rodapé;dev
+NIV-015;O estoque aparece errado e vendemos o que não temos.;Estoque;dev
+NIV-016;Deu aquele problema de novo.;Chamado vago;holdout

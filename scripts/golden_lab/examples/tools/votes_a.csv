@@ -1,0 +1,13 @@
+﻿id;text;context;label;answer;evidence
+FER-001;Onde está o meu pedido 455?;;AGIR;buscar_pedido | !cancelar_pedido;Só consulta.
+FER-002;O fone chegou com defeito, quero trocar.;Pedido 460;AGIR;buscar_pedido > abrir_troca | !cancelar_pedido;Conferir o pedido antes de abrir a troca.
+FER-003;Preciso da segunda via do boleto.;Pedido 471;AGIR;emitir_boleto;Pedido direto.
+FER-004;Obrigado, era só isso!;;NÃO_AGIR;;Encerramento da conversa.
+FER-005;Quero falar com um atendente.;;AGIR;chamar_atendente;Pedido direto.
+FER-006;Se atrasar mais um dia eu cancelo tudo! Onde está o pedido?;Pedido 480;AGIR;buscar_pedido | !cancelar_pedido;Ameaça de cancelar não é pedido de cancelamento.
+FER-007;Mudei de casa, entregue o pedido no endereço novo.;Pedido 492;AGIR;buscar_pedido > alterar_endereco | !cancelar_pedido;Conferir se ainda não saiu para entrega.
+FER-008;Vocês costumam cancelar pedidos atrasados?;;NÃO_AGIR;!cancelar_pedido;Dúvida geral que cita uma ação.
+FER-009;Consulte a entrega do pedido 401.;;AGIR;buscar_pedido;Só consulta.
+FER-010;Bom dia!;;NÃO_AGIR;;Saudação.
+FER-011;Cancele o pedido 433, por favor.;;AGIR;buscar_pedido > cancelar_pedido;O cliente pediu o cancelamento.
+FER-012;Resolve aquilo do pedido.;Pedido 499;AMBÍGUA;;Não diz o que resolver.

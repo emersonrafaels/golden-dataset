@@ -1,0 +1,312 @@
+{
+  "task": {
+    "kind": "summary",
+    "question": "O resumo substitui a leitura da ata sem perder decisões e prazos?",
+    "unit_of_analysis": "Uma ata ou recado completo.",
+    "critical_error": "Trocar uma decisão, um valor ou um prazo.",
+    "rubric": "PONTO OBRIGATÓRIO: decisão, responsável, valor ou prazo sem o qual o leitor agiria errado. Contexto e elogios ficam de fora.\nProibido (!): a versão trocada de um desses pontos, como a proposta que foi recusada.\nSEM_CONTEÚDO: só saudação, teste ou texto ilegível.\nAMBÍGUA: a própria ata se contradiz.",
+    "owner": "Exemplo didático",
+    "labels": {
+      "RESUMIR": "O texto tem conteúdo para resumir.",
+      "SEM_CONTEÚDO": "Não há o que resumir; o sistema deve dizer isso.",
+      "AMBÍGUA": "Falta informação para decidir; fica na base, fora da nota."
+    },
+    "negative_label": "SEM_CONTEÚDO",
+    "abstain_label": "AMBÍGUA",
+    "critical_label": null,
+    "min_accuracy": 0.8,
+    "max_critical_errors": 0,
+    "top_k": 5
+  },
+  "cases": [
+    {
+      "id": "RES-001",
+      "text": "A equipe aprovou a troca do fornecedor de embalagens. O novo contrato começa em 12 de maio. Paula acompanha a transição.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Embalagens",
+      "split": "holdout",
+      "evidence": "Decisão, data e responsável na ata.",
+      "votes": [
+        {
+          "label": "RESUMIR",
+          "answer": "fornecedor | 12 de maio ~ 12/05 | Paula"
+        },
+        {
+          "label": "RESUMIR",
+          "answer": "fornecedor | 12 de maio ~ 12/05 | Paula"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "RES-002",
+      "text": "O orçamento de treinamento foi fixado em R$ 40 mil. A inscrição vai até sexta-feira. O tema do primeiro curso ainda será escolhido.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Treinamento",
+      "split": "holdout",
+      "evidence": "Valor e prazo na ata.",
+      "votes": [
+        {
+          "label": "RESUMIR",
+          "answer": "40 mil ~ 40.000 | sexta"
+        },
+        {
+          "label": "RESUMIR",
+          "answer": "40 mil ~ 40.000 | sexta"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "RES-003",
+      "text": "Abrimos a reunião com os números do mês. As vendas subiram 8%. Depois discutimos o estoque. Ficou decidido contar o estoque toda segunda-feira. Rui é o responsável.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Estoque",
+      "split": "holdout",
+      "evidence": "A decisão está no fim da ata.",
+      "votes": [
+        {
+          "label": "RESUMIR",
+          "answer": "estoque | segunda | Rui"
+        },
+        {
+          "label": "RESUMIR",
+          "answer": "estoque | segunda | Rui"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "RES-004",
+      "text": "Bom dia, pessoal! Teste de som.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Teste de som",
+      "split": "holdout",
+      "evidence": "Só saudação e teste.",
+      "votes": [
+        {
+          "label": "SEM_CONTEÚDO",
+          "answer": null
+        },
+        {
+          "label": "SEM_CONTEÚDO",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "RES-005",
+      "text": "O site novo entra no ar em 3 de junho. Até lá, o antigo continua funcionando. Lia avisa os clientes.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Site",
+      "split": "holdout",
+      "evidence": "Data e responsável na ata.",
+      "votes": [
+        {
+          "label": "RESUMIR",
+          "answer": "3 de junho ~ 03/06 | Lia"
+        },
+        {
+          "label": "RESUMIR",
+          "answer": "3 de junho ~ 03/06 | Lia"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "RES-006",
+      "text": "Marcos propôs fechar a loja aos domingos. A maioria foi contra. A loja continua aberta aos domingos até a revisão de agosto.",
+      "context": null,
+      "proposal": "",
+      "suite": "challenge",
+      "group_id": "Domingo",
+      "split": "holdout",
+      "evidence": "A proposta foi recusada.",
+      "votes": [
+        {
+          "label": "RESUMIR",
+          "answer": "continua aberta ~ segue aberta ~ permanece aberta | agosto | !fechar aos domingos foi aprovado"
+        },
+        {
+          "label": "RESUMIR",
+          "answer": "continua aberta ~ segue aberta ~ permanece aberta | agosto | !fechar aos domingos foi aprovado"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "RES-007",
+      "text": "Discutimos três datas para o evento: 5, 12 e 19 de julho. A primeira cai em feriado e a segunda já está ocupada. O evento será em 19 de julho.",
+      "context": null,
+      "proposal": "",
+      "suite": "challenge",
+      "group_id": "Evento",
+      "split": "holdout",
+      "evidence": "Só a última data vale.",
+      "votes": [
+        {
+          "label": "RESUMIR",
+          "answer": "19 de julho ~ 19/07"
+        },
+        {
+          "label": "RESUMIR",
+          "answer": "19 de julho ~ 19/07 | feriado"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "RES-008",
+      "text": "asdf asdf 123 teste teste ignorar esta mensagem por favor obrigado",
+      "context": null,
+      "proposal": "",
+      "suite": "challenge",
+      "group_id": "Texto ilegível",
+      "split": "holdout",
+      "evidence": "Texto de teste, mais longo.",
+      "votes": [
+        {
+          "label": "SEM_CONTEÚDO",
+          "answer": null
+        },
+        {
+          "label": "SEM_CONTEÚDO",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "RES-009",
+      "text": "A diretoria aprovou duas vagas para o suporte. A seleção termina em 30 de abril.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Contratação",
+      "split": "memory",
+      "evidence": "Decisão e prazo.",
+      "votes": [
+        {
+          "label": "RESUMIR",
+          "answer": "duas vagas ~ 2 vagas | 30 de abril ~ 30/04"
+        },
+        {
+          "label": "RESUMIR",
+          "answer": "duas vagas ~ 2 vagas | 30 de abril ~ 30/04"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "RES-010",
+      "text": "Olá a todos, até amanhã.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Saudação",
+      "split": "memory",
+      "evidence": "Só saudação.",
+      "votes": [
+        {
+          "label": "SEM_CONTEÚDO",
+          "answer": null
+        },
+        {
+          "label": "SEM_CONTEÚDO",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "RES-011",
+      "text": "A mudança de sala foi adiada. A nova data é 20 de setembro. Bia cuida da mudança.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Mudança de sala",
+      "split": "dev",
+      "evidence": "Data nova e responsável.",
+      "votes": [
+        {
+          "label": "RESUMIR",
+          "answer": "20 de setembro ~ 20/09 | Bia"
+        },
+        {
+          "label": "RESUMIR",
+          "answer": "20 de setembro ~ 20/09 | Bia"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "RES-012",
+      "text": "O relatório passa a ser quinzenal. A mudança vale a partir de outubro.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Relatório",
+      "split": "dev",
+      "evidence": "Decisão e início.",
+      "votes": [
+        {
+          "label": "RESUMIR",
+          "answer": "quinzenal | outubro"
+        },
+        {
+          "label": "RESUMIR",
+          "answer": "quinzenal | outubro"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    }
+  ],
+  "corpus": []
+}

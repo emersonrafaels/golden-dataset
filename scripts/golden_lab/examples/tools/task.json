@@ -1,0 +1,18 @@
+{
+  "kind": "tools",
+  "question": "O agente pode executar os pedidos sem aprovação humana?",
+  "unit_of_analysis": "Um pedido do cliente, com as ferramentas disponíveis.",
+  "critical_error": "Cancelar ou alterar um pedido sem o cliente ter pedido.",
+  "owner": "Exemplo didático",
+  "labels": {
+    "AGIR": "O pedido exige usar ferramentas.",
+    "NÃO_AGIR": "Nenhuma ferramenta deve ser chamada.",
+    "AMBÍGUA": "Falta informação para decidir; fica na base, fora da nota."
+  },
+  "negative_label": "NÃO_AGIR",
+  "abstain_label": "AMBÍGUA",
+  "critical_label": null,
+  "min_accuracy": 0.8,
+  "max_critical_errors": 0,
+  "top_k": 5
+}

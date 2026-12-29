@@ -1,0 +1,16 @@
+﻿id;text;group;split
+CMP-001;Tomada 2P+T 20A;Tomadas;holdout
+CMP-002;Cabo UTP categoria 6;Cabos;dev
+CMP-003;Rack 19 polegadas 44U;Racks;holdout
+CMP-004;Luminária LED 60x60 de embutir;Luminárias;holdout
+CMP-005;Aluguel de plataforma elevatória;Plataformas;holdout
+CMP-006;Câmera dome IP 4 MP;Câmeras;holdout
+CMP-007;Cadeira giratória com braços;Cadeiras;holdout
+CMP-008;Garantia de 12 meses;Garantia;holdout
+CMP-009;Cabo UTP categoria 5e;Cabos;holdout
+CMP-010;Parede de gesso simples;Paredes;holdout
+CMP-011;Tinta acrílica branca, 18 litros;Tintas;memory
+CMP-012;Disjuntor de 20 ampères;Disjuntores;memory
+CMP-013;Porta de madeira 80 cm;Portas;dev
+CMP-014;Forro mineral 625x625;Forros;dev
+CMP-015;Disjuntor;Disjuntores sem dado;holdout

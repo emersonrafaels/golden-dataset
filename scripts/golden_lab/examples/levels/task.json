@@ -1,0 +1,20 @@
+{
+  "kind": "levels",
+  "question": "Os níveis de impacto podem ordenar a fila de chamados sem revisão?",
+  "unit_of_analysis": "Um chamado, com um único nível de impacto.",
+  "critical_error": "Errar por dois níveis ou mais.",
+  "owner": "Exemplo didático",
+  "labels": {
+    "BAIXO": "Incômodo sem prejuízo; pode esperar.",
+    "MÉDIO": "Atrapalha, mas há como contornar.",
+    "ALTO": "Impede o uso ou causa prejuízo.",
+    "CRÍTICO": "Risco a pessoas ou operação parada.",
+    "AMBÍGUA": "Falta informação para decidir; fica na base, fora da nota."
+  },
+  "negative_label": null,
+  "abstain_label": "AMBÍGUA",
+  "critical_label": null,
+  "min_accuracy": 0.8,
+  "max_critical_errors": 0,
+  "top_k": 5
+}

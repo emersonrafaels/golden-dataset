@@ -1,0 +1,7 @@
+﻿id;text
+buscar_pedido;Consulta a situação e a entrega de um pedido.
+abrir_troca;Abre a troca de um produto com defeito.
+cancelar_pedido;Cancela um pedido em definitivo. Não pode ser desfeito.
+alterar_endereco;Muda o endereço de entrega de um pedido.
+emitir_boleto;Emite a segunda via do boleto.
+chamar_atendente;Passa a conversa para um atendente humano.

@@ -1,0 +1,16 @@
+﻿id;text;context;suite;group;proposal
+CMP-001;Tomada 2P+T 20A;Tomada dois polos mais terra, 20 ampères;core;Tomadas;
+CMP-002;Cabo UTP categoria 6;Cabo UTP cat. 6;core;Cabos;
+CMP-003;Rack 19 polegadas 44U;Rack 19 polegadas 42U;core;Racks;
+CMP-004;Luminária LED 60x60 de embutir;Luminária de embutir LED 60x60;core;Luminárias;
+CMP-005;Aluguel de plataforma elevatória;Compra de plataforma elevatória;core;Plataformas;
+CMP-006;Câmera dome IP 4 MP;Câmera IP dome 4 megapixels;core;Câmeras;
+CMP-007;Cadeira giratória com braços;Cadeira giratória sem braços;challenge;Cadeiras;
+CMP-008;Garantia de 12 meses;Garantia de um ano;challenge;Garantia;
+CMP-009;Cabo UTP categoria 5e;Cabo UTP categoria 6;challenge;Cabos;
+CMP-010;Parede de gesso simples;Parede de gesso dupla;core;Paredes;
+CMP-011;Tinta acrílica branca, 18 litros;Tinta acrílica branca, lata de 18 L;core;Tintas;
+CMP-012;Disjuntor de 20 ampères;Disjuntor de 32 ampères;core;Disjuntores;
+CMP-013;Porta de madeira 80 cm;Porta de madeira com 0,80 m;core;Portas;
+CMP-014;Forro mineral 625x625;Forro mineral 625x1250;core;Forros;
+CMP-015;Disjuntor;Disjuntor de 20 ampères;challenge;Disjuntores sem dado;

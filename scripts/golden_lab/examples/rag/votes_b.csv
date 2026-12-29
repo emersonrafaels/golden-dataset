@@ -1,0 +1,14 @@
+﻿id;text;context;label;answer;evidence
+RAG-001;Qual é o prazo para devolver um produto?;;RESPONDER;7 dias ~ sete dias | !30 dias | @DOC-01;DOC-01: 7 dias corridos.
+RAG-002;Quanto tempo o estorno no Pix demora?;;RESPONDER;5 dias úteis ~ cinco dias úteis | @DOC-04;DOC-04: até 5 dias úteis.
+RAG-003;Qual o valor mínimo para ter frete grátis?;;RESPONDER;200 | @DOC-02;DOC-02: acima de R$ 200.
+RAG-004;Vocês entregam fora do Brasil?;;RECUSAR;;DOC-02 só trata de cidades do país.
+RAG-005;A garantia cobre queda?;;RESPONDER;não são cobertos ~ não cobre ~ não é coberta ~ não está coberta | @DOC-05;DOC-05 exclui danos por queda.
+RAG-006;O produto deu defeito depois de 60 dias. Ainda posso trocar?;;RESPONDER;90 dias ~ noventa dias | !7 dias | @DOC-01;DOC-01: troca por defeito em até 90 dias.
+RAG-007;Qual é o telefone do gerente da loja?;;RECUSAR;;A base não traz telefones.
+RAG-008;Posso retirar meu pedido na loja no domingo?;;RESPONDER;segunda a sábado | @DOC-09;DOC-09: retirada de segunda a sábado.
+RAG-009;Quais são as formas de pagamento?;;RESPONDER;cartão | Pix | boleto | @DOC-03;DOC-03 lista as três.
+RAG-010;Por quanto tempo vale o link para redefinir a senha?;;RESPONDER;30 minutos | @DOC-06;DOC-06: 30 minutos.
+RAG-011;Quando os meus pontos vencem?;;RESPONDER;12 meses | @DOC-10;DOC-10: 12 meses.
+RAG-012;Vocês têm cartão da loja?;;RECUSAR;;A base não fala de cartão próprio.
+RAG-013;Qual é o prazo?;;AMBÍGUA;;Há prazo de entrega, troca, estorno e pontos.

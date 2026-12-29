@@ -1,7 +1,6 @@
 """Sobe o painel web e abre o navegador quando o servidor estiver pronto.
 
-Usado pelo `main.py` ao fim do pipeline: o painel mostra o resultado que acabou de
-ser gravado. Garante o build do frontend (`web/dist`), escolhe uma porta livre se a
+Usado pelo `main.py`. Garante o build do frontend (`web/dist`), escolhe uma porta livre se a
 pedida estiver ocupada e roda o uvicorn em primeiro plano até Ctrl+C.
 """
 
@@ -33,7 +32,7 @@ class PanelLauncher:
         """Guarda a configuração e o endereço desejado.
 
         Args:
-            settings: Configuração usada pelo painel (a mesma da execução do pipeline).
+            settings: Configuração usada pelo painel.
             host: Interface onde o servidor escuta.
             port: Porta preferida; se estiver ocupada, usa a próxima livre.
         """

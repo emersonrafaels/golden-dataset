@@ -117,6 +117,21 @@ def test_import_results_rejects_invalid_files(settings, tmp_path, text, message)
         history.import_results(parse_results_text(text), filename="x.csv")
 
 
+def test_import_accepts_the_catalog_names_shown_in_the_panel(settings, tmp_path) -> None:
+    history, _ = _history(settings, tmp_path)
+    names = {"MATERIAL_BANCO": "Catálogo A", "LPU": "Catálogo C"}
+    template = parse_results_file(results_template_xlsx(names), "modelo.xlsx")
+    assert template["candidate_type"].iloc[0] == "Catálogo A"
+    run = history.import_results(template, filename="modelo.xlsx", catalog_names=names)
+    assert history.load(run)["candidate_type"].iloc[0] == "MATERIAL_BANCO"  # grava o código
+    # O código continua valendo, e o erro cita os nomes do painel.
+    codes = parse_results_text("item_id,status,candidate_type\nX-1,FOUND,lpu\n")
+    assert history.import_results(codes, filename="x.csv", catalog_names=names)
+    wrong = parse_results_text("item_id,status,candidate_type\nX-1,FOUND,outro\n")
+    with pytest.raises(ResultsFileError, match="Catálogo A"):
+        history.import_results(wrong, filename="x.csv", catalog_names=names)
+
+
 def test_parse_results_file_reads_xlsx_json_and_csv() -> None:
     template = parse_results_file(results_template_xlsx(), "modelo.XLSX")
     assert list(template["item_id"]) == ["ORC-001", "ORC-011"]

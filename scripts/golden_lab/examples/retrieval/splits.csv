@@ -1,0 +1,15 @@
+﻿id;text;group;split
+RET-001;Em quantos dias posso devolver um produto?;Devolução;holdout
+RET-002;quando volta o dinheiro do pix;Estorno;holdout
+RET-003;Esqueci minha senha;Senha;holdout
+RET-004;frete grátis a partir de quanto?;Frete;holdout
+RET-005;Vocês vendem vale-presente?;Vale-presente;holdout
+RET-006;Comprei errado: até quando devolvo e quando o estorno cai no cartão?;Devolução;holdout
+RET-007;Meu celular caiu na piscina, a garantia cobre?;Garantia;holdout
+RET-008;A loja tem estacionamento?;Loja física;holdout
+RET-009;cadê meu pacote;Rastreio;holdout
+RET-010;Quais formas de pagamento vocês aceitam?;Pagamento;memory
+RET-011;Posso parcelar em quantas vezes?;Pagamento;memory
+RET-012;Onde baixo a nota fiscal?;Nota fiscal;dev
+RET-013;Vocês consertam aparelhos?;Conserto;dev
+RET-014;E o prazo?;Consultas vagas;holdout

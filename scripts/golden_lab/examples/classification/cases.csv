@@ -1,0 +1,16 @@
+﻿id;text;context;suite;group;proposal
+MSG-001;O carregador esquentou e soltou fumaça.;;core;Risco com produto;
+MSG-002;Fui cobrado duas vezes na mesma compra.;;core;Cobrança em dobro;
+MSG-003;Vocês abrem no feriado?;;core;Horário;
+MSG-004;O sistema da loja parou e não consigo vender nada.;;core;Serviço parado;
+MSG-005;Preciso da segunda via do boleto.;;core;Boleto;
+MSG-006;Qual a diferença entre os dois modelos?;;core;Comparação de produtos;
+MSG-007;Paguei a fatura, mas cortaram meu acesso e a clínica está sem sistema.;;challenge;Serviço parado;
+MSG-008;Quanto tempo leva para o estorno aparecer?;;challenge;Estorno;
+MSG-009;Vocês têm extintor à venda?;;challenge;Catálogo;
+MSG-010;A tomada do aparelho deu choque.;;core;Choque elétrico;
+MSG-011;A nota fiscal veio com o valor errado.;;core;Nota fiscal;
+MSG-012;Vocês entregam no interior?;;core;Entrega;
+MSG-013;O pagamento por Pix não foi reconhecido.;;core;Pix;
+MSG-014;Como faço para trocar a cor do pedido?;;core;Alteração de pedido;
+MSG-015;Aconteceu de novo.;;challenge;Mensagens vagas;

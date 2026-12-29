@@ -27,6 +27,10 @@ sources_dir = "data/sources"
 knowledge_base_dir = "data/knowledge_bases"
 # Gabarito (Golden Dataset) curado pelo painel web: desfecho esperado de cada item.
 golden_csv = "data/golden/golden_labels.csv"
+# Versões congeladas do Golden Lab, com os testes de cada uma.
+golden_lab_dir = "data/golden/lab"
+# Agentes criados no painel, um JSON por agente.
+agents_dir = "data/agents"
 
 [default.dataset]
 # Colunas do CSV de entrada. A unidade é opcional: quando existe, os agentes
@@ -44,8 +48,11 @@ agent_order = ["material_banco", "nlpu_pricing", "lpu"]
 executed_agents_separator = " > "
 
 # Um bloco por agente: limiar do top 1, catálogo, base de origem e KB gerada.
+# display_name vai para os prompts e os logs; panel_name é o nome mostrado no painel web
+# (sem ele, o painel usa display_name). Trocar panel_name não muda prompt nem cache.
 [default.agents.material_banco]
 display_name = "Material Banco"
+panel_name = "Catálogo A"
 threshold = 0.70
 catalog = "Base de itens Material Banco (materiais fornecidos pelo banco)"
 source = "material_banco_items.csv"
@@ -53,6 +60,7 @@ knowledge_base = "material_banco.json"
 
 [default.agents.nlpu_pricing]
 display_name = "NLPU Pricing"
+panel_name = "Catálogo B"
 threshold = 0.70
 catalog = "Base de itens NLPU Pricing (itens previstos para entrar na LPU)"
 source = "nlpu_pricing_items.csv"
@@ -60,6 +68,7 @@ knowledge_base = "nlpu_pricing.json"
 
 [default.agents.lpu]
 display_name = "Não LPU → LPU"
+panel_name = "Catálogo C"
 threshold = 0.65
 catalog = "Base de itens LPU (Lista de Preços Unitários)"
 source = "lpu_items.csv"
@@ -122,7 +131,7 @@ cj = "cj"
 conj = "cj"
 
 [default.llm]
-# Os agentes decidem com o LLM abaixo. Credenciais em config/.secrets.toml.
+# Modelo sugerido ao criar um agente no painel. Credenciais em config/.secrets.toml.
 # Formato "provedor:modelo". Provedores: anthropic, openai, google (Gemini), iara (IARA
 # GenAI, dentro do Itaú; ex.: "iara:gpt-4.1" ou "iara:bedrock/<modelo>") e stackspot
 # (o "modelo" é o id do agente criado no portal do StackSpot: "stackspot:<agent_id>").
@@ -130,12 +139,15 @@ conj = "cj"
 default_provider = "anthropic"
 model = "anthropic:claude-opus-5-5"
 fallback_model = ""        # usado só em erro transitório do principal; vazio desliga
-max_tokens = 2000          # a decisão é um JSON curto
+max_tokens = 8000          # limite da resposta, com o raciocínio; cabe um texto gerado
 effort = "medium"          # low | medium | high | xhigh | max (vazio = padrão do modelo)
 timeout_s = 120
 max_retries = 4
 use_disk_cache = true      # não paga duas vezes pela mesma requisição (mesmo prompt e modelo)
 cache_dir = ".cache/llm"
+
+# Cotação do dólar para mostrar o custo também em reais (0 = só em dólar).
+usd_brl = 0.0
 
 [default.llm.provider_options.iara]
 # usado só quando algum modelo é "iara:..."
@@ -151,9 +163,6 @@ idm_url = "https://idm.stackspot.com"
 inference_url = "https://genai-inference-app.stackspot.com"
 stackspot_knowledge = false      # true: o agente também consulta a base de conhecimento do StackSpot
 return_ks_in_response = false
-
-# Cotação do dólar para mostrar o custo também em reais (0 = só em dólar).
-usd_brl = 0.0
 
 # Provedores e modelos oferecidos nos seletores do painel, na ordem abaixo. A lista de
 # modelos é só sugestão: o painel tem a opção "Outro…" para digitar qualquer id. Um
@@ -184,7 +193,7 @@ label = "Google Gemini"
 models = ["gemini-2.5-pro", "gemini-2.5-flash"]
 
 [default.llm.providers.iara]
-label = "IARA (Itaú)"
+label = "IARA"
 models = ["claude-sonnet-5", "gpt-4.1"]
 model_hint = 'id do modelo na IARA (ex.: "gpt-4.1" ou "bedrock/<modelo>")'
 

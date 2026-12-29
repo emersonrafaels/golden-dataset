@@ -25,7 +25,7 @@ from verificador.models.schemas import (
 )
 
 NO_AGENT_FOUND_MESSAGE = (
-    "Nenhum agente encontrou candidato acima do limiar; o item se mantém como Não LPU."
+    "Nenhum agente encontrou candidato acima do limiar: o item fica sem equivalente."
 )
 
 

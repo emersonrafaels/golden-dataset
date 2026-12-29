@@ -82,7 +82,7 @@ class LlmDecider:
         if not evaluations:
             trace = DecisionTrace(model=self.model)
             return AgentResponse.not_found(
-                f"[LLM] A busca na KB do agente {agent.display_name} não recuperou candidatos.",
+                "[LLM] A busca na KB não recuperou candidatos.",
                 trace,
             )
         prompt = agent.build_prompt(item, evaluations)

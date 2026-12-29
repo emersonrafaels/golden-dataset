@@ -1,0 +1,15 @@
+﻿id;text;context;suite;group;proposal
+RET-001;Em quantos dias posso devolver um produto?;;core;Devolução;
+RET-002;quando volta o dinheiro do pix;;core;Estorno;
+RET-003;Esqueci minha senha;;core;Senha;
+RET-004;frete grátis a partir de quanto?;;core;Frete;
+RET-005;Vocês vendem vale-presente?;;core;Vale-presente;
+RET-006;Comprei errado: até quando devolvo e quando o estorno cai no cartão?;;challenge;Devolução;
+RET-007;Meu celular caiu na piscina, a garantia cobre?;;challenge;Garantia;
+RET-008;A loja tem estacionamento?;;challenge;Loja física;
+RET-009;cadê meu pacote;;challenge;Rastreio;
+RET-010;Quais formas de pagamento vocês aceitam?;;core;Pagamento;
+RET-011;Posso parcelar em quantas vezes?;;core;Pagamento;
+RET-012;Onde baixo a nota fiscal?;;core;Nota fiscal;
+RET-013;Vocês consertam aparelhos?;;core;Conserto;
+RET-014;E o prazo?;;core;Consultas vagas;

@@ -1,19 +1,7 @@
 import { Component, useEffect, useLayoutEffect, useRef, useState, type ErrorInfo, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { num, OUTCOMES, VERDICTS } from "../format";
-import type { Outcome, Verdict } from "../types";
-
-/** Predição (ou rótulo) com a cor do catálogo e o nome (identidade nunca só pela cor). */
-export function OutcomeBadge({ outcome }: { outcome: Outcome | null | undefined }) {
-  if (!outcome) return <span className="muted">—</span>;
-  const meta = OUTCOMES[outcome];
-  return (
-    <span className="badge">
-      <span className="dot" style={{ background: meta.color }} aria-hidden />
-      {meta.label}
-    </span>
-  );
-}
+import { VERDICTS } from "../format";
+import type { Verdict } from "../types";
 
 /** Conferência com o gabarito: ícone de status + rótulo. */
 export function VerdictBadge({ verdict }: { verdict: Verdict | null | undefined }) {
@@ -34,99 +22,6 @@ export function VerdictBadge({ verdict }: { verdict: Verdict | null | undefined 
         {outlined ? "" : meta.icon}
       </span>
       {meta.label}
-    </span>
-  );
-}
-
-/** Card de indicador: rótulo, valor grande e complemento. Com `onClick`, vira botão. */
-export function Kpi(props: {
-  label: string;
-  value: ReactNode;
-  sub?: ReactNode;
-  highlight?: boolean;
-  onClick?: () => void;
-}) {
-  const className = `kpi${props.highlight ? " kpi-highlight" : ""}${props.onClick ? " kpi-clickable" : ""}`;
-  const content = (
-    <>
-      <div className="kpi-label">
-        {props.label}
-        {props.onClick && (
-          <span className="kpi-more" aria-hidden>
-            ver cálculo ›
-          </span>
-        )}
-      </div>
-      <div className="kpi-value">{props.value}</div>
-      {props.sub != null && <div className="kpi-sub">{props.sub}</div>}
-    </>
-  );
-  if (!props.onClick) return <div className={className}>{content}</div>;
-  return (
-    <button type="button" className={className} onClick={props.onClick} title="Ver como foi calculado e os itens">
-      {content}
-    </button>
-  );
-}
-
-/** Janela modal centralizada; fecha com Esc, clique fora ou no ✕. */
-export function Modal(props: { title: ReactNode; onClose: () => void; children: ReactNode }) {
-  const box = useRef<HTMLDivElement>(null);
-  const onClose = useRef(props.onClose);
-  onClose.current = props.onClose;
-  // Só ao abrir/fechar: re-executar a cada render roubaria o foco dos filtros da tabela.
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose.current();
-    window.addEventListener("keydown", onKey);
-    const previous = document.activeElement as HTMLElement | null;
-    box.current?.focus();
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-      previous?.focus();
-    };
-  }, []);
-  return (
-    <div className="modal-backdrop" onClick={props.onClose}>
-      <div
-        className="modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="modal-title"
-        tabIndex={-1}
-        ref={box}
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="drawer-head">
-          <h3 id="modal-title" style={{ flex: 1, minWidth: 0, margin: 0 }}>
-            {props.title}
-          </h3>
-          <button className="btn btn-ghost icon-btn" onClick={props.onClose} aria-label="Fechar">
-            ✕
-          </button>
-        </div>
-        <div className="modal-body">{props.children}</div>
-      </div>
-    </div>
-  );
-}
-
-/** Score com barra fina e marca do limiar (quando informado). */
-export function ScoreBar(props: { score: number | null; threshold?: number; color?: string }) {
-  if (props.score == null) return <span className="muted">—</span>;
-  return (
-    <span className="score">
-      <span className="score-track" aria-hidden>
-        <span
-          className="score-fill"
-          style={{ width: `${props.score * 100}%`, background: props.color ?? "var(--accent)" }}
-        />
-        {props.threshold != null && (
-          <span className="score-threshold" style={{ left: `calc(${props.threshold * 100}% - 1px)` }} />
-        )}
-      </span>
-      <span className="score-value">{num(props.score, 2)}</span>
     </span>
   );
 }
@@ -172,30 +67,6 @@ export function useTooltip() {
     </div>
   ) : null;
   return { bind, node };
-}
-
-/** Painel lateral modal; fecha com Esc ou clique fora. */
-export function Drawer(props: { title: ReactNode; onClose: () => void; children: ReactNode; actions?: ReactNode }) {
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && props.onClose();
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [props]);
-  return (
-    <>
-      <div className="drawer-backdrop" onClick={props.onClose} />
-      <aside className="drawer" role="dialog" aria-modal="true">
-        <div className="drawer-head">
-          <div style={{ flex: 1, minWidth: 0 }}>{props.title}</div>
-          {props.actions}
-          <button className="btn btn-ghost icon-btn" onClick={props.onClose} aria-label="Fechar">
-            ✕
-          </button>
-        </div>
-        <div className="drawer-body">{props.children}</div>
-      </aside>
-    </>
-  );
 }
 
 /**

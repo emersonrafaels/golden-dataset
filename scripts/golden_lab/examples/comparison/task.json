@@ -1,0 +1,18 @@
+{
+  "kind": "comparison",
+  "question": "A comparação pode unir itens repetidos do cadastro sem revisão humana?",
+  "unit_of_analysis": "Um par de descrições de itens.",
+  "critical_error": "Unir dois itens que não são o mesmo.",
+  "owner": "Exemplo didático",
+  "labels": {
+    "EQUIVALENTE": "Os dois textos servem para a mesma coisa.",
+    "DIFERENTE": "Há uma diferença que muda o sentido ou o uso.",
+    "INSUFICIENTE": "Falta informação para decidir; fica na base, fora da nota."
+  },
+  "negative_label": "DIFERENTE",
+  "abstain_label": "INSUFICIENTE",
+  "critical_label": null,
+  "min_accuracy": 0.8,
+  "max_critical_errors": 0,
+  "top_k": 5
+}

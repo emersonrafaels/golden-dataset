@@ -1,0 +1,15 @@
+﻿id;text;context;label;answer;evidence
+ENT-001;Ana Souza assinou o contrato com a Loja Azul em 12/05/2026.;;COM_ENTIDADES;PESSOA=Ana Souza | EMPRESA=Loja Azul | DATA=12/05/2026;As três estão no texto.
+ENT-002;A Mercado Sol pagou R$ 1.250,00 pela consultoria.;;COM_ENTIDADES;EMPRESA=Mercado Sol | VALOR=R$ 1.250,00;Empresa e valor.
+ENT-003;A reunião foi remarcada para a próxima semana.;;SEM_ENTIDADES;;Sem nome, data exata ou valor.
+ENT-004;Bruno Lima e Carla Dias aprovaram o orçamento de R$ 8.000,00.;;COM_ENTIDADES;PESSOA=Bruno Lima | PESSOA=Carla Dias | VALOR=R$ 8.000,00;Duas pessoas e um valor.
+ENT-005;O prazo termina em 30/06/2026.;;COM_ENTIDADES;DATA=30/06/2026;Só a data.
+ENT-006;O gerente da Loja Azul ligou para Rui Melo.;;COM_ENTIDADES;EMPRESA=Loja Azul | PESSOA=Rui Melo;Gerente é cargo.
+ENT-007;Rosa comprou uma rosa na Casa Rosa.;;COM_ENTIDADES;PESSOA=Rosa | EMPRESA=Casa Rosa;A flor não é entidade.
+ENT-008;Ele disse que ela resolve isso amanhã.;;SEM_ENTIDADES;;Só pronomes.
+ENT-009;A Loja Azul recebeu a visita de Ana Souza.;;COM_ENTIDADES;EMPRESA=Loja Azul | PESSOA=Ana Souza;Empresa e pessoa.
+ENT-010;O boleto de R$ 90,50 vence em 01/04/2026.;;COM_ENTIDADES;VALOR=R$ 90,50 | DATA=01/04/2026;Valor e data.
+ENT-011;Obrigado pelo retorno.;;SEM_ENTIDADES;;Nenhuma entidade.
+ENT-012;Lia Prado entregou o relatório em 03/02/2026.;;COM_ENTIDADES;PESSOA=Lia Prado | DATA=03/02/2026;Pessoa e data.
+ENT-013;A Mercado Sol abriu uma vaga.;;COM_ENTIDADES;EMPRESA=Mercado Sol;Só a empresa.
+ENT-014;Aurora confirmou.;;AMBÍGUA;;Pode ser pessoa ou empresa.

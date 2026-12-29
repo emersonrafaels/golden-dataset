@@ -1,0 +1,17 @@
+﻿id;text;context;label;answer;evidence
+ROT-001;A entrega atrasou uma semana e a caixa veio amassada.;;COM_RÓTULO;ENTREGA | EMBALAGEM;Fala do atraso e da caixa.
+ROT-002;Paguei caro por um fone que parou de funcionar em dois dias.;;COM_RÓTULO;PREÇO | PRODUTO;Fala do valor e do defeito.
+ROT-003;Adorei! Chegou antes do prazo.;;COM_RÓTULO;ENTREGA | ELOGIO;Elogia a entrega.
+ROT-004;O atendente foi muito educado e resolveu na hora.;;COM_RÓTULO;ATENDIMENTO | ELOGIO;Elogia o atendente.
+ROT-005;Comprei no dia 12 pelo site.;;SEM_RÓTULO;;Só conta quando comprou.
+ROT-006;O tecido é fino, mas pelo preço está ótimo.;;COM_RÓTULO;PRODUTO | PREÇO | ELOGIO;Fala do tecido e elogia o preço.
+ROT-007;A loja é linda, pena que ninguém atende o telefone.;;COM_RÓTULO;ATENDIMENTO | ELOGIO;Elogia a loja e critica o atendimento.
+ROT-008;Entrega? Que entrega? Estou esperando até hoje.;;COM_RÓTULO;ENTREGA | !ELOGIO;Ironia sobre o atraso.
+ROT-009;Vou avaliar depois que usar.;;SEM_RÓTULO;;Ainda não avalia nada.
+ROT-010;O pacote chegou rasgado.;;COM_RÓTULO;EMBALAGEM;Fala da embalagem.
+ROT-011;Muito caro para o que oferece.;;COM_RÓTULO;PREÇO;Fala do preço.
+ROT-012;Demorou, mas o atendente me ajudou com educação.;;COM_RÓTULO;ENTREGA | ATENDIMENTO | ELOGIO;Demora e elogio ao atendente.
+ROT-013;Segunda compra na loja.;;SEM_RÓTULO;;Só informa.
+ROT-014;A tela veio com um risco.;;COM_RÓTULO;PRODUTO;Defeito no produto.
+ROT-015;Atendimento péssimo e produto errado.;;COM_RÓTULO;ATENDIMENTO | PRODUTO;Fala dos dois.
+ROT-016;Pois é...;;AMBÍGUA;;Não diz de que fala.

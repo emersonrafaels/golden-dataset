@@ -1,0 +1,433 @@
+{
+  "task": {
+    "kind": "multilabel",
+    "question": "Os rótulos das avaliações podem alimentar o relatório mensal sem revisão?",
+    "unit_of_analysis": "Uma avaliação de cliente, com todos os rótulos que se aplicam.",
+    "critical_error": "Rotular uma avaliação a que nenhum rótulo se aplica.",
+    "rubric": "COM_RÓTULO: marque cada rótulo de que o texto fala de forma explícita, bem ou mal.\nELOGIO só entra se a pessoa elogia algo.\nSEM_RÓTULO: o texto foi lido e nenhum rótulo se aplica.\nAMBÍGUA: não dá para saber de que o texto fala.",
+    "owner": "Exemplo didático",
+    "labels": {
+      "COM_RÓTULO": "Ao menos um rótulo da lista se aplica.",
+      "SEM_RÓTULO": "Nenhum rótulo da lista se aplica.",
+      "AMBÍGUA": "Falta informação para decidir; fica na base, fora da nota."
+    },
+    "negative_label": "SEM_RÓTULO",
+    "abstain_label": "AMBÍGUA",
+    "critical_label": null,
+    "min_accuracy": 0.8,
+    "max_critical_errors": 0,
+    "top_k": 5
+  },
+  "cases": [
+    {
+      "id": "ROT-001",
+      "text": "A entrega atrasou uma semana e a caixa veio amassada.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Entrega com atraso",
+      "split": "holdout",
+      "evidence": "Fala do atraso e da caixa.",
+      "votes": [
+        {
+          "label": "COM_RÓTULO",
+          "answer": "ENTREGA | EMBALAGEM"
+        },
+        {
+          "label": "COM_RÓTULO",
+          "answer": "ENTREGA | EMBALAGEM"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "ROT-002",
+      "text": "Paguei caro por um fone que parou de funcionar em dois dias.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Defeito",
+      "split": "holdout",
+      "evidence": "Fala do valor e do defeito.",
+      "votes": [
+        {
+          "label": "COM_RÓTULO",
+          "answer": "PREÇO | PRODUTO"
+        },
+        {
+          "label": "COM_RÓTULO",
+          "answer": "PREÇO | PRODUTO"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "ROT-003",
+      "text": "Adorei! Chegou antes do prazo.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Entrega no prazo",
+      "split": "holdout",
+      "evidence": "Elogia a entrega.",
+      "votes": [
+        {
+          "label": "COM_RÓTULO",
+          "answer": "ENTREGA | ELOGIO"
+        },
+        {
+          "label": "COM_RÓTULO",
+          "answer": "ENTREGA | ELOGIO"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "ROT-004",
+      "text": "O atendente foi muito educado e resolveu na hora.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Atendimento bom",
+      "split": "holdout",
+      "evidence": "Elogia o atendente.",
+      "votes": [
+        {
+          "label": "COM_RÓTULO",
+          "answer": "ATENDIMENTO | ELOGIO"
+        },
+        {
+          "label": "COM_RÓTULO",
+          "answer": "ATENDIMENTO | ELOGIO"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "ROT-005",
+      "text": "Comprei no dia 12 pelo site.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Relato neutro",
+      "split": "holdout",
+      "evidence": "Só conta quando comprou.",
+      "votes": [
+        {
+          "label": "SEM_RÓTULO",
+          "answer": null
+        },
+        {
+          "label": "SEM_RÓTULO",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "ROT-006",
+      "text": "O tecido é fino, mas pelo preço está ótimo.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Custo-benefício",
+      "split": "holdout",
+      "evidence": "Fala do tecido e elogia o preço.",
+      "votes": [
+        {
+          "label": "COM_RÓTULO",
+          "answer": "PRODUTO | PREÇO | ELOGIO"
+        },
+        {
+          "label": "COM_RÓTULO",
+          "answer": "PRODUTO | PREÇO | ELOGIO"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "ROT-007",
+      "text": "A loja é linda, pena que ninguém atende o telefone.",
+      "context": null,
+      "proposal": "",
+      "suite": "challenge",
+      "group_id": "Atendimento ruim",
+      "split": "holdout",
+      "evidence": "Elogia a loja e critica o atendimento.",
+      "votes": [
+        {
+          "label": "COM_RÓTULO",
+          "answer": "ATENDIMENTO | ELOGIO"
+        },
+        {
+          "label": "COM_RÓTULO",
+          "answer": "ATENDIMENTO"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "ROT-008",
+      "text": "Entrega? Que entrega? Estou esperando até hoje.",
+      "context": null,
+      "proposal": "",
+      "suite": "challenge",
+      "group_id": "Entrega com atraso",
+      "split": "holdout",
+      "evidence": "Ironia sobre o atraso.",
+      "votes": [
+        {
+          "label": "COM_RÓTULO",
+          "answer": "ENTREGA | !ELOGIO"
+        },
+        {
+          "label": "COM_RÓTULO",
+          "answer": "ENTREGA | !ELOGIO"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "ROT-009",
+      "text": "Vou avaliar depois que usar.",
+      "context": null,
+      "proposal": "",
+      "suite": "challenge",
+      "group_id": "Relato neutro",
+      "split": "holdout",
+      "evidence": "Ainda não avalia nada.",
+      "votes": [
+        {
+          "label": "SEM_RÓTULO",
+          "answer": null
+        },
+        {
+          "label": "SEM_RÓTULO",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "ROT-010",
+      "text": "O pacote chegou rasgado.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Embalagem",
+      "split": "memory",
+      "evidence": "Fala da embalagem.",
+      "votes": [
+        {
+          "label": "COM_RÓTULO",
+          "answer": "EMBALAGEM"
+        },
+        {
+          "label": "COM_RÓTULO",
+          "answer": "EMBALAGEM"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "ROT-011",
+      "text": "Muito caro para o que oferece.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Preço",
+      "split": "memory",
+      "evidence": "Fala do preço.",
+      "votes": [
+        {
+          "label": "COM_RÓTULO",
+          "answer": "PREÇO"
+        },
+        {
+          "label": "COM_RÓTULO",
+          "answer": "PREÇO"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "ROT-012",
+      "text": "Demorou, mas o atendente me ajudou com educação.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Entrega e atendimento",
+      "split": "memory",
+      "evidence": "Demora e elogio ao atendente.",
+      "votes": [
+        {
+          "label": "COM_RÓTULO",
+          "answer": "ENTREGA | ATENDIMENTO | ELOGIO"
+        },
+        {
+          "label": "COM_RÓTULO",
+          "answer": "ENTREGA | ATENDIMENTO | ELOGIO"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "ROT-013",
+      "text": "Segunda compra na loja.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Relato sem opinião",
+      "split": "memory",
+      "evidence": "Só informa.",
+      "votes": [
+        {
+          "label": "SEM_RÓTULO",
+          "answer": null
+        },
+        {
+          "label": "SEM_RÓTULO",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "ROT-014",
+      "text": "A tela veio com um risco.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Tela riscada",
+      "split": "dev",
+      "evidence": "Defeito no produto.",
+      "votes": [
+        {
+          "label": "COM_RÓTULO",
+          "answer": "PRODUTO"
+        },
+        {
+          "label": "COM_RÓTULO",
+          "answer": "PRODUTO"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "ROT-015",
+      "text": "Atendimento péssimo e produto errado.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Pedido trocado",
+      "split": "dev",
+      "evidence": "Fala dos dois.",
+      "votes": [
+        {
+          "label": "COM_RÓTULO",
+          "answer": "ATENDIMENTO | PRODUTO"
+        },
+        {
+          "label": "COM_RÓTULO",
+          "answer": "ATENDIMENTO | PRODUTO"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "ROT-016",
+      "text": "Pois é...",
+      "context": null,
+      "proposal": "",
+      "suite": "challenge",
+      "group_id": "Texto vago",
+      "split": "holdout",
+      "evidence": "Não diz de que fala.",
+      "votes": [
+        {
+          "label": "AMBÍGUA",
+          "answer": null
+        },
+        {
+          "label": "AMBÍGUA",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    }
+  ],
+  "corpus": [
+    {
+      "id": "ENTREGA",
+      "text": "Prazo, atraso ou local da entrega."
+    },
+    {
+      "id": "PRODUTO",
+      "text": "Qualidade, defeito ou erro no produto."
+    },
+    {
+      "id": "PREÇO",
+      "text": "Valor pago ou custo-benefício."
+    },
+    {
+      "id": "ATENDIMENTO",
+      "text": "Contato com a equipe da loja."
+    },
+    {
+      "id": "EMBALAGEM",
+      "text": "Estado da caixa ou do pacote."
+    },
+    {
+      "id": "ELOGIO",
+      "text": "A pessoa elogia algo."
+    }
+  ]
+}

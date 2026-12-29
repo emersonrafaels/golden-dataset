@@ -2,13 +2,17 @@
 
 from __future__ import annotations
 
+import warnings
 from collections.abc import Callable, Iterator, Sequence
 from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
 
 import pandas as pd
 import pytest
 
-from tests.fakes import TEST_PROVIDER, RuleBasedDecider
+from tests.fakes import TEST_PROVIDER, RuleBasedDecider, ScriptedProvider
+from verificador import providers
 from verificador.agents import AgentFactory, CandidateEvaluation, CatalogMatchAgent, LlmDecider
 from verificador.config import AppSettings, load_settings
 from verificador.logging_config import LoggingConfigurator
@@ -51,6 +55,35 @@ def settings(tmp_path_factory: pytest.TempPathFactory) -> AppSettings:
     return base.with_overrides(
         paths={"knowledge_base_dir": tmp_path_factory.mktemp("knowledge_bases")}
     )
+
+
+@pytest.fixture
+def isolated(settings: AppSettings, tmp_path: Path) -> AppSettings:
+    """Configuração com as versões e os agentes numa pasta temporária."""
+    return settings.with_overrides(
+        paths={"golden_lab_dir": tmp_path / "lab", "agents_dir": tmp_path / "agents"}
+    )
+
+
+@pytest.fixture
+def client(isolated: AppSettings) -> Any:
+    """Cliente HTTP do painel, sem o frontend."""
+    pytest.importorskip("fastapi", reason="dependências do painel: pip install -e '.[web]'")
+    from verificador.api import create_app
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")  # aviso de depreciação do httpx no TestClient
+        from fastapi.testclient import TestClient
+    return TestClient(create_app(isolated, web_dist=None))
+
+
+@pytest.fixture
+def llm() -> Iterator[ScriptedProvider]:
+    """Provedor "test" dos agentes: sem rede, com as requisições gravadas."""
+    provider = ScriptedProvider()
+    providers.set_instance(TEST_PROVIDER, provider)
+    yield provider
+    providers.clear_instances()
 
 
 @pytest.fixture(scope="session")

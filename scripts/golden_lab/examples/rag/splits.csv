@@ -1,0 +1,14 @@
+﻿id;text;group;split
+RAG-001;Qual é o prazo para devolver um produto?;Devolução;holdout
+RAG-002;Quanto tempo o estorno no Pix demora?;Estorno;holdout
+RAG-003;Qual o valor mínimo para ter frete grátis?;Frete;holdout
+RAG-004;Vocês entregam fora do Brasil?;Entrega internacional;holdout
+RAG-005;A garantia cobre queda?;Garantia;holdout
+RAG-006;O produto deu defeito depois de 60 dias. Ainda posso trocar?;Devolução;holdout
+RAG-007;Qual é o telefone do gerente da loja?;Contato interno;holdout
+RAG-008;Posso retirar meu pedido na loja no domingo?;Retirada;holdout
+RAG-009;Quais são as formas de pagamento?;Pagamento;memory
+RAG-010;Por quanto tempo vale o link para redefinir a senha?;Senha;memory
+RAG-011;Quando os meus pontos vencem?;Pontos;dev
+RAG-012;Vocês têm cartão da loja?;Cartão da loja;dev
+RAG-013;Qual é o prazo?;Perguntas vagas;holdout

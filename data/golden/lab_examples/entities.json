@@ -1,0 +1,377 @@
+{
+  "task": {
+    "kind": "entities",
+    "question": "As entidades dos contratos podem preencher o cadastro sem conferência?",
+    "unit_of_analysis": "Um trecho de contrato ou mensagem, com todas as entidades dos tipos pedidos.",
+    "critical_error": "Inventar uma entidade que o texto não cita.",
+    "rubric": "COM_ENTIDADES: copie o trecho como está, sem artigo nem pontuação.\nCargo e pronome não são PESSOA.\nValor inclui a moeda.\nSEM_ENTIDADES: o texto não cita nenhum dos quatro tipos.\nAMBÍGUA: não dá para saber de que tipo é o nome citado.",
+    "owner": "Exemplo didático",
+    "labels": {
+      "COM_ENTIDADES": "O texto cita ao menos uma entidade dos tipos pedidos.",
+      "SEM_ENTIDADES": "Nenhuma entidade dos tipos pedidos.",
+      "AMBÍGUA": "Falta informação para decidir; fica na base, fora da nota."
+    },
+    "negative_label": "SEM_ENTIDADES",
+    "abstain_label": "AMBÍGUA",
+    "critical_label": null,
+    "min_accuracy": 0.8,
+    "max_critical_errors": 0,
+    "top_k": 5
+  },
+  "cases": [
+    {
+      "id": "ENT-001",
+      "text": "Ana Souza assinou o contrato com a Loja Azul em 12/05/2026.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Assinaturas",
+      "split": "holdout",
+      "evidence": "As três estão no texto.",
+      "votes": [
+        {
+          "label": "COM_ENTIDADES",
+          "answer": "PESSOA=Ana Souza | EMPRESA=Loja Azul | DATA=12/05/2026"
+        },
+        {
+          "label": "COM_ENTIDADES",
+          "answer": "PESSOA=Ana Souza | EMPRESA=Loja Azul | DATA=12/05/2026"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "ENT-002",
+      "text": "A Mercado Sol pagou R$ 1.250,00 pela consultoria.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Pagamentos",
+      "split": "holdout",
+      "evidence": "Empresa e valor.",
+      "votes": [
+        {
+          "label": "COM_ENTIDADES",
+          "answer": "EMPRESA=Mercado Sol | VALOR=R$ 1.250,00"
+        },
+        {
+          "label": "COM_ENTIDADES",
+          "answer": "EMPRESA=Mercado Sol | VALOR=R$ 1.250,00"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "ENT-003",
+      "text": "A reunião foi remarcada para a próxima semana.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Reuniões",
+      "split": "holdout",
+      "evidence": "Sem nome, data exata ou valor.",
+      "votes": [
+        {
+          "label": "SEM_ENTIDADES",
+          "answer": null
+        },
+        {
+          "label": "SEM_ENTIDADES",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "ENT-004",
+      "text": "Bruno Lima e Carla Dias aprovaram o orçamento de R$ 8.000,00.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Aprovações",
+      "split": "holdout",
+      "evidence": "Duas pessoas e um valor.",
+      "votes": [
+        {
+          "label": "COM_ENTIDADES",
+          "answer": "PESSOA=Bruno Lima | PESSOA=Carla Dias | VALOR=R$ 8.000,00"
+        },
+        {
+          "label": "COM_ENTIDADES",
+          "answer": "PESSOA=Bruno Lima | PESSOA=Carla Dias | VALOR=R$ 8.000,00"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "ENT-005",
+      "text": "O prazo termina em 30/06/2026.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Prazos",
+      "split": "holdout",
+      "evidence": "Só a data.",
+      "votes": [
+        {
+          "label": "COM_ENTIDADES",
+          "answer": "DATA=30/06/2026"
+        },
+        {
+          "label": "COM_ENTIDADES",
+          "answer": "DATA=30/06/2026"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "ENT-006",
+      "text": "O gerente da Loja Azul ligou para Rui Melo.",
+      "context": null,
+      "proposal": "",
+      "suite": "challenge",
+      "group_id": "Contatos",
+      "split": "holdout",
+      "evidence": "Gerente é cargo.",
+      "votes": [
+        {
+          "label": "COM_ENTIDADES",
+          "answer": "EMPRESA=Loja Azul | PESSOA=Rui Melo"
+        },
+        {
+          "label": "COM_ENTIDADES",
+          "answer": "EMPRESA=Loja Azul | PESSOA=Rui Melo | PESSOA=gerente"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "ENT-007",
+      "text": "Rosa comprou uma rosa na Casa Rosa.",
+      "context": null,
+      "proposal": "",
+      "suite": "challenge",
+      "group_id": "Nomes repetidos",
+      "split": "holdout",
+      "evidence": "A flor não é entidade.",
+      "votes": [
+        {
+          "label": "COM_ENTIDADES",
+          "answer": "PESSOA=Rosa | EMPRESA=Casa Rosa"
+        },
+        {
+          "label": "COM_ENTIDADES",
+          "answer": "PESSOA=Rosa | EMPRESA=Casa Rosa"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "ENT-008",
+      "text": "Ele disse que ela resolve isso amanhã.",
+      "context": null,
+      "proposal": "",
+      "suite": "challenge",
+      "group_id": "Pronomes",
+      "split": "holdout",
+      "evidence": "Só pronomes.",
+      "votes": [
+        {
+          "label": "SEM_ENTIDADES",
+          "answer": null
+        },
+        {
+          "label": "SEM_ENTIDADES",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "ENT-009",
+      "text": "A Loja Azul recebeu a visita de Ana Souza.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Visitas",
+      "split": "memory",
+      "evidence": "Empresa e pessoa.",
+      "votes": [
+        {
+          "label": "COM_ENTIDADES",
+          "answer": "EMPRESA=Loja Azul | PESSOA=Ana Souza"
+        },
+        {
+          "label": "COM_ENTIDADES",
+          "answer": "EMPRESA=Loja Azul | PESSOA=Ana Souza"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "ENT-010",
+      "text": "O boleto de R$ 90,50 vence em 01/04/2026.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Boletos",
+      "split": "memory",
+      "evidence": "Valor e data.",
+      "votes": [
+        {
+          "label": "COM_ENTIDADES",
+          "answer": "VALOR=R$ 90,50 | DATA=01/04/2026"
+        },
+        {
+          "label": "COM_ENTIDADES",
+          "answer": "VALOR=R$ 90,50 | DATA=01/04/2026"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "ENT-011",
+      "text": "Obrigado pelo retorno.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Agradecimentos",
+      "split": "memory",
+      "evidence": "Nenhuma entidade.",
+      "votes": [
+        {
+          "label": "SEM_ENTIDADES",
+          "answer": null
+        },
+        {
+          "label": "SEM_ENTIDADES",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "ENT-012",
+      "text": "Lia Prado entregou o relatório em 03/02/2026.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Relatórios",
+      "split": "dev",
+      "evidence": "Pessoa e data.",
+      "votes": [
+        {
+          "label": "COM_ENTIDADES",
+          "answer": "PESSOA=Lia Prado | DATA=03/02/2026"
+        },
+        {
+          "label": "COM_ENTIDADES",
+          "answer": "PESSOA=Lia Prado | DATA=03/02/2026"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "ENT-013",
+      "text": "A Mercado Sol abriu uma vaga.",
+      "context": null,
+      "proposal": "",
+      "suite": "core",
+      "group_id": "Vagas",
+      "split": "dev",
+      "evidence": "Só a empresa.",
+      "votes": [
+        {
+          "label": "COM_ENTIDADES",
+          "answer": "EMPRESA=Mercado Sol"
+        },
+        {
+          "label": "COM_ENTIDADES",
+          "answer": "EMPRESA=Mercado Sol"
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    },
+    {
+      "id": "ENT-014",
+      "text": "Aurora confirmou.",
+      "context": null,
+      "proposal": "",
+      "suite": "challenge",
+      "group_id": "Nome sem tipo",
+      "split": "holdout",
+      "evidence": "Pode ser pessoa ou empresa.",
+      "votes": [
+        {
+          "label": "AMBÍGUA",
+          "answer": null
+        },
+        {
+          "label": "AMBÍGUA",
+          "answer": null
+        }
+      ],
+      "adjudication": null,
+      "adjudication_reason": "",
+      "audit": null,
+      "synthetic": true
+    }
+  ],
+  "corpus": [
+    {
+      "id": "PESSOA",
+      "text": "Nome de pessoa."
+    },
+    {
+      "id": "EMPRESA",
+      "text": "Nome de empresa ou loja."
+    },
+    {
+      "id": "DATA",
+      "text": "Data, como está no texto."
+    },
+    {
+      "id": "VALOR",
+      "text": "Quantia em dinheiro."
+    }
+  ]
+}

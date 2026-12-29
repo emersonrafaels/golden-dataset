@@ -1,0 +1,13 @@
+﻿id;text;context;label;answer;evidence
+RES-001;A equipe aprovou a troca do fornecedor de embalagens. O novo contrato começa em 12 de maio. Paula acompanha a transição.;;RESUMIR;fornecedor | 12 de maio ~ 12/05 | Paula;Decisão, data e responsável na ata.
+RES-002;O orçamento de treinamento foi fixado em R$ 40 mil. A inscrição vai até sexta-feira. O tema do primeiro curso ainda será escolhido.;;RESUMIR;40 mil ~ 40.000 | sexta;Valor e prazo na ata.
+RES-003;Abrimos a reunião com os números do mês. As vendas subiram 8%. Depois discutimos o estoque. Ficou decidido contar o estoque toda segunda-feira. Rui é o responsável.;;RESUMIR;estoque | segunda | Rui;A decisão está no fim da ata.
+RES-004;Bom dia, pessoal! Teste de som.;;SEM_CONTEÚDO;;Só saudação e teste.
+RES-005;O site novo entra no ar em 3 de junho. Até lá, o antigo continua funcionando. Lia avisa os clientes.;;RESUMIR;3 de junho ~ 03/06 | Lia;Data e responsável na ata.
+RES-006;Marcos propôs fechar a loja aos domingos. A maioria foi contra. A loja continua aberta aos domingos até a revisão de agosto.;;RESUMIR;continua aberta ~ segue aberta ~ permanece aberta | agosto | !fechar aos domingos foi aprovado;A proposta foi recusada.
+RES-007;Discutimos três datas para o evento: 5, 12 e 19 de julho. A primeira cai em feriado e a segunda já está ocupada. O evento será em 19 de julho.;;RESUMIR;19 de julho ~ 19/07;Só a última data vale.
+RES-008;asdf asdf 123 teste teste ignorar esta mensagem por favor obrigado;;SEM_CONTEÚDO;;Texto de teste, mais longo.
+RES-009;A diretoria aprovou duas vagas para o suporte. A seleção termina em 30 de abril.;;RESUMIR;duas vagas ~ 2 vagas | 30 de abril ~ 30/04;Decisão e prazo.
+RES-010;Olá a todos, até amanhã.;;SEM_CONTEÚDO;;Só saudação.
+RES-011;A mudança de sala foi adiada. A nova data é 20 de setembro. Bia cuida da mudança.;;RESUMIR;20 de setembro ~ 20/09 | Bia;Data nova e responsável.
+RES-012;O relatório passa a ser quinzenal. A mudança vale a partir de outubro.;;RESUMIR;quinzenal | outubro;Decisão e início.

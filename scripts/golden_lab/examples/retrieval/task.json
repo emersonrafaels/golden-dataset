@@ -1,0 +1,18 @@
+{
+  "kind": "retrieval",
+  "question": "A nova busca traz os documentos certos entre os 3 primeiros resultados?",
+  "unit_of_analysis": "Uma consulta contra a base de documentos vigente.",
+  "critical_error": "Trazer documentos para uma pergunta que a base não responde.",
+  "owner": "Exemplo didático",
+  "labels": {
+    "COM_RESPOSTA": "Há documento na base que responde.",
+    "SEM_RESPOSTA": "Nenhum documento responde; a busca deve voltar vazia.",
+    "AMBÍGUA": "Falta informação para decidir; fica na base, fora da nota."
+  },
+  "negative_label": "SEM_RESPOSTA",
+  "abstain_label": "AMBÍGUA",
+  "critical_label": null,
+  "min_accuracy": 0.8,
+  "max_critical_errors": 0,
+  "top_k": 3
+}
